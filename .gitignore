@@ -1,0 +1,120 @@
+# ==============================================================================
+# .gitignore — Static Vanilla Frontend (HTML5 / CSS / JS) on GitHub Pages
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# AI agents & local assistant tooling
+# ------------------------------------------------------------------------------
+.agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
+.windsurf/
+
+# ------------------------------------------------------------------------------
+# Operating systems
+# ------------------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+[Tt]humbs.db
+[Tt]humbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+.Trash-*
+
+# ------------------------------------------------------------------------------
+# Editors & IDEs
+# ------------------------------------------------------------------------------
+.vscode/
+*.code-workspace
+.idea/
+*.iml
+.zed/
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.netrwhist
+
+# ------------------------------------------------------------------------------
+# Local dev tooling, optional packages & linter caches
+# (No runtime/build dependencies in production; covers ad-hoc local CLI tools)
+# ------------------------------------------------------------------------------
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+.cache/
+.eslintcache
+.stylelintcache
+
+# ------------------------------------------------------------------------------
+# Static site & GitHub Pages local build artifacts
+# (Keep .nojekyll, CNAME, robots.txt and sitemap.xml tracked)
+# ------------------------------------------------------------------------------
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+dist/
+build/
+out/
+coverage/
+
+# ------------------------------------------------------------------------------
+# Testing, browser automation & performance audits
+# ------------------------------------------------------------------------------
+.playwright/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+lighthouse-report*.html
+lighthouse-report*.json
+
+# ------------------------------------------------------------------------------
+# Raw design source files (commit only optimized web assets in img/ and docs/)
+# ------------------------------------------------------------------------------
+*.psd
+*.ai
+*.sketch
+*.xd
+*.fig
+
+# ------------------------------------------------------------------------------
+# Environment variables & local secrets
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ------------------------------------------------------------------------------
+# Logs, temporary & backup files
+# ------------------------------------------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.bak
+*.orig
+tmp/
+temp/

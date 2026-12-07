@@ -63,7 +63,7 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 > **NOTE: Run baseline checks FIRST and record current failures before editing Hero files.**
 
-- [ ] T006 [US1] Run baseline Hero, metadata, contrast (`2.25:1` on `.hero__credential`), and timing checks against `index.html`, `css/hero.css`, and `js/hero.js` per `specs/001-realign-portfolio-vision/quickstart.md` Sections 2.2, 2.3, and 3 (Scenario A)
+- [X] T006 [US1] Run baseline Hero, metadata, contrast (`2.25:1` on `.hero__credential`), and timing checks against `index.html`, `css/hero.css`, and `js/hero.js` per `specs/001-realign-portfolio-vision/quickstart.md` Sections 2.2, 2.3, and 3 (Scenario A)
 
 ### Implementation for User Story 1
 

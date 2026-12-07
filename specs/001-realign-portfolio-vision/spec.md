@@ -132,7 +132,7 @@ As an evaluator (`R01`, `R02`, or `R03`), when I trigger the `Download CV` actio
 - Building or altering new sections outside `Hero`, `About`, `Footer`, and the CV download action (`Engineering Profile`, `Projects`, `Engineering Practices`, `Algorithms & Data Structures`, `Education`, `Contact`, or global navigation).
 - Linking `About` engineering pillars to dedicated case-study pages (scoped to `US-R2-05`).
 - Creating custom social-preview imagery (`MIS-03`, scoped to `US-R4-02`).
-- Graphical redesign or visual identity changes beyond the functional content, navigation-structure realignment, and WCAG 2.2 AA accessibility/contrast compliance remediations defined in this specification.
+- Graphical redesign or visual identity changes beyond the functional content, navigation-structure realignment, WCAG 2.2 AA accessibility/contrast compliance remediations defined in this specification, and the mandatory cross-cutting constitutional visual system alignment noted in `Assumptions`.
 
 ## Success Criteria *(mandatory)*
 

@@ -66,8 +66,8 @@ Relative luminance contrast ratios computed per WCAG 2.2 formula:
 | `--color-accent-hover` | `#dbbf82` | **11.04:1** | **10.57:1** | Pass (AAA) |
 | `#0b0b0d` on `#c9a96e` (`.hero__cv-btn:hover`) | — | **8.79:1** | — | Pass (AAA) |
 
-### 2.2 Failing Readable Text Elements Identified (`#4a4a56` on `#0b0b0d` = 2.25:1)
-Seven readable text selectors currently violate WCAG 2.2 AA (`FR-013`) and `.agents/skills/shadcn/SKILL.md` ("never use `--color-text-tertiary` for essential copy"):
+### 2.2 Failing Readable Text & UI Boundary Elements Identified (`#4a4a56` on `#0b0b0d` = 2.25:1)
+Seven readable text selectors and one interactive UI button boundary currently violate WCAG 2.2 AA (`FR-013`) and `.agents/skills/shadcn/SKILL.md` (`>= 4.5:1` normal text, `>= 3:1` UI boundaries; never use `--color-text-tertiary` for essential copy or interactive boundaries):
 1. `.hero__credential` (`css/hero.css:169`) — mandatory FIUBA/UBA academic status (`FR-001`).
 2. `.about__pillar-evidence` (`css/about.css:249`) — verifiable project evidence lines.
 3. `.about__motto-text` (`css/about.css:308`) — Latin family motto in About.
@@ -75,6 +75,7 @@ Seven readable text selectors currently violate WCAG 2.2 AA (`FR-013`) and `.age
 5. `.footer__location` (`css/footer.css:193`) — Buenos Aires location line.
 6. `.footer__motto` (`css/footer.css:308`) — Latin family motto in Footer.
 7. `.footer__copyright` (`css/footer.css:318-319`) — `#4a4a56` further degraded by `opacity: 0.6`.
+8. `.footer__cv-btn` default border (`css/footer.css:245`) — `1px solid var(--color-text-tertiary)` fails WCAG 2.2 AA 1.4.11 (`>= 3:1` for interactive UI component boundaries).
 
 ### 2.3 Semantic HTML, Keyboard & Target-Size Audit
 1. **Missing `<main>` landmark**: `index.html` places `<section id="hero">` and `<section id="about">` directly inside `<body>`. Wrapping both sections in `<main>` satisfies semantic landmark hierarchy (`FR-013`, `shadcn/SKILL.md`) and remains 100% compatible with `js/scroll-reveal.js` selector `section:not(.hero) .reveal-up`.
@@ -98,7 +99,7 @@ Seven readable text selectors currently violate WCAG 2.2 AA (`FR-013`) and `.age
   - Deferring `--radius-sm`/`--radius-md` tokens — rejected because `PORTFOLIO_TRACEABILITY.md` and `shadcn/SKILL.md` explicitly schedule both tokens for `SPEC-01`.
 
 ### Decision 2 — WCAG 2.2 AA Contrast Remediation Strategy
-- **Decision**: Restrict `--color-text-tertiary` (`#4a4a56`, 2.25:1) exclusively to decorative rules, hairline borders, and non-essential dividers (`--rule-color`, `.about__motto-rule`, `.footer__status-map` border, etc.). Promote all seven readable text selectors (`.hero__credential`, `.about__pillar-evidence`, `.about__motto-text`, `.footer__status-item--dev`, `.footer__location`, `.footer__motto`, `.footer__copyright` — also removing `opacity: 0.6` on copyright) to `var(--color-text-secondary)` (`#8a8a96`, **5.76:1**). Elevate `.footer__status-item--available` text from `--color-text-secondary` to `var(--color-text-primary)` (`#f0ede8`, **16.84:1**) so `Currently Available` (primary text + gold checkmark) remains visually distinct from `In Development` (secondary text + secondary circle).
+- **Decision**: Restrict `--color-text-tertiary` (`#4a4a56`, 2.25:1) exclusively to decorative rules, hairline dividers, and non-interactive borders (`--rule-color`, `.about__motto-rule`, `.footer__status-map` border, etc.). Promote all seven readable text selectors (`.hero__credential`, `.about__pillar-evidence`, `.about__motto-text`, `.footer__status-item--dev`, `.footer__location`, `.footer__motto`, `.footer__copyright` — also removing `opacity: 0.6` on copyright) and the interactive `.footer__cv-btn` default border to `var(--color-text-secondary)` (`#8a8a96`, **5.76:1**, transitioning to `var(--color-accent)` on hover/focus and `var(--color-accent-hover)` on active). Elevate `.footer__status-item--available` text from `--color-text-secondary` to `var(--color-text-primary)` (`#f0ede8`, **16.84:1**) so `Currently Available` (primary text + gold checkmark) remains visually distinct from `In Development` (secondary text + secondary circle).
 - **Rationale**: Achieves full WCAG 2.2 AA compliance (`>= 5.76:1` on every readable label) using existing canonical tokens with zero extra color tokens and preserves clear two-tier visual hierarchy inside `Portfolio Status`.
 - **Alternatives considered**:
   - Introducing a new `--color-text-muted` token (`~#787886`, ~4.6:1) — rejected due to narrower AA safety margin and unnecessary token proliferation.
@@ -122,7 +123,7 @@ Seven readable text selectors currently violate WCAG 2.2 AA (`FR-013`) and `.age
 ### Decision 4 — Repository Consistency & Runtime Timing Fixes Included in `SPEC-01`
 - **Decision**:
   1. Create an empty `.nojekyll` file in the repository root to satisfy Constitution Principle IV and `README.md`.
-  2. Fix the double-delay bug in `js/hero.js` (remove the redundant inline `el.style.transitionDelay = delay + "ms"` while keeping `setTimeout` stagger, or apply `transitionDelay` with a single `requestAnimationFrame` trigger so each item waits `delay` once rather than `2 * delay`), and update the `#footer-year` static fallback in `index.html` from `2025` to `2026`.
+  2. Fix the double-delay bug in `js/hero.js` (apply inline `el.style.transitionDelay = delay + "ms"` and add `.is-visible` inside a double `requestAnimationFrame` so initial `.reveal-up` paint is never coalesced and each item waits `delay` once rather than `2 * delay`), and update the `#footer-year` static fallback in `index.html` from `2025` to `2026`.
   3. Synchronize both `docs/producto/PORTFOLIO_TRACEABILITY.md` (reconciling `MIS-01` to single-file direct download of `docs/valentino_carmona_cv.pdf`, updating scope header to `HERO · ABOUT · FOOTER`, correcting the factual note on `DEP-04` regarding `.hero__scroll` while keeping it `EN_ESPERA` for `US-R4-01`, and recording all `SPEC-01` design/accessibility/typography decisions) and `README.md` (realigned positioning, `Geist` + `DM Mono` `shadcn` dark system, accurate file tree including `css/footer.css`, `img/escudo-de-armas.png`, `.nojekyll`, single `docs/valentino_carmona_cv.pdf`, and the 8 active USM sections).
 - **Rationale**: Eliminates documented repository inconsistencies before `SPEC-02` begins and improves perceived Hero load responsiveness without altering architecture or adding dependencies.
 - **Alternatives considered**:

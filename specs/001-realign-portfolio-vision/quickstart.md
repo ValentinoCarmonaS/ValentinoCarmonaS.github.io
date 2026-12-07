@@ -34,15 +34,15 @@ Get-Item docs/valentino_carmona_cv.pdf | Select-Object Name, Length
 
 ### 2.2 Deprecated Section, Exploratory Wording & Legacy Font Check (`SC-002`, `SC-003`, `FR-004`, `FR-005`, `FR-008`, Constitution V)
 ```powershell
-Select-String -Path index.html, css/*.css -Pattern "Currently exploring|Selected Projects|Personal Backend Projects|EB Garamond|--font-editorial|about__interests" -CaseSensitive:$false
+Select-String -Path index.html, css/*.css -Pattern "Currently exploring|\bexploring\b|\bInterests\b|Selected Projects|Personal Backend Projects|EB[ +]Garamond|--font-editorial|about__interests" -CaseSensitive:$false
 ```
-**Expected outcome**: Zero matches across `index.html` and `css/*.css`.
+**Expected outcome**: Zero matches across `index.html` and `css/*.css` (note: word boundaries prevent false matches against `"interested"`).
 
 ### 2.3 Editorial Truthfulness & Anti-Hype Scan (`SC-006`, `FR-012`, Constitution I)
 ```powershell
-Select-String -Path index.html -Pattern "world-class|production-grade|highly scalable|enterprise-grade|zero technical debt|optimal complexity|senior|graduated|CI/CD|CEFR|C1|C2|B2" -CaseSensitive:$false
+Select-String -Path index.html -Pattern "world-class|production-grade|highly scalable|enterprise-grade|\bcomplete\b|\bperfect\b|zero technical debt|optimal complexity|\bsenior\b|\bgraduated\b|CI/CD|\b(CEFR|C1|C2|B2)\b" -CaseSensitive:$false
 ```
-**Expected outcome**: Zero matches in `index.html`. Manually review all updated paragraphs in `index.html` (`<head>`, `#hero`, `#about`, `#footer`) to verify clear professional English, zero fabricated metrics, and zero retroactive SDD attribution on `PSA & PMTool`, `Balatro Clone`, or `RoomRTC`.
+**Expected outcome**: Zero matches in `index.html` (word boundaries prevent false positives against SVG path coordinates such as `C23.227`). Manually review all updated paragraphs in `index.html` (`<head>`, `#hero`, `#about`, `#footer`) to verify clear professional English, zero fabricated metrics, and zero retroactive SDD attribution on `PSA & PMTool`, `Balatro Clone`, or `RoomRTC`.
 
 ### 2.4 Centralized Token & Hardcoded-Literal Check (Constitution V, `.agents/skills/shadcn/SKILL.md`)
 ```powershell
@@ -58,7 +58,7 @@ Select-String -Path css/base.css, css/hero.css, css/about.css, css/footer.css -P
 1. Open `http://localhost:8080/` in desktop (`1440x900`, `1280x800`) and mobile (`390x844`, `360x800`) viewports.
 2. Perform a timed `< 30 seconds` scan of `#hero`:
    - Confirm immediate visibility of: `Valentino Carmona`, `Backend Software Engineering` + AI-assisted development under Spec-Driven Development (`SDD`), `Computer Engineering Student · FIUBA / UBA` (in progress), and all four controls (`GitHub`, `LinkedIn`, `Email`, `Download CV`).
-   - Confirm Hero staggered entrance finishes crisply (`< 1s` stagger completion after `js/hero.js` single-delay fix).
+   - Confirm Hero staggered entrance animates smoothly without snapping and finishes crisply (`530ms` final stagger trigger `< 1s`, `~1.23s` full transition settle after the double-`rAF` single-delay fix in `js/hero.js`).
 3. Inspect `<title>`, `meta[name="description"]`, `meta[property="og:title"]`, and `meta[property="og:description"]` in DevTools Elements.
 4. **Expected outcome**: All 4 Hero items are clear in `< 30s`; `<title>` and meta descriptions consistently state Backend Software Engineering + AI-assisted SDD; zero clipping or horizontal overflow.
 
@@ -105,10 +105,10 @@ Run the following checks in Chrome DevTools across desktop (`1280px`, `1440px`, 
 2. **Semantic Landmarks & Headings**: Confirm `<main>` wraps `#hero` and `#about`, `<footer>` wraps `#footer`, exactly one `<h1>` exists (`Valentino Carmona`), and heading order flows cleanly (`h1` -> `h2` -> `h3`) including `Portfolio Status` headings.
 3. **Keyboard-Only Operability**: Press `Tab` / `Shift+Tab` from top to bottom without using a mouse:
    - Confirm every interactive link/button in `#hero` and `#footer` receives a visible `:focus-visible` gold ring (`2px solid var(--color-accent)`), activates via `Enter`, and announces a clear descriptive label.
-4. **WCAG 2.2 AA Contrast**: Inspect computed foreground/background contrast via DevTools Accessibility / Contrast Inspector on:
-   - `.hero__credential`, `.about__pillar-evidence`, `.about__motto-text`, `.footer__status-item--available`, `.footer__status-item--dev`, `.footer__location`, `.footer__motto`, `.footer__copyright`.
-   - **Expected**: Every readable text element achieves `>= 4.5:1` (`>= 5.76:1` per [research.md](research.md)); `--color-text-tertiary` appears only on decorative borders/rules.
-5. **Touch Targets**: At `390x844` mobile viewport, confirm `.hero__link`, `.hero__cv-btn`, `.footer__link`, and `.footer__cv-btn` achieve `>= 44x44px` effective hit targets.
+4. **WCAG 2.2 AA Contrast**: Inspect computed foreground/background and UI-boundary contrast via DevTools Accessibility / Contrast Inspector on:
+   - `.hero__credential`, `.about__pillar-evidence`, `.about__motto-text`, `.footer__status-item--available`, `.footer__status-item--dev`, `.footer__location`, `.footer__motto`, `.footer__copyright`, and `.footer__cv-btn` default border (`var(--color-text-secondary)`).
+   - **Expected**: Every readable text element achieves `>= 4.5:1` (`>= 5.76:1` per [research.md](research.md)) and `.footer__cv-btn` default border achieves `>= 3:1` (`5.76:1`); `--color-text-tertiary` appears only on decorative borders/rules.
+5. **Target Sizes**: Confirm `.hero__link`, `.hero__cv-btn`, `.footer__link`, and `.footer__cv-btn` achieve `>= 24x24px` effective hit targets on desktop (`1280px`–`1920px`, WCAG 2.2 AA 2.5.8) and `>= 44x44px` effective touch targets on mobile (`390x844`).
 6. **Reduced Motion**: Enable `Emulate CSS media feature prefers-reduced-motion: reduce` in DevTools Rendering tab and reload:
    - **Expected**: All `.reveal-up` elements render immediately at `opacity: 1` with `transform: none` and zero animation flicker.
 7. **Shadcn Visual Conformance**: Confirm computed `font-family` on `h1`–`h3` resolves to `Geist` (`font-style: normal`), monospace labels resolve to `DM Mono`, buttons have `4px` radius (`--radius-sm`), and `.about__media` has `6px` radius (`--radius-md`).
@@ -119,10 +119,11 @@ Run the following checks in Chrome DevTools across desktop (`1280px`, `1440px`, 
 
 Before marking `SPEC-01` complete:
 1. Inspect `docs/producto/PORTFOLIO_TRACEABILITY.md`:
-   - Header reflects `HERO · ABOUT · FOOTER` and current date.
+   - Header reflects `HERO · ABOUT · FOOTER` and current date (`2026-12-07`).
+   - `DEP-02` reflects the realigned Hero statement and `.about__practice` sub-block (no stale `"Intereses actuales"` wording).
    - `MIS-01` documents direct single-file download of `docs/valentino_carmona_cv.pdf` matching live `index.html`.
    - `DEP-04` factual note accurately states `.hero__scroll` does not currently exist (still `EN_ESPERA` for `US-R4-01`).
-   - Section 3 logs all `SPEC-01` decisions (positioning, `Interests` removal, 8-section `Footer`, `Geist` + radii migration, WCAG 2.2 AA contrast remediation, semantic landmarks, `js/hero.js` fix).
+   - Section 3 includes `HERO` (`700ms` single-delay animation, updated statement & CV), `ABOUT`, `FOOTER` (new table), and `SISTEMA VISUAL GLOBAL` (marking the `SPEC-01` migration block completed), logging all `SPEC-01` decisions (positioning, `Interests` removal, 8-section `Footer`, `Geist` + radii migration, WCAG 2.2 AA contrast & `.footer__cv-btn` border remediation, semantic landmarks, `js/hero.js` fix).
 2. Inspect `README.md`:
    - Opening positioning aligns with Backend Software Engineering + AI-assisted SDD.
    - Directory tree reflects actual files (`.nojekyll`, `css/footer.css`, `img/escudo-de-armas.png`, single `docs/valentino_carmona_cv.pdf`).

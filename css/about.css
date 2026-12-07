@@ -39,13 +39,11 @@
   left: 0;
   right: 0;
   height: var(--rule-width);
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--color-text-tertiary) 20%,
-    var(--color-text-tertiary) 80%,
-    transparent 100%
-  );
+  background: linear-gradient(to right,
+      transparent 0%,
+      var(--color-text-tertiary) 20%,
+      var(--color-text-tertiary) 80%,
+      transparent 100%);
   z-index: 1;
 }
 
@@ -95,12 +93,12 @@
   filter: brightness(0.78) saturate(0.85);
   /* Fade all four edges into the background */
   -webkit-mask-image:
-    linear-gradient(to right,  transparent 0%,  black 12%, black 88%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%,  black 10%, black 90%, transparent 100%);
+    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
   -webkit-mask-composite: destination-in;
   mask-image:
-    linear-gradient(to right,  transparent 0%,  black 12%, black 88%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%,  black 10%, black 90%, transparent 100%);
+    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
   mask-composite: intersect;
   transition: filter var(--duration-slow) var(--ease-out-quad);
 }
@@ -315,6 +313,7 @@
 /* ── Responsive: tablet ──────────────────────────────────────── */
 
 @media (max-width: 900px) {
+
   /* Media-text: stack image above text */
   .about__media-text {
     grid-template-columns: 1fr;
@@ -364,11 +363,11 @@
     aspect-ratio: 16 / 8;
     /* Softer fade on mobile — image is already narrow */
     -webkit-mask-image:
-      linear-gradient(to right,  transparent 0%,  black 8%, black 92%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%,  black 8%, black 92%, transparent 100%);
+      linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
     mask-image:
-      linear-gradient(to right,  transparent 0%,  black 8%, black 92%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%,  black 8%, black 92%, transparent 100%);
+      linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
   }
 
   .about__statement {
@@ -406,4 +405,3 @@
     font-size: var(--text-xl);
   }
 }
-

@@ -145,7 +145,7 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 > **NOTE: Audit live CV links against `PORTFOLIO_TRACEABILITY.md` and `README.md` FIRST to confirm current `MIS-01` and documentation drift.**
 
-- [ ] T019 [US4] Audit `#hero` and `#footer` `Download CV` triggers in `index.html` against `docs/valentino_carmona_cv.pdf`, `docs/producto/PORTFOLIO_TRACEABILITY.md` (`MIS-01`), and `README.md` per `specs/001-realign-portfolio-vision/quickstart.md` Sections 3 (Scenario D) and 5
+- [X] T019 [US4] Audit `#hero` and `#footer` `Download CV` triggers in `index.html` against `docs/valentino_carmona_cv.pdf`, `docs/producto/PORTFOLIO_TRACEABILITY.md` (`MIS-01`), and `README.md` per `specs/001-realign-portfolio-vision/quickstart.md` Sections 3 (Scenario D) and 5
 
 ### Implementation for User Story 4
 

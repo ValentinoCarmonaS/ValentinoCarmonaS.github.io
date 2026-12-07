@@ -118,16 +118,16 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 > **NOTE: Run baseline checks FIRST and record obsolete status labels, `<p>` heading semantics, and `2.25:1` contrast failures before editing Footer files.**
 
-- [ ] T015 [US3] Run baseline `Footer` section-map, semantic heading, and contrast checks against `index.html` and `css/footer.css` per `specs/001-realign-portfolio-vision/quickstart.md` Sections 2.2 and 3 (Scenario C)
+- [X] T015 [US3] Run baseline `Footer` section-map, semantic heading, and contrast checks against `index.html` and `css/footer.css` per `specs/001-realign-portfolio-vision/quickstart.md` Sections 2.2 and 3 (Scenario C)
 
 ### Implementation for User Story 3
 
-- [ ] T016 [US3] Promote `#footer-status-heading` to `<h2>` and status group labels to `<h3>`, replace `.footer__status-map` items with the exact 8 non-interactive USM sections (`Hero`, `About / Engineering Identity` under `Currently Available`; `Engineering Profile`, `Projects`, `Engineering Practices`, `Algorithms & Data Structures`, `Education`, `Contact` under `In Development`), update `.footer__discipline` to `Backend Software Engineering · AI-Assisted SDD`, and update static `#footer-year` fallback to `2026` in `index.html`
-- [ ] T017 [P] [US3] Update header comment to `Shadcn Dark Developer-First`, migrate `.footer__name` to upright `var(--font-sans)`, preserve monospace styling on `h2.footer__status-label` and `h3.footer__status-group-label`, elevate `.footer__status-item--available` to `var(--color-text-primary)` (`16.84:1`), remediate `.footer__status-item--dev`, `.footer__location`, `.footer__motto`, `.footer__copyright` (removing `opacity: 0.6`), and `.footer__cv-btn` default border (`5.76:1`, WCAG 2.2 AA 1.4.11) to `var(--color-text-secondary)`, add `var(--radius-sm)` and `:active` states, replace hardcoded icon/font literals, and enforce `>= 24x24px` desktop target size and `>= 44x44px` mobile touch targets in `css/footer.css`
+- [X] T016 [US3] Promote `#footer-status-heading` to `<h2>` and status group labels to `<h3>`, replace `.footer__status-map` items with the exact 8 non-interactive USM sections (`Hero`, `About / Engineering Identity` under `Currently Available`; `Engineering Profile`, `Projects`, `Engineering Practices`, `Algorithms & Data Structures`, `Education`, `Contact` under `In Development`), update `.footer__discipline` to `Backend Software Engineering · AI-Assisted SDD`, and update static `#footer-year` fallback to `2026` in `index.html`
+- [X] T017 [P] [US3] Update header comment to `Shadcn Dark Developer-First`, migrate `.footer__name` to upright `var(--font-sans)`, preserve monospace styling on `h2.footer__status-label` and `h3.footer__status-group-label`, elevate `.footer__status-item--available` to `var(--color-text-primary)` (`16.84:1`), remediate `.footer__status-item--dev`, `.footer__location`, `.footer__motto`, `.footer__copyright` (removing `opacity: 0.6`), and `.footer__cv-btn` default border (`5.76:1`, WCAG 2.2 AA 1.4.11) to `var(--color-text-secondary)`, add `var(--radius-sm)` and `:active` states, replace hardcoded icon/font literals, and enforce `>= 24x24px` desktop target size and `>= 44x44px` mobile touch targets in `css/footer.css`
 
 ### Verification (Green) for User Story 3
 
-- [ ] T018 [US3] Re-run Scenario C (`0` links inside `.footer__status-map`, exact 8 USM items, Hero/Footer symmetry) and `Footer` WCAG/responsive checks against `index.html` and `css/footer.css` per `specs/001-realign-portfolio-vision/quickstart.md`
+- [X] T018 [US3] Re-run Scenario C (`0` links inside `.footer__status-map`, exact 8 USM items, Hero/Footer symmetry) and `Footer` WCAG/responsive checks against `index.html` and `css/footer.css` per `specs/001-realign-portfolio-vision/quickstart.md`
 
 **Checkpoint**: User Stories 1, 2, and 3 are all complete and independently verified.
 

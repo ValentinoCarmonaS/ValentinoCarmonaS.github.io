@@ -118,7 +118,7 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 > **NOTE: Run baseline checks FIRST and record obsolete status labels, `<p>` heading semantics, and `2.25:1` contrast failures before editing Footer files.**
 
-- [ ] T015 [US3] Run baseline `Footer` section-map, semantic heading, and contrast checks against `index.html` and `css/footer.css` per `specs/001-realign-portfolio-vision/quickstart.md` Sections 2.2 and 3 (Scenario C)
+- [X] T015 [US3] Run baseline `Footer` section-map, semantic heading, and contrast checks against `index.html` and `css/footer.css` per `specs/001-realign-portfolio-vision/quickstart.md` Sections 2.2 and 3 (Scenario C)
 
 ### Implementation for User Story 3
 

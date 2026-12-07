@@ -63,17 +63,17 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 > **NOTE: Run baseline checks FIRST and record current failures before editing Hero files.**
 
-- [ ] T006 [US1] Run baseline Hero, metadata, contrast (`2.25:1` on `.hero__credential`), and timing checks against `index.html`, `css/hero.css`, and `js/hero.js` per `specs/001-realign-portfolio-vision/quickstart.md` Sections 2.2, 2.3, and 3 (Scenario A)
+- [X] T006 [US1] Run baseline Hero, metadata, contrast (`2.25:1` on `.hero__credential`), and timing checks against `index.html`, `css/hero.css`, and `js/hero.js` per `specs/001-realign-portfolio-vision/quickstart.md` Sections 2.2, 2.3, and 3 (Scenario A)
 
 ### Implementation for User Story 1
 
-- [ ] T007 [US1] Update `<title>`, `meta[name="description"]`, `meta[property="og:title"]`, `meta[property="og:description"]`, `.hero__kicker` (`Backend Software Engineering · AI-Assisted SDD`), `.hero__statement`, and accessible labels on `GitHub`, `LinkedIn`, and `Email` links (preserving `Valentino Carmona`, `Computer Engineering Student · FIUBA / UBA`, untouched `og:image`, and leaving `Download CV` standardization to `T020`) in `index.html`
-- [ ] T008 [P] [US1] Update header comment to `Shadcn Dark Developer-First`, migrate `.hero__name` to upright `var(--font-sans)` (`--weight-semibold`), tune `.hero__statement` `max-width`, remediate `.hero__credential` color from `--color-text-tertiary` to `var(--color-text-secondary)` (`5.76:1`), add `var(--radius-sm)` and `:active` states on `.hero__cv-btn`/`.hero__link`, and enforce `>= 24x24px` desktop target size, `>= 44x44px` mobile touch targets, and `flex-wrap` overflow protection in `css/hero.css`
-- [ ] T009 [P] [US1] Fix the double-delay reveal bug by applying `transitionDelay` once and triggering `.is-visible` inside a double `requestAnimationFrame` (preventing initial-frame transition coalescing), and remove the unused `DURATION` constant in `js/hero.js`
+- [X] T007 [US1] Update `<title>`, `meta[name="description"]`, `meta[property="og:title"]`, `meta[property="og:description"]`, `.hero__kicker` (`Backend Software Engineering · AI-Assisted SDD`), `.hero__statement`, and accessible labels on `GitHub`, `LinkedIn`, and `Email` links (preserving `Valentino Carmona`, `Computer Engineering Student · FIUBA / UBA`, untouched `og:image`, and leaving `Download CV` standardization to `T020`) in `index.html`
+- [X] T008 [P] [US1] Update header comment to `Shadcn Dark Developer-First`, migrate `.hero__name` to upright `var(--font-sans)` (`--weight-semibold`), tune `.hero__statement` `max-width`, remediate `.hero__credential` color from `--color-text-tertiary` to `var(--color-text-secondary)` (`5.76:1`), add `var(--radius-sm)` and `:active` states on `.hero__cv-btn`/`.hero__link`, and enforce `>= 24x24px` desktop target size, `>= 44x44px` mobile touch targets, and `flex-wrap` overflow protection in `css/hero.css`
+- [X] T009 [P] [US1] Fix the double-delay reveal bug by applying `transitionDelay` once and triggering `.is-visible` inside a double `requestAnimationFrame` (preventing initial-frame transition coalescing), and remove the unused `DURATION` constant in `js/hero.js`
 
 ### Verification (Green) for User Story 1
 
-- [ ] T010 [US1] Re-run Scenario A, `< 30s` scan, contrast, keyboard focus, and zero-overflow checks across desktop and mobile viewports against `index.html`, `css/hero.css`, and `js/hero.js` per `specs/001-realign-portfolio-vision/quickstart.md`
+- [X] T010 [US1] Re-run Scenario A, `< 30s` scan, contrast, keyboard focus, and zero-overflow checks across desktop and mobile viewports against `index.html`, `css/hero.css`, and `js/hero.js` per `specs/001-realign-portfolio-vision/quickstart.md`
 
 **Checkpoint**: User Story 1 (MVP) is complete and independently verified.
 

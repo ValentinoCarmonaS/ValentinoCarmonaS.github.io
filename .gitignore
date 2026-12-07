@@ -118,3 +118,11 @@ pnpm-debug.log*
 *.orig
 tmp/
 temp/
+
+# ------------------------------------------------------------------------------
+# Playwright testing
+# ------------------------------------------------------------------------------
+playwright-report/
+playwright-videos/
+playwright-screenshots/
+.playwright-mcp/

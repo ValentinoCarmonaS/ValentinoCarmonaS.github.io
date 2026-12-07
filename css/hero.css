@@ -7,7 +7,7 @@
  *                            statement, credential, CTA block
  *   Right column (photo):   portrait, gradient-masked into noir
  *
- * Visual system: Editorial Noir / Luxury Minimal
+ * Visual system: Shadcn Dark Developer-First
  */
 
 /* ── Section container ───────────────────────────────────────── */
@@ -121,17 +121,18 @@
   letter-spacing: var(--tracking-widest);
   color: var(--color-accent);
   text-transform: uppercase;
+  overflow-wrap: break-word;
   margin-bottom: var(--space-5);
   /* Stagger transition applied by JS via data-delay */
 }
 
-/* Name — editorial display */
+/* Name — display */
 
 .hero__name {
-  font-family: var(--font-editorial);
+  font-family: var(--font-sans);
   font-size: clamp(var(--text-3xl), 9vw, var(--text-5xl));
-  font-weight: var(--weight-regular);
-  font-style: italic;
+  font-weight: var(--weight-semibold);
+  font-style: normal;
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-tight);
   color: var(--color-text-primary);
@@ -155,7 +156,7 @@
   font-weight: var(--weight-light);
   color: var(--color-text-secondary);
   line-height: var(--leading-loose);
-  max-width: 38ch;
+  max-width: 46ch;
   margin-bottom: var(--space-4);
 }
 
@@ -166,7 +167,7 @@
   font-size: var(--text-xs);
   font-weight: var(--weight-light);
   letter-spacing: var(--tracking-wide);
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
   margin-bottom: var(--space-12);
 }
 
@@ -183,6 +184,7 @@
 
 .hero__links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-6);
 }
@@ -190,8 +192,10 @@
 /* Individual icon link */
 
 .hero__link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  min-height: 1.5rem;
+  padding-block: var(--space-1);
   gap: var(--space-2);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -199,6 +203,7 @@
   letter-spacing: var(--tracking-wide);
   color: var(--color-text-secondary);
   text-transform: uppercase;
+  border-radius: var(--radius-sm);
   transition:
     color var(--duration-fast) var(--ease-out-quad);
 }
@@ -215,11 +220,16 @@
   color: var(--color-accent);
 }
 
+.hero__link:active {
+  color: var(--color-accent-hover);
+}
+
 /* Primary CTA: Download CV */
 
 .hero__cv-btn {
   display: inline-flex;
   align-items: center;
+  min-height: 2.75rem;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-6);
   font-family: var(--font-mono);
@@ -229,10 +239,12 @@
   text-transform: uppercase;
   color: var(--color-accent);
   border: var(--rule-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
   background: transparent;
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-out-quad),
+    border-color var(--duration-fast) var(--ease-out-quad),
     color var(--duration-fast) var(--ease-out-quad);
 }
 
@@ -246,6 +258,12 @@
 .hero__cv-btn:hover,
 .hero__cv-btn:focus-visible {
   background-color: var(--color-accent);
+  color: var(--color-bg-base);
+}
+
+.hero__cv-btn:active {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
   color: var(--color-bg-base);
 }
 
@@ -293,7 +311,11 @@
   }
 
   .hero__links {
-    gap: var(--space-5);
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .hero__link {
+    min-height: 2.75rem;
   }
 
   /* Photo hidden on mobile — content has full priority */

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * hero.js
  * Hero section — staggered reveal animation
  *
@@ -18,8 +18,7 @@
   "use strict";
 
   const STAGGER_STEP = 90;   // ms between each element
-  const BASE_DELAY   = 80;   // ms before the first reveal
-  const DURATION     = 640;  // ms — matches CSS var(--duration-slow)
+  const BASE_DELAY = 80;   // ms before the first reveal
 
   function revealHeroElements() {
     const elements = document.querySelectorAll(".hero .reveal-up");
@@ -28,13 +27,17 @@
       const step = parseInt(el.getAttribute("data-delay") || "0", 10);
       const delay = BASE_DELAY + step * STAGGER_STEP;
 
-      // Set transition-delay inline so each element has its own timing.
-      // CSS class handles the actual transition property.
+      // Apply transition-delay once; double rAF ensures the initial
+      // .reveal-up state is painted before adding .is-visible.
       el.style.transitionDelay = delay + "ms";
+    });
 
-      setTimeout(function () {
-        el.classList.add("is-visible");
-      }, delay);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        elements.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      });
     });
   }
 

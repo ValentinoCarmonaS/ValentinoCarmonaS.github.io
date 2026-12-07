@@ -155,7 +155,7 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 ### Verification (Green) for User Story 4
 
-- [ ] T023 [US4] Re-run Scenario D (HTTP `200` direct PDF download from `#hero` and `#footer`, link validation, `0` console errors) and Section 5 documentation sync audit against `index.html`, `docs/valentino_carmona_cv.pdf`, `docs/producto/PORTFOLIO_TRACEABILITY.md`, and `README.md` per `specs/001-realign-portfolio-vision/quickstart.md`
+- [X] T023 [US4] Re-run Scenario D (HTTP `200` direct PDF download from `#hero` and `#footer`, link validation, `0` console errors) and Section 5 documentation sync audit against `index.html`, `docs/valentino_carmona_cv.pdf`, `docs/producto/PORTFOLIO_TRACEABILITY.md`, and `README.md` per `specs/001-realign-portfolio-vision/quickstart.md`
 
 **Checkpoint**: All four User Stories (`US1`–`US4`) are complete and independently verified.
 

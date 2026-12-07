@@ -73,7 +73,7 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 ### Verification (Green) for User Story 1
 
-- [ ] T010 [US1] Re-run Scenario A, `< 30s` scan, contrast, keyboard focus, and zero-overflow checks across desktop and mobile viewports against `index.html`, `css/hero.css`, and `js/hero.js` per `specs/001-realign-portfolio-vision/quickstart.md`
+- [X] T010 [US1] Re-run Scenario A, `< 30s` scan, contrast, keyboard focus, and zero-overflow checks across desktop and mobile viewports against `index.html`, `css/hero.css`, and `js/hero.js` per `specs/001-realign-portfolio-vision/quickstart.md`
 
 **Checkpoint**: User Story 1 (MVP) is complete and independently verified.
 

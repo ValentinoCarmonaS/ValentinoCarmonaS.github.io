@@ -100,7 +100,7 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 ### Verification (Green) for User Story 2
 
-- [ ] T014 [US2] Re-run Scenario B, deprecated-term scan (`0` matches for `"Currently exploring"` / `about__interests`), and `About` contrast/responsive checks against `index.html` and `css/about.css` per `specs/001-realign-portfolio-vision/quickstart.md`
+- [X] T014 [US2] Re-run Scenario B, deprecated-term scan (`0` matches for `"Currently exploring"` / `about__interests`), and `About` contrast/responsive checks against `index.html` and `css/about.css` per `specs/001-realign-portfolio-vision/quickstart.md`
 
 **Checkpoint**: User Stories 1 and 2 are both complete and independently verified.
 

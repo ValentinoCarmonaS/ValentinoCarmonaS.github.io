@@ -30,7 +30,7 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 **Purpose**: Establish static GitHub Pages deployment marker and verify immutable baseline assets before editing UI code.
 
-- [ ] T001 Create empty GitHub Pages static-serving marker file in `.nojekyll`
+- [X] T001 Create empty GitHub Pages static-serving marker file in `.nojekyll`
 - [ ] T002 [P] Verify single CV PDF asset exists, is non-empty, and is readable at `docs/valentino_carmona_cv.pdf` per `specs/001-realign-portfolio-vision/quickstart.md` Section 2.1
 
 ---

@@ -1,8 +1,8 @@
 # PORTFOLIO_TRACEABILITY.md
 
 **Documento:** Trazabilidad de dependencias e informacion faltante
-**Scope actual:** HERO (Section 01) · ABOUT (Section 02)
-**Ultima actualizacion:** 2026-12-06
+**Scope actual:** HERO (Section 01) · ABOUT (Section 02) · FOOTER
+**Ultima actualizacion:** 2026-12-07
 
 ---
 
@@ -46,20 +46,20 @@ Tambien se elimino min-height: 100dvh para evitar espacio muerto en pantallas ul
 
 ### DEP-02 -- ABOUT / ENGINEERING IDENTITY
 
-**Estado:** RESUELTO -- seccion About construida y aprobada (2026-09-12)
+**Estado:** RESUELTO -- seccion About construida y realineada a `SPEC-01` (2026-12-07)
 
 **Implementacion:**
 La seccion About amplia el statement del Hero sin repetirlo.
-- Hero statement: "Building backend systems with a focus on software design, databases, and systems engineering." (sintesis de una linea)
-- About: desarrolla intereses tecnicos (sistemas, protocolos, concurrencia, estado), filosofia de ingenieria (Understand / Design / Go Deep), intereses actuales (AI Agents, SDD) y motto familiar.
+- Hero statement: "Building backend systems with a focus on software design, databases, systems engineering, and AI-assisted development under Spec-Driven Development (SDD)." (sintesis de una linea)
+- About: desarrolla el enfoque de diseno y runtime (sistemas, protocolos, concurrencia, estado), filosofia de ingenieria (Understand / Design / Go Deep), practica aplicada y foco tecnico bajo supervision humana (`.about__practice`) y motto familiar.
 
 **Componentes implementados:**
-- Media + Intro: grid 55/45 (imagen izq / texto der) con about-identity.png
-- Tres pilares de ingenieria: 01 Understand · 02 Design · 03 Go Deep
-- Intereses actuales: AI Agents & Agentic Software Development · Spec-Driven Development (SDD)
-- Motto: "Sicvt Lvcifer Lvcet in Avrora ita est gens Carmona"
+- Media + Intro: grid 55/45 (imagen izq / texto der) con `about-identity.png` y marco `1px` + `--radius-md` (`6px`)
+- Tres pilares de ingenieria: 01 Understand · 02 Design · 03 Go Deep (sin links a casos no publicados ni atribucion retroactiva de SDD)
+- Practica aplicada y foco tecnico (`.about__practice`, `Applied Practice & Technical Focus`): SDD y flujos de AI agentica aplicados diariamente bajo supervision humana + lista de 7 focos tecnicos (`Software Design`, `Systems`, `Protocols`, `Concurrency`, `State`, `Agentic AI`, `Spec-Driven Development (SDD)`). Se elimino por completo `.about__interests*` y cualquier phrasing exploratorio.
+- Motto: "Sicvt Lvcifer Lvcet in Avrora ita est gens Carmona" (`role="note"`)
 
-**Archivos afectados:** index.html (#about), css/about.css
+**Archivos afectados:** `index.html` (`#about`), `css/about.css`
 
 ---
 
@@ -82,19 +82,17 @@ El email y el LinkedIn ya estan expuestos en el CTA del Hero. La seccion Contact
 
 ### DEP-04 -- FOOTER / SCROLL INDICATOR
 
-**Estado:** EN_ESPERA -- se resuelve cuando exista la siguiente seccion
+**Estado:** EN_ESPERA -- reservado para `US-R4-01` (navegacion y transicion entre secciones)
 
 **Detalle:**
-El Scroll Indicator del Hero es actualmente decorativo. Si se activa como anchor link hacia la siguiente seccion, el ID objetivo debe existir antes de activar el comportamiento.
+Nota factual (`2026-12-07`): el elemento `.hero__scroll` no existe actualmente en `index.html` ni en `css/hero.css`. Si en `US-R4-01` se incorpora un indicador de scroll interactivo hacia la siguiente seccion (`#about`), debe implementarse como anchor link accesible hacia un ID existente.
 
-**Accion requerida:**
-Cuando se construya la seccion siguiente (#about o similar), agregar el href correspondiente:
+**Accion requerida cuando se implemente (`US-R4-01`):**
+Agregar el anchor correspondiente apuntando a `#about` (que ya cuenta con `id="about"` en `index.html`):
 
   <a class="hero__scroll" href="#about" aria-label="Scroll to About section">
 
-Y agregar id="about" al elemento correspondiente en la siguiente seccion.
-
-**Archivo afectado:** index.html -> .hero__scroll wrapper (actualmente es un <div>).
+**Archivo afectado:** Ninguno por ahora (`index.html` y `css/hero.css` cuando se implemente `US-R4-01`).
 
 ---
 
@@ -105,14 +103,13 @@ Y agregar id="about" al elemento correspondiente en la siguiente seccion.
 ### MIS-01 -- CV PDF en repositorio
 
 **Clasificacion original:** CRITICO
-**Estado:** RESUELTO
+**Estado:** RESUELTO (`SPEC-01`, 2026-12-07)
 
 **Detalle:**
-El boton "Download CV" apuntaba a docs/valentino_carmona_cv.pdf como placeholder de un unico archivo.
+El portfolio mantiene un unico documento de CV verificado en el repositorio (`docs/valentino_carmona_cv.pdf`), sin variantes separadas `_en`/`_es` ni selectores desplegables.
 
-**Resolucion:** 
-Se dividio en dos versiones: `docs/valentino_carmona_cv_en.pdf` (English) y `docs/valentino_carmona_cv_es.pdf` (Español).
-Para preservar la direccion visual sin duplicar botones primarios, se implemento un dropdown accesible (`.hero__cv-dropdown`) con trigger on-click, soporte completo de teclado (ARIA menu pattern), fondo elevated (`#111115`) con borde gold sutil y descarga directa con auto-cierre.
+**Resolucion:**
+Ambos botones `Download CV` (`.hero__cv-btn` en `#hero` y `.footer__cv-btn` en `#footer`) apuntan directamente a `docs/valentino_carmona_cv.pdf` con `aria-label="Download CV (PDF)"` y atributo `download`, garantizando descarga directa HTTP `200` sin dropdowns ni archivos faltantes.
 
 ---
 
@@ -180,10 +177,12 @@ Si en un sistema no hay ningun cliente de correo configurado como predeterminado
 | Layout | Fixed-width grid 1200px centrado (.page), 2 columnas 55/45 texto+foto | Full-bleed, foto absoluta escapando el contenedor |
 | Foto | In-flow, columna derecha 45fr, gradient mask izq+inferior | Absoluta mitad derecha, foto oculta |
 | Acento | Structural gold rule (linea separadora) #c9a96e | Gradient headline, Ambient glow |
-| Statement | "Building backend systems with a focus on software design, databases, and systems engineering." | 3 alternativas de voz |
-| CTA block | 3 icon links + 1 primary button (CV) | Solo GitHub+CV, 4 links planos |
-| Descarga de CV | Boton unico con dropdown bilingue (EN/ES) on-click | Dos botones paralelos |
-| Animacion de entrada | Staggered fade-up, 90ms stagger, 640ms, ease-out-expo | Sin animacion, typewriter, clip-path reveal |
+| Statement | "Building backend systems with a focus on software design, databases, systems engineering, and AI-assisted development under Spec-Driven Development (SDD)." | Version anterior sin AI-assisted SDD |
+| Kicker | "Backend Software Engineering · AI-Assisted SDD" | Kicker previo sin SDD |
+| CTA block | 3 icon links + 1 primary button (CV), radios `--radius-sm` (`4px`), targets `>= 24x24px` desktop y `>= 44x44px` mobile | Solo GitHub+CV, 4 links planos |
+| Descarga de CV | Descarga directa de archivo unico `docs/valentino_carmona_cv.pdf` (`aria-label="Download CV (PDF)"`, `download`) | Dropdown bilingue (`_en`/`_es`) con archivos inexistentes |
+| Animacion de entrada | Staggered fade-up, 90ms stagger, `700ms`, ease-out-expo, single-delay con doble `requestAnimationFrame` en `js/hero.js` | Doble delay accidental (`setTimeout` + `transitionDelay`), sin animacion |
+| Semantica y contraste | `<main id="main-content">` envolviendo `#hero` y `#about`; `.hero__credential` en `var(--color-text-secondary)` (`5.76:1`, WCAG 2.2 AA) | `.hero__credential` en `--color-text-tertiary` (`2.25:1`) |
 | Background | Grain noise SVG sobre #0b0b0d | Solo color plano, codigo decorativo |
 | Idioma | English only | Ingles + espanol con toggle |
 | Foto en mobile | Oculta | Reducida o visible |
@@ -195,24 +194,37 @@ Si en un sistema no hay ningun cliente de correo configurado como predeterminado
 | Decision | Valor elegido | Alternativas descartadas |
 |----------|---------------|--------------------------|
 | Layout | Fixed-width 1200px (.page), columna unica de contenido | Grid con sidebar de indice como el Hero |
-| Media + Intro | Grid 55/45 (imagen izq / texto der) | Solo texto, imagen arriba full-width |
-| Heading | "Hello!" (tono personal, apertura directa) | "Engineering Identity" (demasiado formal) |
-| Pilares | 3 articulos: Understand / Design / Go Deep, grid 3 columnas | Lista, tabs, acordeon |
+| Media + Intro | Grid 55/45 (imagen izq / texto der), `border: 1px solid var(--rule-color)` y `--radius-md` (`6px`) | `outline`, sin marco en mobile |
+| Heading | "Hello!" en `var(--font-sans)` (`Geist`, upright) | "Engineering Identity", `EB Garamond` italic |
+| Pilares | 3 articulos: Understand / Design / Go Deep, grid 3 columnas, sin links a casos no publicados ni atribucion retroactiva de SDD | Lista, tabs, acordeon |
+| Practica aplicada | Sub-bloque `.about__practice` (`Applied Practice & Technical Focus`) con SDD/AI bajo supervision humana y 7 focos tecnicos | Seccion independiente `Interests` o phrasing exploratorio |
+| Contraste y semantica | `.about__pillar-evidence` y `.about__motto-text` en `var(--color-text-secondary)` (`5.76:1`, WCAG 2.2 AA); `role="note"` en `.about__motto` | `--color-text-tertiary` (`2.25:1`) |
 | Separador de secciones | Regla gold clamp(3rem, 8vw, 5rem) | Sin separador, borde completo |
 | Foto About | about-identity.png, 16:9, masked 4 bordes, brightness reducida | Sin imagen, ilustracion geometrica |
 | Idioma | English only | Bilingue |
+
+### FOOTER
+
+| Decision | Valor elegido | Alternativas descartadas |
+|----------|---------------|--------------------------|
+| Portfolio Status | 8 secciones USM exactas como indicadores de solo lectura (`0` links): 2 `Currently Available` (`Hero`, `About / Engineering Identity`) y 6 `In Development` (`Engineering Profile`, `Projects`, `Engineering Practices`, `Algorithms & Data Structures`, `Education`, `Contact`) | `Selected Projects`, `Personal Backend Projects`, `Interests`, items clickeables |
+| Posicionamiento | `.footer__discipline` alineado 1:1 con Hero (`Backend Software Engineering · AI-Assisted SDD`) | Disciplina previa sin SDD |
+| Semantica | `#footer-status-heading` promovido a `<h2>` y titulos de grupo a `<h3>`; fallback estatico `#footer-year` en `2026` | `<p>` para titulos de seccion |
+| Contraste y UI | `.footer__status-item--available` en `var(--color-text-primary)` (`16.84:1`); `--dev`, ubicacion, motto, copyright (sin `opacity: 0.6`) y borde por defecto de `.footer__cv-btn` en `var(--color-text-secondary)` (`5.76:1`, WCAG 2.2 AA 1.4.11); radios `--radius-sm` (`4px`); targets `>= 24x24px` desktop y `>= 44x44px` mobile | `--color-text-tertiary` (`2.25:1`), `opacity: 0.6` |
+| Descarga de CV | `.footer__cv-btn` con `href="docs/valentino_carmona_cv.pdf"`, `aria-label="Download CV (PDF)"` y `download` | Dropdown bilingue o etiqueta ambigua |
 
 ### SISTEMA VISUAL GLOBAL (Decision 2026-12-06)
 
 | Decision | Valor elegido | Alternativas descartadas |
 |----------|---------------|--------------------------|
 | Sistema de componentes | `shadcn` dark developer-first (`.agents/skills/shadcn/SKILL.md`) en Vanilla CSS modular | `Pure` (no descargable), `Sleek`, `Power`, Tailwind CSS |
-| Paleta y superficies | Mantener tokens oscuros + acento dorado en `css/tokens.css` (`#0b0b0d`, `#111115`, `#2a2a32`, `#f0ede8`, `#c9a96e`) | Modo claro `#FFFFFF` por defecto de `shadcn` |
-| Tipografia | 100% `Geist` (headings, cuerpo y UI) + `DM Mono` (codigo, etiquetas, metricas) | Mantener serif `EB Garamond` en headings, usar `Fira Code` |
+| Paleta y superficies | Mantener tokens oscuros + acento dorado en `css/tokens.css` (`#0b0b0d`, `#111115`, `#2a2a32`, `#f0ede8`, `#c9a96e`); `--color-text-tertiary` restringido a uso decorativo | Modo claro `#FFFFFF` por defecto de `shadcn` |
+| Tipografia | 100% `Geist` (headings, cuerpo y UI, upright) + `DM Mono` (codigo, etiquetas, metricas) | Mantener serif `EB Garamond` en headings, usar `Fira Code` |
 | Geometria y elevacion | Radios `6px` (`--radius-md`) en cards/paneles y `4px` (`--radius-sm`) en botones/badges, bordes `1px` sin sombras difusas | Bordes `0px-2px` planos, tarjetas `12px` con sombras |
 
-**Migracion pendiente para `SPEC-01` (`US-R1-01`):**
-- Retirar `EB Garamond` (`--font-editorial`) de `index.html`, `css/tokens.css` y `css/base.css`, pasando `h1`–`h6` a `var(--font-sans)` (`Geist`).
-- Agregar tokens `--radius-sm: 4px` y `--radius-md: 6px` en `css/tokens.css`.
+**Migracion `SPEC-01` (`US-R1-01`) -- COMPLETADA (2026-12-07):**
+- [x] Retirado `EB Garamond` (`--font-editorial`) de `index.html`, `css/tokens.css` y `css/base.css`, pasando `h1`–`h6` a `var(--font-sans)` (`Geist`, upright).
+- [x] Agregados tokens `--radius-sm: 4px` y `--radius-md: 6px` en `css/tokens.css` y aplicados en `css/base.css`, `css/hero.css`, `css/about.css` y `css/footer.css`.
+- [x] Remediado contraste WCAG 2.2 AA (`>= 5.76:1` en texto y borde por defecto de `.footer__cv-btn`), landmarks semanticos (`<main>`, `<h2>`/`<h3>`), targets de interaccion y animacion single-delay en `js/hero.js`.
 
 ---

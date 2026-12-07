@@ -1,4 +1,4 @@
-﻿/**
+/**
  * hero.js
  * Hero section — staggered reveal animation
  *
@@ -18,7 +18,7 @@
   "use strict";
 
   const STAGGER_STEP = 90;   // ms between each element
-  const BASE_DELAY   = 80;   // ms before the first reveal
+  const BASE_DELAY = 80;   // ms before the first reveal
 
   function revealHeroElements() {
     const elements = document.querySelectorAll(".hero .reveal-up");

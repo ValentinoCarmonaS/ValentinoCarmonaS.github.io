@@ -169,7 +169,7 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 - [X] T024 Run all automated static PowerShell verification commands (`.nojekyll`, CV asset, deprecated terms, anti-hype scan, zero stray hex literals) from `specs/001-realign-portfolio-vision/quickstart.md` Sections 2.1–2.4 across `index.html`, `css/*.css`, and `docs/`
 - [X] T025 Execute full browser end-to-end QA over local HTTP (`python -m http.server 8080`) verifying zero horizontal overflow (`360px`, `390px`, `680px`, `768px`, `1280px`, `1440px`, `1920px`), full keyboard-only traversal (`Tab`/`Shift+Tab`/`Enter` + visible `:focus-visible`), `prefers-reduced-motion: reduce`, computed WCAG 2.2 AA contrast (`>= 4.5:1` all visible text, `>= 3:1` `.footer__cv-btn` default border), `>= 24x24px` desktop and `>= 44x44px` mobile hit targets, `Geist`/`DM Mono` rendering, zero 404s, and zero console errors per `specs/001-realign-portfolio-vision/quickstart.md` Sections 3–4
-- [ ] T026 Complete final editorial truthfulness, authorship integrity, and 5-gate constitutional sign-off across `index.html`, `docs/producto/PORTFOLIO_TRACEABILITY.md`, and `README.md` against `.specify/memory/constitution.md` v1.0.0 and `docs/producto/evidencia-y-reglas.md`
+- [X] T026 Complete final editorial truthfulness, authorship integrity, and 5-gate constitutional sign-off across `index.html`, `docs/producto/PORTFOLIO_TRACEABILITY.md`, and `README.md` against `.specify/memory/constitution.md` v1.0.0 and `docs/producto/evidencia-y-reglas.md`
 
 ---
 

@@ -1,6 +1,6 @@
 /*
  * tokens.css
- * Design System Tokens — Editorial Noir / Luxury Minimal
+ * Design System Tokens — Shadcn Dark Developer-First
  * Portfolio: Valentino Carmona
  *
  * These tokens define the single source of truth for the entire
@@ -19,7 +19,7 @@
   /* Foregrounds */
   --color-text-primary:   #f0ede8;   /* primary text */
   --color-text-secondary: #8a8a96;   /* subdued labels */
-  --color-text-tertiary:  #4a4a56;   /* faintest detail */
+  --color-text-tertiary:  #4a4a56;   /* decorative rules/borders only — MUST NOT be used for readable text */
 
   /* Accent — warm gold */
   --color-accent:         #c9a96e;
@@ -29,8 +29,7 @@
   /* ── Typography ──────────────────────────────────────────────── */
 
   /* Families */
-  --font-editorial:  'EB Garamond', Georgia, serif;       /* display / name */
-  --font-sans:       'Geist', system-ui, sans-serif;      /* body / UI */
+  --font-sans:       'Geist', system-ui, sans-serif;      /* headings / body / UI */
   --font-mono:       'DM Mono', 'Courier New', monospace; /* code / labels */
 
   /* Scale — editorial hierarchy */
@@ -105,10 +104,13 @@
 
   --grain-opacity: 0.038;
 
-  /* ── Border / Rule ───────────────────────────────────────────── */
+  /* ── Border / Rule / Radius ──────────────────────────────────── */
 
   --rule-width:   1px;
   --rule-color:   var(--color-text-tertiary);
   --accent-rule-height: 1px;
+
+  --radius-sm:    4px;   /* buttons, badges, compact controls, focus outlines */
+  --radius-md:    6px;   /* cards, panels, media frames */
 
 }

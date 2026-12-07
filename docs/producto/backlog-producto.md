@@ -15,7 +15,7 @@
 Toda historia de este backlog se considera terminada únicamente cuando cumple:
 
 1. **Veracidad e integridad:** se respetan `EVIDENCE_FIRST`, `OWNERSHIP_FIRST`, `NO_HYPE` y `NO_FAKE_METRICS`. No se inventan métricas, certificaciones de idiomas ni uso retroactivo de SDD/IA en proyectos donde no existió.
-2. **Coherencia visual y técnica:** se respeta el sistema de diseño existente (*Editorial Noir / Luxury Minimal*: `#0b0b0d`, `#111115`, `#f0ede8`, `#c9a96e`, grid `.page` de 1200 px, tokens en `css/tokens.css`, idioma inglés en el sitio).
+2. **Coherencia visual y técnica:** se respeta el sistema visual vigente (`shadcn` en modo oscuro definido en `.agents/skills/shadcn/SKILL.md`: paleta oscura y acento dorado en `css/tokens.css`, grid `.page` de 1200 px, accesibilidad WCAG 2.2 AA e idioma inglés en el sitio).
 3. **Verificación real:** todos los criterios de aceptación (`Dado / Cuando / Entonces`) fueron comprobados en navegador (desktop y mobile), con enlaces activos y sin errores de consola.
 4. **Trazabilidad sincronizada:** cualquier decisión de diseño o modificación sobre secciones existentes queda registrada en `docs/producto/PORTFOLIO_TRACEABILITY.md`.
 
@@ -132,7 +132,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 - **Criterios de aceptación:**
   - `CA-01`: Dado que un evaluador abre cualquier página `projects/<slug>.html`, cuando se carga la vista, entonces dispone de una URL propia compartible, botón claro de retorno a `index.html#projects` y barra de acciones con links redundantes a GitHub, despliegue/demo (si existe) y video (si existe).
   - `CA-02`: Dado que un caso de estudio cubre las features `F01` a `F06`, cuando el evaluador recorre la página, entonces encuentra bloques semánticos consistentes: Overview + Contexto, Problem, Architecture (diagrama o flujo técnico), Ownership Matrix (`F04`), Technical Deep Dive & Decisions (*Why / Decision / Trade-off / Result*), AI/SDD Process (`F03`, opcional según veracidad del proyecto), Testing & Debugging (`F05`) y Lessons Learned & Limitations (`F06`).
-  - `CA-03`: Dado el principio visual *Editorial Noir*, cuando la plantilla se renderiza en desktop y mobile, entonces mantiene legibilidad óptima, jerarquía clara para bloques de código/diagramas y cumplimiento de contraste accesible.
+  - `CA-03`: Dado el sistema visual `shadcn` en modo oscuro (`.agents/skills/shadcn/SKILL.md`), cuando la plantilla se renderiza en desktop y mobile, entonces mantiene legibilidad óptima, jerarquía clara para bloques de código/diagramas y cumplimiento de contraste accesible WCAG 2.2 AA.
 
 ---
 

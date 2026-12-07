@@ -127,7 +127,7 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 ### Verification (Green) for User Story 3
 
-- [ ] T018 [US3] Re-run Scenario C (`0` links inside `.footer__status-map`, exact 8 USM items, Hero/Footer symmetry) and `Footer` WCAG/responsive checks against `index.html` and `css/footer.css` per `specs/001-realign-portfolio-vision/quickstart.md`
+- [X] T018 [US3] Re-run Scenario C (`0` links inside `.footer__status-map`, exact 8 USM items, Hero/Footer symmetry) and `Footer` WCAG/responsive checks against `index.html` and `css/footer.css` per `specs/001-realign-portfolio-vision/quickstart.md`
 
 **Checkpoint**: User Stories 1, 2, and 3 are all complete and independently verified.
 

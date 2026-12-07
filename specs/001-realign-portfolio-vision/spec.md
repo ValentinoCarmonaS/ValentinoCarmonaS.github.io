@@ -8,7 +8,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Draft
+**Status**: Approved
 
 **Input**: Functional description for `US-R1-01` — Realign `Hero`, `About`, and `Footer` to the new Product Vision for professional profile evaluators (`R01`, `R02`, `R03`).
 

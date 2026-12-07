@@ -2,11 +2,10 @@
  * about.css
  * About / Engineering Identity — Section 02
  *
- * Layout: mirrors hero grid exactly.
- *   Left  (index):   section number + vertical rule (sticky)
- *   Right (content): intro, philosophy pillars, interests, motto
+ * Layout: single-column flow with media-text intro, philosophy pillars,
+ *         applied practice & technical focus, and motto.
  *
- * Visual system: Editorial Noir / Luxury Minimal
+ * Visual system: Shadcn Dark Developer-First
  * All values consumed from tokens.css via var().
  */
 
@@ -40,13 +39,11 @@
   left: 0;
   right: 0;
   height: var(--rule-width);
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--color-text-tertiary) 20%,
-    var(--color-text-tertiary) 80%,
-    transparent 100%
-  );
+  background: linear-gradient(to right,
+      transparent 0%,
+      var(--color-text-tertiary) 20%,
+      var(--color-text-tertiary) 80%,
+      transparent 100%);
   z-index: 1;
 }
 
@@ -80,9 +77,9 @@
   padding: 0;
   position: relative;
   overflow: hidden;
-  /* Thin editorial border — same line language as the pillars */
-  outline: 1px solid var(--color-text-tertiary);
-  outline-offset: -1px;
+  /* Thin structural border — same line language as the pillars */
+  border: var(--rule-width) solid var(--rule-color);
+  border-radius: var(--radius-md);
 }
 
 .about__media-img {
@@ -96,12 +93,12 @@
   filter: brightness(0.78) saturate(0.85);
   /* Fade all four edges into the background */
   -webkit-mask-image:
-    linear-gradient(to right,  transparent 0%,  black 12%, black 88%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%,  black 10%, black 90%, transparent 100%);
+    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
   -webkit-mask-composite: destination-in;
   mask-image:
-    linear-gradient(to right,  transparent 0%,  black 12%, black 88%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%,  black 10%, black 90%, transparent 100%);
+    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
   mask-composite: intersect;
   transition: filter var(--duration-slow) var(--ease-out-quad);
 }
@@ -123,21 +120,11 @@
   flex-direction: column;
 }
 
-.about__section-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-light);
-  letter-spacing: var(--tracking-widest);
-  color: var(--color-accent);
-  text-transform: uppercase;
-  margin-bottom: var(--space-4);
-}
-
 .about__heading {
-  font-family: var(--font-editorial);
+  font-family: var(--font-sans);
   font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl));
-  font-weight: var(--weight-regular);
-  font-style: italic;
+  font-weight: var(--weight-semibold);
+  font-style: normal;
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-tight);
   color: var(--color-text-primary);
@@ -145,10 +132,10 @@
 }
 
 .about__statement {
-  font-family: var(--font-editorial);
+  font-family: var(--font-sans);
   font-size: clamp(var(--text-lg), 2.2vw, var(--text-xl));
-  font-weight: var(--weight-regular);
-  font-style: italic;
+  font-weight: var(--weight-medium);
+  font-style: normal;
   color: var(--color-text-primary);
   line-height: var(--leading-snug);
   max-width: 44ch;
@@ -232,10 +219,10 @@
 }
 
 .about__pillar-statement {
-  font-family: var(--font-editorial);
+  font-family: var(--font-sans);
   font-size: clamp(var(--text-md), 1.8vw, var(--text-xl));
-  font-weight: var(--weight-regular);
-  font-style: italic;
+  font-weight: var(--weight-medium);
+  font-style: normal;
   color: var(--color-text-primary);
   line-height: var(--leading-snug);
   flex: 1;
@@ -246,21 +233,21 @@
   font-size: var(--text-xs);
   font-weight: var(--weight-light);
   letter-spacing: var(--tracking-wide);
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
   line-height: var(--leading-normal);
   padding-top: var(--space-4);
   border-top: var(--rule-width) solid var(--color-bg-muted);
 }
 
-/* ── Current interests ───────────────────────────────────────── */
+/* ── Applied practice & technical focus ──────────────────────── */
 
-.about__interests {
+.about__practice {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
-.about__interests-label {
+.about__practice-label {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: var(--weight-light);
@@ -269,15 +256,28 @@
   text-transform: uppercase;
 }
 
-.about__interests-list {
+.about__practice-summary {
   font-family: var(--font-sans);
-  font-size: clamp(var(--text-base), 1.3vw, var(--text-md));
+  font-size: clamp(var(--text-base), 1.4vw, var(--text-md));
   font-weight: var(--weight-light);
   color: var(--color-text-secondary);
   line-height: var(--leading-loose);
+  max-width: 65ch;
 }
 
-.about__interests-sep {
+.about__practice-list {
+  font-family: var(--font-sans);
+  font-size: clamp(var(--text-base), 1.3vw, var(--text-md));
+  font-weight: var(--weight-regular);
+  color: var(--color-text-primary);
+  line-height: var(--leading-loose);
+}
+
+.about__practice-item {
+  display: inline;
+}
+
+.about__practice-sep {
   display: inline-block;
   margin-inline: var(--space-3);
   color: var(--color-text-tertiary);
@@ -305,25 +305,15 @@
   font-size: var(--text-xs);
   font-weight: var(--weight-light);
   letter-spacing: var(--tracking-widest);
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
   text-transform: uppercase;
   line-height: 2;
-}
-
-.about__motto-text em {
-  display: block;
-  font-style: italic;
-  font-family: var(--font-editorial);
-  font-size: var(--text-sm);
-  letter-spacing: var(--tracking-normal);
-  text-transform: none;
-  color: var(--color-text-tertiary);
-  margin-top: var(--space-1);
 }
 
 /* ── Responsive: tablet ──────────────────────────────────────── */
 
 @media (max-width: 900px) {
+
   /* Media-text: stack image above text */
   .about__media-text {
     grid-template-columns: 1fr;
@@ -369,20 +359,15 @@
     padding-block: var(--space-16);
   }
 
-  /* Media: remove outline on small screens, let the image breathe */
-  .about__media {
-    outline: none;
-  }
-
   .about__media-img {
     aspect-ratio: 16 / 8;
     /* Softer fade on mobile — image is already narrow */
     -webkit-mask-image:
-      linear-gradient(to right,  transparent 0%,  black 8%, black 92%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%,  black 8%, black 92%, transparent 100%);
+      linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
     mask-image:
-      linear-gradient(to right,  transparent 0%,  black 8%, black 92%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%,  black 8%, black 92%, transparent 100%);
+      linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
   }
 
   .about__statement {
@@ -390,16 +375,17 @@
     font-size: var(--text-lg);
   }
 
-  .about__body {
+  .about__body,
+  .about__practice-summary {
     max-width: 100%;
   }
 
-  .about__interests-item {
+  .about__practice-item {
     display: block;
     line-height: var(--leading-loose);
   }
 
-  .about__interests-sep {
+  .about__practice-sep {
     display: none;
   }
 
@@ -419,4 +405,3 @@
     font-size: var(--text-xl);
   }
 }
-

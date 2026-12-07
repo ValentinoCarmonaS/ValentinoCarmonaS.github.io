@@ -33,8 +33,9 @@ body {
 /* ── Typography defaults ─────────────────────────────────────── */
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-editorial);
-  font-weight: var(--weight-regular);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semibold);
+  font-style: normal;
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   color: var(--color-text-primary);
@@ -69,7 +70,7 @@ ul {
 
 ::-webkit-scrollbar-thumb {
   background: var(--color-text-tertiary);
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -80,7 +81,7 @@ ul {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
 }
 
 /* Caret */

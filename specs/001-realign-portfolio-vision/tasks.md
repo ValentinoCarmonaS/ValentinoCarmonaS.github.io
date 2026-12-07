@@ -43,9 +43,9 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 **CRITICAL**: No User Story implementation may begin until Phase 2 is complete.
 
-- [ ] T003 Remove `--font-editorial`, add `--radius-sm: 4px` and `--radius-md: 6px`, update header comment to Shadcn Dark Developer-First, and document `--color-text-tertiary` as decorative-only in `css/tokens.css`
-- [ ] T004 Migrate `h1`–`h6` typography defaults to upright `var(--font-sans)` (`font-weight: var(--weight-semibold)`, `font-style: normal`) and replace hardcoded `2px` border-radius literals with `var(--radius-sm)` in `css/base.css` (depends on T003)
-- [ ] T005 [P] Remove `EB Garamond` from the Google Fonts `<link>` (retaining only `Geist` `300;400;500;600` and `DM Mono` `300;400;500`) and wrap `<section id="hero">` and `<section id="about">` inside a single `<main id="main-content">` landmark in `index.html`
+- [X] T003 Remove `--font-editorial`, add `--radius-sm: 4px` and `--radius-md: 6px`, update header comment to Shadcn Dark Developer-First, and document `--color-text-tertiary` as decorative-only in `css/tokens.css`
+- [X] T004 Migrate `h1`–`h6` typography defaults to upright `var(--font-sans)` (`font-weight: var(--weight-semibold)`, `font-style: normal`) and replace hardcoded `2px` border-radius literals with `var(--radius-sm)` in `css/base.css` (depends on T003)
+- [X] T005 [P] Remove `EB Garamond` from the Google Fonts `<link>` (retaining only `Geist` `300;400;500;600` and `DM Mono` `300;400;500`) and wrap `<section id="hero">` and `<section id="about">` inside a single `<main id="main-content">` landmark in `index.html`
 
 **Checkpoint**: Shared typography tokens, geometry tokens, font loading, and semantic `<main>` landmark are ready; User Story phases can now execute.
 

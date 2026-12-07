@@ -26,6 +26,8 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 ## Phase 1: Setup (Shared Infrastructure)
 
+**GitHub Issue**: [#2](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/2)
+
 **Purpose**: Establish static GitHub Pages deployment marker and verify immutable baseline assets before editing UI code.
 
 - [ ] T001 Create empty GitHub Pages static-serving marker file in `.nojekyll`
@@ -34,6 +36,8 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
+
+**GitHub Issue**: [#3](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/3)
 
 **Purpose**: Complete the shared `SPEC-01` constitutional `shadcn` dark visual foundation (`Geist` + `--radius-sm`/`--radius-md`) and semantic `<main>` page landmark required by all four User Stories.
 
@@ -48,6 +52,8 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 ---
 
 ## Phase 3: User Story 1 - First Impression and Professional Positioning in Hero (Priority: P1) — MVP
+
+**GitHub Issue**: [#4](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/4)
 
 **Goal**: Enable evaluators (`R01`, `R02`, `R03`) to identify Valentino Carmona, his realigned Backend Software Engineering + AI-assisted SDD positioning, in-progress FIUBA/UBA student status, and operational direct access controls (`GitHub`, `LinkedIn`, `Email`, `Download CV`) in under 30 seconds across desktop and mobile, aligned with `<title>` and meta descriptions (`FR-001`, `FR-002`, `FR-003`, `FR-012`, `FR-013`).
 
@@ -75,6 +81,8 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 ## Phase 4: User Story 2 - Applied AI/SDD Practice and Integrated Technical Interests in About (Priority: P1)
 
+**GitHub Issue**: [#5](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/5)
+
 **Goal**: Reframe `About` so Spec-Driven Development (SDD) and agentic AI appear explicitly as applied human-supervised engineering practice rather than exploration, integrate all seven technical focus areas (`software design`, `systems`, `protocols`, `concurrency`, `state`, `agentic AI`, `SDD`), remove all `Interests` section/class traces, and preserve the three engineering pillars and motto without unpublished links or retroactive SDD attribution (`FR-004`, `FR-005`, `FR-006`, `FR-012`, `FR-013`).
 
 **Independent Test**: Read `#about` end-to-end in `index.html`, confirm zero occurrences of `"Currently exploring"`, `"exploring"`, or standalone `Interests` in rendered UI and CSS, verify all three pillars and motto remain factual and link-free, and confirm `>= 5.76:1` contrast and zero overflow across desktop and mobile (`quickstart.md` Scenario B).
@@ -99,6 +107,8 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 ---
 
 ## Phase 5: User Story 3 - Up-to-Date Section Map in Footer and Positioning Consistency (Priority: P2)
+
+**GitHub Issue**: [#6](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/6)
 
 **Goal**: Streamline `Footer`'s `Portfolio Status` to display exclusively the eight active USM content sections as non-interactive read-only indicators (`2` `Currently Available`, `6` `In Development`), eliminate `Selected Projects`, `Personal Backend Projects`, and `Interests`, align `.footer__discipline` with `Hero`, and remediate `Footer` semantic headings, contrast, and touch targets (`FR-007`, `FR-008`, `FR-009`, `FR-012`, `FR-013`).
 
@@ -125,6 +135,8 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 ## Phase 6: User Story 4 - Direct, Consistent, and Traceable CV Download (Priority: P2)
 
+**GitHub Issue**: [#7](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/7)
+
 **Goal**: Guarantee that both `Download CV` triggers (`Hero` and `Footer`) directly download the sole verified CV document (`docs/valentino_carmona_cv.pdf`) with zero nonexistent language selectors, and synchronize `docs/producto/PORTFOLIO_TRACEABILITY.md` (`MIS-01`, `DEP-04` factual note, scope, and `SPEC-01` decisions) and `README.md` with the live site (`FR-010`, `FR-011`, `FR-012`).
 
 **Independent Test**: Trigger `Download CV` from both `#hero` and `#footer` over local HTTP confirming HTTP `200` download of `docs/valentino_carmona_cv.pdf`, verify all external/email links and `0` console errors, and audit `docs/producto/PORTFOLIO_TRACEABILITY.md` and `README.md` line-by-line against the live repository (`quickstart.md` Scenario D & Section 5).
@@ -150,6 +162,8 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 ---
 
 ## Phase 7: Polish & Cross-Cutting Quality Gates
+
+**GitHub Issue**: [#8](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/8)
 
 **Purpose**: Run final cross-story automated scans, full viewport/accessibility QA, and the five mandatory constitutional Definition of Done gates before closing `SPEC-01`.
 

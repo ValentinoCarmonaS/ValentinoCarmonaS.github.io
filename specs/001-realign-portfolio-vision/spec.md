@@ -12,6 +12,15 @@
 
 **Input**: Functional description for `US-R1-01` — Realign `Hero`, `About`, and `Footer` to the new Product Vision for professional profile evaluators (`R01`, `R02`, `R03`).
 
+## Clarifications
+
+### Session 2026-12-07
+
+- Q: How should applied agentic AI/SDD practice and integrated technical interests be structured inside `About` relative to the current layout? → A: Retain the dedicated sub-block below the three engineering pillars reframed from exploratory status to applied AI/SDD methodological practice and integrated technical focus, and align the `About` opening narrative to include AI-assisted development under SDD.
+- Q: Should `Currently Available` items in `Footer`'s `Portfolio Status` remain non-interactive status indicators or become navigable in-page links? → A: Keep all `Portfolio Status` entries as non-interactive, read-only status indicators consistent with the current site, reserving section-to-section navigation for `Global Nav` in Release 4.
+- Q: Is remediating existing readability contrast and accessible document structure across `Hero`, `About`, and `Footer` to satisfy WCAG 2.2 AA included in `SPEC-01`, rather than excluded by the no-graphical-redesign boundary? → A: Yes; minimal contrast and accessibility compliance remediations required to satisfy WCAG 2.2 AA across `Hero`, `About`, and `Footer` are explicitly required within `SPEC-01` as compliance work, not graphical redesign.
+- Q: Should synchronizing the repository `README.md` with the realigned positioning, active USM section list, and single-CV `MIS-01` state be included in `SPEC-01` alongside `PORTFOLIO_TRACEABILITY.md`? → A: Yes; `README.md` MUST be updated within `SPEC-01` alongside `PORTFOLIO_TRACEABILITY.md` so repository-level documentation remains fully consistent with the active site and stored documents.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - First Impression and Professional Positioning in Hero (Priority: P1)
@@ -99,16 +108,16 @@ As an evaluator (`R01`, `R02`, or `R03`), when I trigger the `Download CV` actio
 - **FR-001**: The `Hero` section MUST present immediately and comprehensibly in under 30 seconds Valentino Carmona's full name, primary professional focus on Backend Software Engineering and AI-assisted development under Spec-Driven Development (SDD), and in-progress academic status as a Computer Engineering student at FIUBA/UBA.
 - **FR-002**: The `Hero` section MUST provide operational, clearly labeled direct access to Valentino's GitHub profile, LinkedIn profile, contact Email, and the `Download CV` action.
 - **FR-003**: The home page's visible title and summary description MUST align with the updated `Hero` positioning (Backend Software Engineering and AI-assisted development under SDD), consistent with the new Product Vision.
-- **FR-004**: The `About` section MUST present Spec-Driven Development (SDD) and agentic AI as an applied methodological practice under human supervision, removing all exploratory phrasing ("Currently exploring", "exploring", or equivalents).
-- **FR-005**: The `About` section MUST absorb and integrate the profile's active technical interests (software design, systems, protocols, concurrency, state, agentic AI, and SDD), eliminating the need for and existence of a separate `Interests` section.
+- **FR-004**: The `About` section MUST align its opening narrative with AI-assisted development under Spec-Driven Development (SDD) and MUST retain the dedicated focus sub-block below its three engineering pillars, reframing it from exploratory status ("Currently exploring", "exploring", or equivalents) to an applied methodological practice under human supervision.
+- **FR-005**: The `About` section MUST absorb and integrate the profile's active technical interests (software design, systems, protocols, concurrency, state, agentic AI, and SDD) across its opening narrative and applied-practice sub-block, eliminating the need for and existence of a separate `Interests` section.
 - **FR-006**: The `About` section MUST preserve its three engineering pillars (`Understand`, `Design`, `Go Deep`) and personal identity close without introducing links to not-yet-published case-study pages and without retroactively attributing SDD/AI to projects where it was not applied.
-- **FR-007**: The `Portfolio Status` block in `Footer` MUST display exclusively the eight active content sections defined in the User Story Map (USM): `Hero` and `About / Engineering Identity` under `Currently Available`; and `Engineering Profile`, `Projects`, `Engineering Practices`, `Algorithms & Data Structures`, `Education`, and `Contact` under `In Development`.
+- **FR-007**: The `Portfolio Status` block in `Footer` MUST display exclusively the eight active content sections defined in the User Story Map (USM) as non-interactive status indicators: `Hero` and `About / Engineering Identity` under `Currently Available`; and `Engineering Profile`, `Projects`, `Engineering Practices`, `Algorithms & Data Structures`, `Education`, and `Contact` under `In Development`.
 - **FR-008**: The `Footer` MUST explicitly remove all references to `Selected Projects`, `Personal Backend Projects`, and `Interests`, and MUST NOT list structural chrome elements outside the content map (such as global navigation or the footer itself) inside `Portfolio Status`.
 - **FR-009**: The `Footer` professional identity block MUST consistently reflect the realigned positioning (Backend Software Engineering and AI-assisted development under SDD) and retain fully operational links to GitHub, LinkedIn, Email, and `Download CV`.
 - **FR-010**: The `Download CV` action in both `Hero` and `Footer` MUST trigger a direct download of the single current CV file existing and accessible in the documents repository (`docs/`), without presenting selectors for nonexistent versions.
-- **FR-011**: The `Download CV` behavior implemented on the site MUST match the updated `MIS-01` record in `PORTFOLIO_TRACEABILITY.md`, including recording all realignment decisions for `Hero`, `About`, and `Footer` before closing this iteration.
+- **FR-011**: The `Download CV` behavior implemented on the site MUST match the updated `MIS-01` record in `PORTFOLIO_TRACEABILITY.md`, and both `PORTFOLIO_TRACEABILITY.md` (covering `Hero`, `About`, `Footer`, and `MIS-01` realignment decisions) and the repository `README.md` (positioning, active USM section list, and current CV documentation) MUST be synchronized before closing this iteration.
 - **FR-012**: All user-facing content visible in `Hero`, `About`, `Footer`, and the page title/summary MUST be written in clear, accurate, professional English free of hype, honoring product truthfulness rules (no graduation claims, no fabricated corporate experience, no unmeasured metrics, and no unsupported superlatives).
-- **FR-013**: All content and interactive controls in `Hero`, `About`, and `Footer` MUST remain fully readable and operable across desktop and mobile viewports (with zero horizontal overflow), supporting complete keyboard navigation, visible focus indication, readable contrast, and assistive technology compatibility in compliance with WCAG 2.2 AA.
+- **FR-013**: All content and interactive controls in `Hero`, `About`, and `Footer` MUST remain fully readable and operable across desktop and mobile viewports (with zero horizontal overflow), including any contrast or accessible structure remediation required to guarantee complete keyboard navigation, visible focus indication, WCAG 2.2 AA text-to-background contrast across all visible labels and text, and assistive technology compatibility.
 
 ### Key Entities
 
@@ -123,7 +132,7 @@ As an evaluator (`R01`, `R02`, or `R03`), when I trigger the `Download CV` actio
 - Building or altering new sections outside `Hero`, `About`, `Footer`, and the CV download action (`Engineering Profile`, `Projects`, `Engineering Practices`, `Algorithms & Data Structures`, `Education`, `Contact`, or global navigation).
 - Linking `About` engineering pillars to dedicated case-study pages (scoped to `US-R2-05`).
 - Creating custom social-preview imagery (`MIS-03`, scoped to `US-R4-02`).
-- Graphical redesign or visual identity changes beyond the functional content and navigation-structure realignment defined in this specification.
+- Graphical redesign or visual identity changes beyond the functional content, navigation-structure realignment, and WCAG 2.2 AA accessibility/contrast compliance remediations defined in this specification.
 
 ## Success Criteria *(mandatory)*
 

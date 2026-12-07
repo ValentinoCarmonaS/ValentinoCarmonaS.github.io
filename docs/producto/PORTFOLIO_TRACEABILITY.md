@@ -2,7 +2,7 @@
 
 **Documento:** Trazabilidad de dependencias e informacion faltante
 **Scope actual:** HERO (Section 01) · ABOUT (Section 02)
-**Ultima actualizacion:** 2026-09-12
+**Ultima actualizacion:** 2026-12-06
 
 ---
 
@@ -201,5 +201,18 @@ Si en un sistema no hay ningun cliente de correo configurado como predeterminado
 | Separador de secciones | Regla gold clamp(3rem, 8vw, 5rem) | Sin separador, borde completo |
 | Foto About | about-identity.png, 16:9, masked 4 bordes, brightness reducida | Sin imagen, ilustracion geometrica |
 | Idioma | English only | Bilingue |
+
+### SISTEMA VISUAL GLOBAL (Decision 2026-12-06)
+
+| Decision | Valor elegido | Alternativas descartadas |
+|----------|---------------|--------------------------|
+| Sistema de componentes | `shadcn` dark developer-first (`.agents/skills/shadcn/SKILL.md`) en Vanilla CSS modular | `Pure` (no descargable), `Sleek`, `Power`, Tailwind CSS |
+| Paleta y superficies | Mantener tokens oscuros + acento dorado en `css/tokens.css` (`#0b0b0d`, `#111115`, `#2a2a32`, `#f0ede8`, `#c9a96e`) | Modo claro `#FFFFFF` por defecto de `shadcn` |
+| Tipografia | 100% `Geist` (headings, cuerpo y UI) + `DM Mono` (codigo, etiquetas, metricas) | Mantener serif `EB Garamond` en headings, usar `Fira Code` |
+| Geometria y elevacion | Radios `6px` (`--radius-md`) en cards/paneles y `4px` (`--radius-sm`) en botones/badges, bordes `1px` sin sombras difusas | Bordes `0px-2px` planos, tarjetas `12px` con sombras |
+
+**Migracion pendiente para `SPEC-01` (`US-R1-01`):**
+- Retirar `EB Garamond` (`--font-editorial`) de `index.html`, `css/tokens.css` y `css/base.css`, pasando `h1`–`h6` a `var(--font-sans)` (`Geist`).
+- Agregar tokens `--radius-sm: 4px` y `--radius-md: 6px` en `css/tokens.css`.
 
 ---

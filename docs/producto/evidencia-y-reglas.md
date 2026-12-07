@@ -94,8 +94,8 @@
 
 ## 5. Dirección visual y convenciones técnicas
 
-- **Estilo:** *Editorial Noir / Luxury Minimal* con amplio espacio negativo y acento dorado usado con moderación.
-- **Stack técnico:** HTML5, Vanilla CSS y Vanilla JavaScript; cero frameworks y cero pasos de build.
-- **Tokens y estilos base:** consultar los valores exactos directamente en `css/tokens.css` y `css/base.css` (paleta `#0b0b0d` / `#111115` / `#f0ede8` / `#c9a96e`, tipografías `EB Garamond` / `Geist` / `DM Mono`, contenedor `.page` de 1200 px).
+- **Estilo y skill de referencia:** diseño **`shadcn` en modo oscuro** (*developer-first* sobrio, bordes finos de `1px`, paneles elevados por contraste de superficie sin sombras difusas), documentado operativamente en `.agents/skills/shadcn/SKILL.md`.
+- **Stack técnico:** HTML5, Vanilla CSS modular (BEM-like) y Vanilla JavaScript; cero frameworks, cero Tailwind y cero pasos de build.
+- **Tokens y tipografía:** fuente única en `css/tokens.css` y `css/base.css` (paleta oscura `#0b0b0d` / `#111115` / `#2a2a32`, texto `#f0ede8`, acento dorado `#c9a96e` usado con moderación; tipografía **`Geist` + `DM Mono`**, migrando `EB Garamond` fuera del sitio en `SPEC-01`; esquinas nítidas `6px` en tarjetas/paneles y `4px` en botones/badges; contenedor `.page` de `1200 px`).
 - **Principio visual:** el contenido técnico es el material visual (diagramas de arquitectura/protocolos, bloques de código, salidas de terminal, reportes de cobertura, flujos CI). Evitar imágenes genéricas de stock, ilustraciones decorativas arbitrarias, lluvias de logos, barras de progreso de skills y animaciones excesivas.
 - **Presentación de proyectos:** todos los proyectos visibles en el scroll de la Home en tarjetas resumidas intuitivas que incluyen links directos a GitHub y despliegue (si existe); el clic abre la página dedicada `projects/<slug>.html` con URL compartible, links redundantes a repo/deploy, video (si existe) y profundidad técnica.

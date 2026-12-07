@@ -91,7 +91,7 @@ Flat static web repository at root: `index.html`, `css/*.css`, `js/*.js`, `docs/
 
 > **NOTE: Run baseline checks FIRST and record current exploratory copy, `.about__interests*`, and contrast failures before editing About files.**
 
-- [ ] T011 [US2] Run baseline `About` wording, `.about__interests*`, and contrast (`2.25:1` on `.about__pillar-evidence` and `.about__motto-text`) checks against `index.html` and `css/about.css` per `specs/001-realign-portfolio-vision/quickstart.md` Sections 2.2 and 3 (Scenario B)
+- [X] T011 [US2] Run baseline `About` wording, `.about__interests*`, and contrast (`2.25:1` on `.about__pillar-evidence` and `.about__motto-text`) checks against `index.html` and `css/about.css` per `specs/001-realign-portfolio-vision/quickstart.md` Sections 2.2 and 3 (Scenario B)
 
 ### Implementation for User Story 2
 

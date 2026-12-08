@@ -33,7 +33,7 @@ Test-Path css/profile.css, css/education.css, css/contact.css, js/contact.js
 
 ### 2.2 Editorial Truthfulness, Anti-Hype & Prohibited Claims Scan (`SC-003`, `SC-007`, `FR-004`, `FR-007`, `FR-009`, `FR-012`, `FR-016`)
 ```powershell
-Select-String -Path index.html -Pattern "world-class|production-grade|highly scalable|enterprise-grade|\bcomplete\b|\bperfect\b|zero technical debt|optimal complexity|\bsenior\b|\bgraduated\b|CI/CD|\b(CEFR|A1|A2|B1|B2|C1|C2|IELTS|TOEFL)\b|<form|<input|<textarea|Formspree|tel:" -CaseSensitive:$false
+Select-String -Path index.html -Pattern "world-class|production-grade|highly scalable|enterprise-grade|\bcomplete\b|\bperfect\b|zero technical debt|optimal complexity|\bsenior\b|\bgraduated\b|CI/CD|\b(CEFR|A1|A2|B1|B2|C1|C2|IELTS|TOEFL|Cambridge|expert|intermediate|advanced|beginner)\b|<form|<input|<textarea|Formspree|tel:" -CaseSensitive:$false
 ```
 **Expected outcome**: Zero matches in `index.html` (manually confirm no SVG path data false positives and verify zero personal phone numbers appear anywhere in `index.html`).
 
@@ -41,7 +41,7 @@ Select-String -Path index.html -Pattern "world-class|production-grade|highly sca
 ```powershell
 $profileHtml = (Get-Content index.html -Raw) -replace '(?s).*?(<section[^>]*id="profile".*?</section>).*','$1'
 $profileHtml -match 'Spec Kit'
-$profileHtml -match 'HTTP/HTTPS|Postman|Codecov|Cucumber|Lean Inception|RoomRTC|PSA|Balatro|Sokoban|API-CRUD|<a\s|<progress|<meter|%'
+$profileHtml -match 'HTTP/HTTPS|Postman|Codecov|Cucumber|Lean Inception|RoomRTC|PSA|PMTool|Balatro|Sokoban|API-CRUD|Real-Time Chat|<a\s|<progress|<meter|%'
 ```
 **Expected outcome**: First command returns `True` (`Spec Kit` present inside `#profile`); second command returns `False` (zero low-signal filler, zero premature project citations, zero links, zero meters/percentages inside `#profile`).
 
@@ -104,7 +104,9 @@ Select-String -Path js/contact.js -Pattern "execCommand"
      Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('Denied')) }, configurable: true });
      ```
    - Click `Copy email`.
-   - **Expected**: `0` uncaught errors or console errors; visible email text is selected when supported; button enters `data-copy-state="fallback"` (`"Copy manually"`); `#contact-copy-status` announces clear manual-copy instructions referencing `valencarmoon@gmail.com` and `Send Email`; `Send Email` and `LinkedIn` remain fully operational.
+   - **Expected**: `0` uncaught errors or console errors; visible email text is selected when supported; button enters `data-copy-state="fallback"` (`"Copy manually"`); `#contact-copy-status` announces `"Automatic copy unavailable. Select and copy valencarmoon@gmail.com above, or use Send Email."` and remains visible persistently (does not auto-clear after 5 seconds) until the next user activation or page reload; `Send Email` and `LinkedIn` remain fully operational.
+4. **Progressive enhancement (JS disabled)**:
+   - Inspect static `index.html` (or disable JavaScript in DevTools): confirm `#contact-copy-btn` carries the `hidden` attribute in static HTML (so zero dead buttons appear without JS) while `valencarmoon@gmail.com`, `Send Email`, and `LinkedIn` remain visible and functional, and confirm `js/contact.js` reveals `button.hidden = false` when JS is active.
 
 ### Scenario E — Footer `Portfolio Status` & Link/Console Integrity (`SC-006`, `SC-007`, `FR-014`)
 1. Scroll to `#footer` and run in DevTools Console:
@@ -133,16 +135,17 @@ Run across desktop (`1280px`, `1440px`, `1920px`), tablet (`768px`, `900px`), an
    document.documentElement.scrollWidth <= document.documentElement.clientWidth
    ```
    **Expected**: `true` at every viewport width from `360px` through `1920px`.
-2. **Heading Outline & Landmarks**:
+2. **Heading Outline, Landmarks & Valid ARIA**:
    - Confirm `<main id="main-content">` wraps `#hero`, `#about`, `#profile`, `#education`, `#contact`; `<footer>` wraps `#footer`.
    - Confirm exactly one `<h1>` on page and valid descending heading hierarchy (`h1` -> `h2` -> `h3` -> `h4` -> `h5`, zero skipped levels).
+   - Confirm zero prohibited `aria-labelledby` attributes on generic `<div>` or `<span>` elements (`.profile__tier` carries `role="group"`, and `#contact-email-value` carries no `aria-labelledby`).
 3. **Scroll-Reveal Mobile Visibility Check**:
    - At `390x844` and `360x800`, scroll steadily from `#hero` to `#footer` and verify every `.reveal-up` element inside `#profile`, `#education`, and `#contact` reaches `.is-visible` (`opacity: 1`) with no card stuck invisible.
 4. **WCAG 2.2 AA Contrast**:
    - Inspect computed foreground/background and interactive border contrast in DevTools on:
      - `.profile__tag--project` (`12.19:1`), `.profile__tag--academic` (`5.52:1` text & dashed border on raised), `.profile__tag--supporting` (`16.13:1`), `.profile__subtier-label--academic` (`5.52:1`).
-     - `.education__status`, `.education__institution`, `.education__summary`, `.education__lang-facts` (`>= 5.52:1`).
-     - `.contact__copy-btn` default border (`5.76:1`), `.contact__copy-status` copied (`8.42:1`) and fallback (`16.13:1`), `.contact__action--primary` (`8.42:1`) and `--secondary` (`5.52:1`).
+     - `.education__status` (`6.16:1` alpha-composited on raised), `.education__institution`, `.education__summary`, `.education__lang-facts` (`>= 5.52:1`).
+     - `.contact__copy-btn` default border (`5.76:1`), `.contact__copy-btn[data-copy-state="copied"]` (`6.60:1` alpha-composited on base), `.contact__copy-status` copied (`8.42:1` on raised) and fallback (`16.13:1` on raised), `.contact__action--primary` (`8.42:1`) and `--secondary` (`5.52:1`).
 5. **Keyboard-Only Navigation & Hit Targets**:
    - Tab through `#contact` controls (`Copy email`, `Send Email`, `LinkedIn`): verify visible `:focus-visible` gold ring (`2px solid var(--color-accent)`), `Enter`/`Space` activation, descriptive accessible names, and `>= 44px` height (`getBoundingClientRect().height >= 44`) on all three controls.
 6. **Reduced Motion**:

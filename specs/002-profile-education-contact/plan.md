@@ -121,10 +121,10 @@ Each new section (`#profile`, `#education`, `#contact`) begins with a `.section-
 
 #### 1.4 Section `#profile` — `Engineering Profile` (`US-R1-02`, `FR-001`–`FR-006`, `FR-016`, `FR-017`)
 - **Two-Layer Semantic Structure**:
-  - **Layer 01 — `Core Backend`** (`<div class="profile__tier profile__tier--core" aria-labelledby="profile-tier-core">`):
+  - **Layer 01 — `Core Backend`** (`<div class="profile__tier profile__tier--core" role="group" aria-labelledby="profile-tier-core">`):
     - Tier header bar: `<h3 class="profile__tier-heading" id="profile-tier-core">Core Backend</h3>` + supporting mono caption (`Primary engineering focus`).
     - **Crown Card (`Backend & APIs`)**: `<article class="profile__card profile__card--crown reveal-up" data-delay="1">`
-      - Left block: mono meta (`Core Backend`), `<h4 class="profile__domain-title">Backend &amp; APIs</h4>`, judgment sentence:
+      - Left block: `<h4 class="profile__domain-title">Backend &amp; APIs</h4>` and judgment sentence (no redundant `Core Backend` meta label):
         `"I design explicit API contracts, stateless authentication flows, and clear service boundaries before tuning framework details."`
       - Right block: `<ul class="profile__tags" role="list" aria-label="Backend and APIs technologies">` containing strictly the 6 verified items (`Spring Boot`, `Node.js / Express`, `Flask`, `REST APIs`, `WebSockets / Socket.IO`, `JWT`) styled as `.profile__tag--project`.
     - **Paired Dual-Tier Grid** (`<div class="profile__core-pair">`):
@@ -140,7 +140,7 @@ Each new section (`#profile`, `#education`, `#contact`) begins with a `.section-
         - Internal 2-column sub-grid (`.profile__subtiers`):
           - Sub-tier A: `<h5 class="profile__subtier-label profile__subtier-label--project" id="profile-lang-project">Project Experience</h5>` + `<ul class="profile__tags" role="list" aria-labelledby="profile-lang-project">` -> `Java`, `Python`, `JavaScript`, `Rust` (`.profile__tag--project`).
           - Sub-tier B: `<h5 class="profile__subtier-label profile__subtier-label--academic" id="profile-lang-academic">Academic Familiarity</h5>` + `<ul class="profile__tags" role="list" aria-labelledby="profile-lang-academic">` -> `Go`, `C/C++`, `Smalltalk`, `Assembly` (`.profile__tag--academic`).
-  - **Layer 02 — `Supporting Depth`** (`<div class="profile__tier profile__tier--supporting" aria-labelledby="profile-tier-supporting">`):
+  - **Layer 02 — `Supporting Depth`** (`<div class="profile__tier profile__tier--supporting" role="group" aria-labelledby="profile-tier-supporting">`):
     - Tier header bar: `<h3 class="profile__tier-heading" id="profile-tier-supporting">Supporting Depth</h3>` + supporting mono caption (`Systems, architecture & verification`).
     - **3-Column Foundation Grid** (`<div class="profile__support-grid">`):
       - **Card 4 (`Systems & Networking`)**: `<article class="profile__card profile__card--supporting reveal-up" data-delay="1">`
@@ -188,10 +188,10 @@ Each new section (`#profile`, `#education`, `#contact`) begins with a `.section-
   - **Right Column — Native Static Outreach Panel** (`<div class="contact__panel reveal-up" data-delay="2">`):
     - `<h3 class="contact__panel-title">Direct Channels</h3>`
     - **Plain Email Display + Quick-Copy Control**:
-      - Label: `<p class="contact__email-label" id="contact-email-label">Direct Email</p>`
+      - Label: `<p class="contact__email-label">Direct Email</p>`
       - Container (`.contact__email-box`):
-        - Plainly displayed email text: `<span class="contact__email-value" id="contact-email-value" aria-labelledby="contact-email-label">valencarmoon@gmail.com</span>`
-        - Native button: `<button type="button" class="contact__copy-btn" id="contact-copy-btn" data-email="valencarmoon@gmail.com" data-copy-state="idle" aria-describedby="contact-copy-status">` with inline SVG copy/check icon (`aria-hidden="true"`) + `<span class="contact__copy-label">Copy email</span>`.
+        - Plainly displayed email text: `<span class="contact__email-value" id="contact-email-value">valencarmoon@gmail.com</span>` (zero prohibited `aria-labelledby` on generic `<span>`, preserving `"valencarmoon@gmail.com"` as the exact readable text).
+        - Native button (progressively enhanced — hidden by default in HTML and revealed by `js/contact.js` on initialization so zero dead buttons appear when JS is disabled): `<button type="button" class="contact__copy-btn" id="contact-copy-btn" data-email="valencarmoon@gmail.com" data-copy-state="idle" aria-describedby="contact-copy-status" hidden>` with inline SVG copy/check icon (`aria-hidden="true"`) + `<span class="contact__copy-label">Copy email</span>`.
       - Persistent accessible live region directly below `.contact__email-box`:
         `<p class="contact__copy-status" id="contact-copy-status" role="status" aria-live="polite" aria-atomic="true"></p>`
     - **Direct Native Action Links** (`.contact__actions`):
@@ -232,7 +232,7 @@ All three stylesheets MUST:
   - `.profile__card--crown`: `--color-bg-raised`, `border: var(--rule-width) solid var(--rule-color)`, `border-left: 2px solid var(--color-accent)`, `border-radius: var(--radius-md)` (`6px`), `padding: var(--space-6)`, desktop `display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); align-items: center;`.
   - `.profile__core-pair`: `display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4);`.
   - `.profile__card--core`: `--color-bg-raised`, `border: var(--rule-width) solid var(--rule-color)`, `border-radius: var(--radius-md)`, `padding: var(--space-6)`, `display: flex; flex-direction: column; gap: var(--space-5);`.
-  - `.profile__subtiers`: `display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); padding-top: var(--space-4); border-top: var(--rule-width) solid var(--color-bg-muted); margin-top: auto;`. Second sub-tier (`.profile__subtier--academic`) gets `border-left: var(--rule-width) solid var(--color-bg-muted); padding-left: var(--space-5);` on wide screens, collapsing to a horizontal top divider on `<= 680px` (or `<= 1024px` if narrow).
+  - `.profile__subtiers`: `display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); padding-top: var(--space-4); border-top: var(--rule-width) solid var(--color-bg-muted); margin-top: auto;`. Second sub-tier (`.profile__subtier--academic`) gets `border-left: var(--rule-width) solid var(--color-bg-muted); padding-left: var(--space-5);` above `1024px`, collapsing to a horizontal top divider at `<= 1024px`.
   - `.profile__subtier-label`: explicit `DM Mono`, `--text-xs`, `--weight-medium`, uppercase, `--tracking-wide`, `--leading-normal` (`--color-text-primary` for `Project Experience`, `--color-text-secondary` for `Academic Familiarity`, `5.52:1` on raised).
 - **Layer 02 — Supporting Depth**:
   - `.profile__support-grid`: `display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4);`.
@@ -251,15 +251,15 @@ All three stylesheets MUST:
 #### 2.2 `css/education.css` (`#education` — Asymmetric 60/40 Academic & Languages)
 - **Section Container**: `.education` mirrors `.about`/`.profile` (`padding-block: clamp(var(--space-20), 12vw, var(--space-32))`, top gradient hairline `::before`, `.education__grain`, `.page` wrapper).
 - **Grid**: `.education__grid`: `display: grid; grid-template-columns: 60fr 40fr; gap: var(--space-6); align-items: stretch;`.
-- **Elevated Panels**: `.education__panel`: `--color-bg-raised`, `border: var(--rule-width) solid var(--rule-color)`, `border-radius: var(--radius-md)` (`6px`), `padding: var(--space-6)`–`var(--space-8)`, `display: flex; flex-direction: column; gap: var(--space-5);`.
+- **Elevated Panels**: `.education__panel`: `--color-bg-raised`, `border: var(--rule-width) solid var(--rule-color)`, `border-radius: var(--radius-md)` (`6px`), `padding: clamp(var(--space-6), 3vw, var(--space-8))`, `display: flex; flex-direction: column; gap: var(--space-5);`.
 - **University Panel Details**:
-  - `.education__status`: `DM Mono`, `--text-xs`, `--color-accent`, `border: var(--rule-width) solid var(--color-accent)`, `background-color: var(--color-accent-dim)`, `border-radius: var(--radius-sm)`, `padding: var(--space-1) var(--space-3)`.
+  - `.education__status`: `DM Mono`, `--text-xs`, `--color-accent`, `border: var(--rule-width) solid var(--color-accent)`, `background-color: var(--color-accent-dim)` (`6.16:1` alpha-composited on raised), `border-radius: var(--radius-sm)`, `padding: var(--space-1) var(--space-3)`.
   - `.education__degree`: `Geist`, `clamp(var(--text-lg), 2.2vw, var(--text-xl))`, `--weight-semibold`, `--color-text-primary`.
   - `.education__institution` & `.education__summary`: `--color-text-secondary` (**`5.52:1`** on raised), `--leading-loose`.
   - `.education__foundations`: `display: flex; flex-wrap: wrap; gap: var(--space-2);` using `--color-bg-muted` + `--color-text-primary` (**`12.19:1`**) tags (`--radius-sm`).
 - **Languages Panel Details**:
   - `.education__lang-item`: separated by `border-top: var(--rule-width) solid var(--color-bg-muted)` for the second entry (`English`).
-  - `.education__lang-facts`: structured vertical list with subtle `--color-accent` mono marker (`·` or `—` via CSS `::before` or visible bullet) and `--color-text-secondary` body text (`5.52:1`).
+  - `.education__lang-facts`: structured vertical list with a `—` mono marker via CSS `::before` (`color: var(--color-accent); font-family: var(--font-mono);`) and `--color-text-secondary` body text (`5.52:1`).
 - **Responsive Breakpoints**:
   - `<= 900px`: `.education__grid` collapses to `1fr`.
   - `<= 680px`: `.education` `padding-block: var(--space-16)`, panel padding `var(--space-5)`.
@@ -277,7 +277,7 @@ All three stylesheets MUST:
     - `.contact__copy-btn`: `min-height: 2.75rem` (`44px`), `padding: var(--space-2) var(--space-4)`, `border-radius: var(--radius-sm)`, `DM Mono`, `--text-xs`, uppercase, `border: var(--rule-width) solid var(--color-text-secondary)` (`5.76:1` on base), `color: var(--color-text-primary)`, `background: transparent`, `cursor: pointer`.
       - `:hover` / `:focus-visible`: `border-color: var(--color-accent); color: var(--color-accent);`.
       - `:active`: `border-color: var(--color-accent-hover); color: var(--color-accent-hover);`.
-      - `[data-copy-state="copied"]`: `border-color: var(--color-accent); background-color: var(--color-accent-dim); color: var(--color-accent);`.
+      - `[data-copy-state="copied"]`: `border-color: var(--color-accent); background-color: var(--color-accent-dim); color: var(--color-accent);` (`6.60:1` alpha-composited on base).
       - `[data-copy-state="fallback"]`: `border-color: var(--color-text-secondary); background-color: var(--color-bg-muted); color: var(--color-text-primary);`.
     - `.contact__copy-status`: `min-height: 1.25rem` (prevents layout shift when feedback appears/clears), `DM Mono`, `--text-xs`, `--leading-normal`; `--color-accent` on `data-status-type="copied"` (`8.42:1` on raised), `--color-text-primary` with `border-left: 2px solid var(--color-text-secondary); padding-left: var(--space-3);` on `data-status-type="fallback"` (`16.13:1` on raised).
     - `.contact__actions`: `display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);` (collapsing to `1fr` on `<= 480px`).
@@ -302,36 +302,41 @@ Author as a self-contained, zero-dependency IIFE (`"use strict"`) matching `js/h
   - `FALLBACK_LABEL = "Copy manually"`
   - Elements resolved defensively by ID (`#contact-copy-btn`, `#contact-email-value`, `#contact-copy-status`); exits silently with zero console errors if any element is absent.
 - **State Machine & Timer Discipline**:
-  - Maintain a single module-scoped `resetTimerId = null`.
+  - Maintain module-scoped `resetTimerId = null`, `announceRafId = null`, and monotonic invocation counter `copySeq = 0`.
   - Helper `clearResetTimer()`: if `resetTimerId !== null`, calls `window.clearTimeout(resetTimerId)` and sets `resetTimerId = null`.
-  - Helper `resetCopyState()`: clears timer, restores `button.setAttribute("data-copy-state", "idle")`, restores label text to `DEFAULT_LABEL`, clears `statusEl.textContent = ""`, and removes `data-status-type`.
+  - Helper `clearAnnounceRaf()`: if `announceRafId !== null`, calls `window.cancelAnimationFrame(announceRafId)` and sets `announceRafId = null`.
+  - Helper `resetCopyState()`: calls `clearResetTimer()` and `clearAnnounceRaf()`, restores `button.setAttribute("data-copy-state", "idle")`, restores label text to `DEFAULT_LABEL`, clears `statusEl.textContent = ""`, and removes `data-status-type`.
   - Helper `announceStatus(type, message)`:
-    - Sets `statusEl.setAttribute("data-status-type", type)`.
-    - To ensure assistive technologies re-announce on rapid repeated activations when the text string is identical, clears `statusEl.textContent = ""` and sets `statusEl.textContent = message` on the next `requestAnimationFrame` (or synchronously on first activation).
+    - Calls `clearAnnounceRaf()` and sets `statusEl.setAttribute("data-status-type", type)`.
+    - To ensure assistive technologies re-announce on rapid repeated activations when the text string is identical, clears `statusEl.textContent = ""` and stores `announceRafId = window.requestAnimationFrame(...)` to set `statusEl.textContent = message` and clear `announceRafId = null` (preventing stale frames from firing after a reset or newer click).
   - Helper `selectVisibleEmail(emailEl)`:
     - Wrapped in `try/catch` (never throws): uses `document.createRange()` + `range.selectNodeContents(emailEl)` + `window.getSelection()` (`removeAllRanges()` + `addRange(range)`) so keyboard/mouse users in clipboard-restricted environments can immediately press `Ctrl+C` / `Cmd+C`.
 - **Click / Activation Flow (`handleCopyClick`)**:
   1. Read `email = button.getAttribute("data-email") || (emailEl ? emailEl.textContent.trim() : "")`.
-  2. Call `clearResetTimer()`.
+  2. Increment `var currentSeq = ++copySeq;` and call `clearResetTimer()` + `clearAnnounceRaf()`.
   3. Check `canUseClipboard = Boolean(navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext !== false)`.
   4. **If `canUseClipboard` is true**:
      - Invoke `navigator.clipboard.writeText(email).then(onCopySuccess, onCopyFallback)`.
      - **`onCopySuccess()`**:
+       - Guard stale promises: `if (currentSeq !== copySeq) return;`.
+       - Call `clearResetTimer()` inside the async callback (preventing leaked timers on rapid concurrent clicks).
        - `button.setAttribute("data-copy-state", "copied")`
        - `labelEl.textContent = COPIED_LABEL`
        - `announceStatus("copied", "Email address copied to clipboard: " + email)`
        - `resetTimerId = window.setTimeout(resetCopyState, COPY_RESET_MS)`
      - **`onCopyFallback()`**:
+       - Guard stale promises: `if (currentSeq !== copySeq) return;`.
        - Calls `activateManualFallback(email)` — zero unhandled promise rejection, zero console error.
   5. **If `canUseClipboard` is false**:
      - Immediately calls `activateManualFallback(email)` (zero deprecated `document.execCommand("copy")`).
   6. **`activateManualFallback(email)`**:
+     - Calls `clearResetTimer()`.
      - Calls `selectVisibleEmail(emailEl)`.
      - `button.setAttribute("data-copy-state", "fallback")`
      - `labelEl.textContent = FALLBACK_LABEL`
-     - `announceStatus("fallback", "Automatic copy unavailable. Copy " + email + " manually above, or use Send Email.")`
-     - Schedules clean reset via `resetTimerId = window.setTimeout(resetCopyState, COPY_RESET_MS * 2)` (`5000ms` so evaluators have comfortable time to read the fallback instruction and copy, while still returning to a clean state without staying stuck).
-- **Initialization**: Bind on `DOMContentLoaded` (or immediately if `document.readyState !== "loading"`), matching `js/hero.js` and `js/scroll-reveal.js`.
+     - `announceStatus("fallback", "Automatic copy unavailable. Select and copy " + email + " above, or use Send Email.")`
+     - Does **not** schedule an auto-reset timer: fallback guidance remains visible until the next user activation (or page reload) so keyboard and screen-reader users are never rushed while copying manually (WCAG 2.2 SC 2.2.1).
+- **Initialization**: Bind on `DOMContentLoaded` (or immediately if `document.readyState !== "loading"`), matching `js/hero.js` and `js/scroll-reveal.js`. On init, reveal the progressively enhanced button (`button.hidden = false`) before attaching the click listener.
 
 ---
 
@@ -373,7 +378,7 @@ Before closing `SPEC-02`, synchronize all three repository documents:
 | `FR-008` | `index.html`, `css/education.css` | Concise core foundations synthesis (5 areas) without exhaustive course list or LeetCode metrics | `SC-003` |
 | `FR-009` | `index.html`, `css/education.css` | `Languages` panel: `Spanish (Native)` + factual observable `English` usage; zero CEFR or exam claims | `SC-003`, `SC-007` |
 | `FR-010` | `index.html`, `css/contact.css` | Asymmetric logistics brief (`<dl>`): Early Career availability, target roles, Buenos Aires `UTC-3` modality, preferred channel, 24–48 business-hour response time | `SC-004` |
-| `FR-011` | `index.html`, `css/contact.css`, `js/contact.js` | Visible `valencarmoon@gmail.com`, quick-copy with immediate visual + `aria-live="polite"` confirmation, `~2.5s` clean timer reset, direct manual fallback, `mailto:` and LinkedIn links | `SC-004`, `SC-005` |
+| `FR-011` | `index.html`, `css/contact.css`, `js/contact.js` | Visible `valencarmoon@gmail.com`, progressively enhanced quick-copy (`hidden` without JS, revealed by `js/contact.js`) with immediate visual + `aria-live="polite"` confirmation, `~2.5s` clean timer reset on `copied`, persistent manual fallback until next activation/reload, `mailto:` and LinkedIn links | `SC-004`, `SC-005` |
 | `FR-012` | `index.html` (`#contact`) | Strictly excludes personal phone number, `<form>` controls, GitHub link, and `Download CV` | `SC-004`, `SC-007` |
 | `FR-013` | `index.html` (`<main>`) | Exact Release R1 section sequence: `#hero` -> `#about` -> `#profile` -> `#education` -> `#contact` -> `#footer` | `SC-006`, `SC-007` |
 | `FR-014` | `index.html` (`#footer`) | Read-only `Portfolio Status` updated to 5 `Currently Available` and 3 `In Development` (`0` links) | `SC-006` |

@@ -34,5 +34,5 @@
 
 - Validation completed on 2026-12-08 against the English edition of `specs/002-profile-education-contact/spec.md`.
 - Verified zero leaks of HTML tags, CSS selectors, code file paths, web frameworks, browser APIs, hosting platforms, or visual styling tokens in `spec.md`.
-- All 7 design decisions from the `/grill-me` interview (Session `2026-12-08`) are encoded in `Clarifications` and reflected across `FR-001`–`FR-017`, `Scope Boundaries`, and `SC-001`–`SC-007`.
+- All 10 clarification decisions from Session `2026-12-08` (initial `/grill-me`, `/speckit-clarify`, and `/speckit-analyze` review) are encoded in `Clarifications` and reflected across `FR-001`–`FR-017`, `Scope Boundaries`, and `SC-001`–`SC-007`.
 - All 16 quality checklist items pass; specification is ready for user approval and `/speckit-plan`.

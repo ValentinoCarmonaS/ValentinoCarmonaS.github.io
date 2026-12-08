@@ -28,6 +28,8 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 
 ## Phase 1: Setup (Baseline Verification)
 
+**GitHub Issue**: [#17](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/17)
+
 **Purpose**: Verify the post-`SPEC-01` repository baseline and local HTTP serving environment before modifying any code or documentation.
 
 - [ ] T001 Verify post-`SPEC-01` static baseline (`index.html` `<main id="main-content">` landmark wrapping `#hero` and `#about`, `.nojekyll`, `css/tokens.css`, `css/base.css`, `js/scroll-reveal.js`) and confirm clean local preview via `python -m http.server 8080` with `0` console errors and `0` HTTP `404`s
@@ -36,6 +38,8 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 ---
 
 ## Phase 2: Foundational (Shared Architectural Guardrails)
+
+**GitHub Issue**: [#18](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/18)
 
 **Purpose**: Confirm shared zero-modification contracts required by all four User Stories before any User Story work begins. Because `css/tokens.css`, `css/base.css`, and `js/scroll-reveal.js` require zero edits and each story wires its own assets atomically (no empty placeholder files), this phase locks the cross-section invariants.
 
@@ -48,6 +52,8 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 ---
 
 ## Phase 3: User Story 1 - Engineering Profile with Domain Judgment (`US-R1-02`, Priority: P1) — MVP
+
+**GitHub Issue**: [#19](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/19)
 
 **Goal**: Deliver `#profile` immediately after `#about` inside `<main id="main-content">` using the two-layer **Backend Layer-Cake Bento** architecture (`Core Backend`: full-width `Backend & APIs` crown + `50/50` `Databases` & `Languages` cards; `Supporting Depth`: 3-column foundation strip for `Systems & Networking`, `Software Engineering & SDD`, `Tooling & Testing`), presenting strictly the verified curated high-signal inventory (`FR-002`, including `Spec Kit`, omitting low-signal filler), explicit non-color-only visual and textual separation between `Project Experience` and `Academic Familiarity` inside `Databases` and `Languages` (`FR-003`), one concise applied engineering judgment sentence per domain (`FR-004`), and zero skill bars, ratings, project citations, or links (`FR-005`, `FR-006`, `FR-016`, `FR-017`).
 
@@ -74,6 +80,8 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 
 ## Phase 4: User Story 2 - Education with Academic and Language Transparency (`US-R1-03`, Priority: P1)
 
+**GitHub Issue**: [#20](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/20)
+
 **Goal**: Deliver `#education` immediately after `#profile` inside `<main id="main-content">` using an asymmetric `60fr / 40fr` two-column layout presenting `Computer Engineering` at `FIUBA / UBA` (`Faculty of Engineering, University of Buenos Aires`) with explicit in-progress status (`2022 – Present · In progress`), a concise synthesis of the five core engineering foundations without an exhaustive course list or LeetCode metrics, and a factual `Languages` panel (`Spanish (Native)` + observable `English` usage with zero CEFR claims) (`FR-007`, `FR-008`, `FR-009`, `FR-013`, `FR-016`, `FR-017`).
 
 **Independent Test**: Navigate to `#education` on desktop (`1280px`, `1440px`, `1920px`) and mobile (`360px`, `390px`), verify `Computer Engineering`, `FIUBA / UBA`, `2022 – Present · In progress`, concise 5-area foundations synthesis (`0` course list, `0` LeetCode metrics), `Spanish (Native)`, and factual `English` usage (`0` CEFR/exam/graduation/corporate claims), confirming `>= 5.52:1` contrast and zero overflow (`quickstart.md` Section 3 Scenario B).
@@ -98,6 +106,8 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 ---
 
 ## Phase 5: User Story 3 - Contact with Differential Value and Static Operability (`US-R1-04` / `DEP-03`, Priority: P2)
+
+**GitHub Issue**: [#21](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/21)
 
 **Goal**: Deliver `#contact` immediately after `#education` and directly before `</main>` + `#footer` using an asymmetric `58fr / 42fr` layout presenting concrete differential value (`<dl>` covering Early Career availability, target roles, Buenos Aires `UTC-3` remote/hybrid/onsite modality, preferred channel Email vs. LinkedIn, and 24–48 business-hour response expectation) alongside native static controls (plainly displayed `valencarmoon@gmail.com`, one-click `Copy email` with immediate visible + `aria-live="polite"` confirmation, `~2.5s` clean timer reset on single and rapid activations, and direct manual-copy fallback without deprecated `document.execCommand`, plus `Send Email` `mailto:` and `LinkedIn` links), strictly excluding personal phone number, contact forms, GitHub, and `Download CV` (`FR-010`, `FR-011`, `FR-012`, `FR-013`, `FR-016`, `FR-017`).
 
@@ -131,6 +141,8 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 
 ## Phase 6: User Story 4 - Synchronized Portfolio Status and Traceability Continuity (Priority: P2)
 
+**GitHub Issue**: [#22](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/22)
+
 **Goal**: Synchronize `#footer`'s read-only `Portfolio Status` map to the exact Release R1 end state (`5` `Currently Available`, `3` `In Development`, `0` links) and synchronize `docs/producto/PORTFOLIO_TRACEABILITY.md`, `docs/producto/evidencia-y-reglas.md`, and `README.md` so live site, verified master inventory, and traceability records match 1:1 (`FR-014`, `FR-015`, `SC-006`).
 
 **Independent Test**: Inspect `#footer` `.footer__status-map` (`5` available, `3` in development, `0` `<a>` tags) and audit `docs/producto/PORTFOLIO_TRACEABILITY.md`, `docs/producto/evidencia-y-reglas.md`, and `README.md` line-by-line against the live site (`quickstart.md` Sections 3 Scenario E & 5).
@@ -157,6 +169,8 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 ---
 
 ## Phase 7: Polish & Cross-Cutting Quality Gates
+
+**GitHub Issue**: [#23](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/23)
 
 **Purpose**: Run final cross-story automated scans, full multi-viewport browser/WCAG 2.2 AA QA, and all five mandatory constitutional Definition of Done gates across the entire Release R1 portfolio before closing `SPEC-02`.
 

@@ -72,7 +72,7 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 
 ### Verification (Green) for User Story 1
 
-- [ ] T007 [US1] Run Verification (Green) checks against `index.html` and `css/profile.css` per `specs/002-profile-education-contact/quickstart.md` Sections 2.3, 2.4, and 3 (Scenario A), verifying exact curated inventory, `0` filler/links/bars/project names, non-color-only tier contrast (`>= 5.52:1`), mobile `.reveal-up` visibility, and zero horizontal overflow (`360px`–`1920px`)
+- [X] T007 [US1] Run Verification (Green) checks against `index.html` and `css/profile.css` per `specs/002-profile-education-contact/quickstart.md` Sections 2.3, 2.4, and 3 (Scenario A), verifying exact curated inventory, `0` filler/links/bars/project names, non-color-only tier contrast (`>= 5.52:1`), mobile `.reveal-up` visibility, and zero horizontal overflow (`360px`–`1920px`)
 
 **Checkpoint**: User Story 1 (MVP) is complete and independently verified.
 

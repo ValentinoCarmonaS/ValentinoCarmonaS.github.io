@@ -1,0 +1,432 @@
+/*
+ * contact.css
+ * Contact — Section 08 (Release R1 USM Order)
+ *
+ * Layout: Asymmetric 58fr / 42fr logistics brief & native static outreach panel
+ * Visual system: Shadcn Dark Developer-First
+ * All values consumed from tokens.css via var().
+ */
+
+/* ── Section container ───────────────────────────────────────── */
+
+.contact {
+  position: relative;
+  padding-block: clamp(var(--space-20), 12vw, var(--space-32));
+  background-color: var(--color-bg-base);
+  overflow: hidden;
+}
+
+/* Subtle top separator (mirrors about, profile & education) */
+.contact::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--rule-width);
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--color-text-tertiary) 20%,
+    var(--color-text-tertiary) 80%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+
+/* ── Grain overlay (mirrors hero, about, profile & education) ── */
+
+.contact__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 260px 260px;
+}
+
+/* ── Inner flow ──────────────────────────────────────────────── */
+
+.contact__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* ── Evolutionary section header ─────────────────────────────── */
+
+.contact__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contact__kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.contact__heading {
+  font-family: var(--font-sans);
+  font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl));
+  font-weight: var(--weight-semibold);
+  font-style: normal;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+}
+
+.contact__rule {
+  width: clamp(3rem, 8vw, 5rem);
+  height: var(--accent-rule-height);
+  background-color: var(--color-accent);
+  margin-top: var(--space-2);
+}
+
+/* ── Asymmetric 58fr / 42fr grid ─────────────────────────────── */
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 58fr 42fr;
+  gap: clamp(var(--space-8), 5vw, var(--space-12));
+  align-items: start;
+}
+
+/* ── Left column: Differential value & logistics brief ───────── */
+
+.contact__brief {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.contact__availability {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  line-height: var(--leading-normal);
+  color: var(--color-accent);
+}
+
+.contact__availability-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.contact__subheading {
+  font-family: var(--font-sans);
+  font-size: clamp(var(--text-lg), 2.2vw, var(--text-xl));
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.contact__detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-top: var(--rule-width) solid var(--color-bg-muted);
+  min-width: 0;
+}
+
+.contact__detail-row:last-child {
+  border-bottom: var(--rule-width) solid var(--color-bg-muted);
+}
+
+.contact__detail-term {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+}
+
+.contact__detail-desc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-loose);
+  color: var(--color-text-secondary);
+  overflow-wrap: break-word;
+}
+
+/* ── Right column: Native static outreach panel ──────────────── */
+
+.contact__panel {
+  background-color: var(--color-bg-raised);
+  border: var(--rule-width) solid var(--rule-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.contact__panel-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.contact__email-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.contact__email-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.contact__email-box {
+  background-color: var(--color-bg-base);
+  border: var(--rule-width) solid var(--rule-color);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.contact__email-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/* Quick-copy button (progressively enhanced) */
+.contact__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: var(--rule-width) solid var(--color-text-secondary);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  line-height: var(--leading-normal);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    color var(--duration-fast) var(--ease-out-quad),
+    border-color var(--duration-fast) var(--ease-out-quad),
+    background-color var(--duration-fast) var(--ease-out-quad);
+}
+
+.contact__copy-btn[hidden] {
+  display: none;
+}
+
+.contact__copy-btn:hover,
+.contact__copy-btn:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.contact__copy-btn:active {
+  border-color: var(--color-accent-hover);
+  color: var(--color-accent-hover);
+}
+
+.contact__copy-btn[data-copy-state="copied"] {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-dim);
+  color: var(--color-accent);
+}
+
+.contact__copy-btn[data-copy-state="fallback"] {
+  border-color: var(--color-text-secondary);
+  background-color: var(--color-bg-muted);
+  color: var(--color-text-primary);
+}
+
+.contact__copy-icon {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  flex-shrink: 0;
+}
+
+/* Persistent accessible live status region */
+.contact__copy-status {
+  min-height: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+  overflow-wrap: break-word;
+}
+
+.contact__copy-status[data-status-type="copied"] {
+  color: var(--color-accent);
+}
+
+.contact__copy-status[data-status-type="fallback"] {
+  color: var(--color-text-primary);
+  border-left: 2px solid var(--color-text-secondary);
+  padding-left: var(--space-3);
+}
+
+/* ── Direct native action links ──────────────────────────────── */
+
+.contact__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.contact__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  line-height: var(--leading-normal);
+  text-decoration: none;
+  transition:
+    color var(--duration-fast) var(--ease-out-quad),
+    border-color var(--duration-fast) var(--ease-out-quad),
+    background-color var(--duration-fast) var(--ease-out-quad);
+}
+
+.contact__action-icon {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  flex-shrink: 0;
+}
+
+/* Primary: Send Email (mirrors hero__cv-btn) */
+.contact__action--primary {
+  color: var(--color-accent);
+  border: var(--rule-width) solid var(--color-accent);
+  background-color: transparent;
+}
+
+.contact__action--primary:hover,
+.contact__action--primary:focus-visible {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg-base);
+}
+
+.contact__action--primary:active {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-bg-base);
+}
+
+/* Secondary: LinkedIn (mirrors footer__cv-btn) */
+.contact__action--secondary {
+  color: var(--color-text-primary);
+  border: var(--rule-width) solid var(--color-text-secondary);
+  background-color: transparent;
+}
+
+.contact__action--secondary:hover,
+.contact__action--secondary:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.contact__action--secondary:active {
+  border-color: var(--color-accent-hover);
+  color: var(--color-accent-hover);
+}
+
+/* ── Responsive breakpoints ──────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .contact {
+    padding-block: var(--space-16);
+  }
+
+  .contact__panel {
+    padding: var(--space-5);
+  }
+}
+
+@media (max-width: 480px) {
+  .contact__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__copy-btn {
+    width: 100%;
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__copy-btn,
+  .contact__action {
+    transition: none;
+  }
+}

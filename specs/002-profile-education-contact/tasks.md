@@ -151,7 +151,7 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 
 > **NOTE: Audit live `#footer` and all three documentation files FIRST to confirm current Release R1 drift before updating them.**
 
-- [ ] T018 [US4] Audit `#footer` `.footer__status-map` in `index.html` against `docs/producto/PORTFOLIO_TRACEABILITY.md`, `docs/producto/evidencia-y-reglas.md`, and `README.md` per `specs/002-profile-education-contact/quickstart.md` Sections 3 (Scenario E) and 5, recording current `2/6` status count, open `DEP-03`, missing `Spec Kit`, and outdated `README.md` entries
+- [X] T018 [US4] Audit `#footer` `.footer__status-map` in `index.html` against `docs/producto/PORTFOLIO_TRACEABILITY.md`, `docs/producto/evidencia-y-reglas.md`, and `README.md` per `specs/002-profile-education-contact/quickstart.md` Sections 3 (Scenario E) and 5, recording current `2/6` status count, open `DEP-03`, missing `Spec Kit`, and outdated `README.md` entries
 
 ### Implementation for User Story 4
 

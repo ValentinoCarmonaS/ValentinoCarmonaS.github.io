@@ -63,7 +63,7 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 
 > **NOTE: Run baseline checks FIRST and record current failures before creating or editing Engineering Profile files.**
 
-- [ ] T004 [US1] Run baseline Verification-First (Red) checks confirming `css/profile.css` and `#profile` are absent from `index.html` per `specs/002-profile-education-contact/quickstart.md` Sections 2.1, 2.3, and 3 (Scenario A)
+- [X] T004 [US1] Run baseline Verification-First (Red) checks confirming `css/profile.css` and `#profile` are absent from `index.html` per `specs/002-profile-education-contact/quickstart.md` Sections 2.1, 2.3, and 3 (Scenario A)
 
 ### Implementation for User Story 1
 

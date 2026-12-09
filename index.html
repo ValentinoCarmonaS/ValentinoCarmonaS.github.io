@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/hero.css" />
   <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/profile.css" />
   <link rel="stylesheet" href="css/footer.css" />
 </head>
 
@@ -218,6 +219,187 @@
 
       </div><!-- /.about__content -->
     </div><!-- /.about__grid -->
+  </section>
+
+
+  <!-- ─── Section 03 · Engineering Profile ────────────────────── -->
+  <section class="profile" id="profile" aria-labelledby="profile-heading">
+    <div class="profile__grain" aria-hidden="true"></div>
+
+    <div class="profile__inner page">
+
+      <header class="profile__header reveal-up" data-delay="0">
+        <p class="profile__kicker">Technical Stack</p>
+        <h2 class="profile__heading" id="profile-heading">Engineering Profile</h2>
+        <div class="profile__rule" aria-hidden="true"></div>
+      </header>
+
+      <!-- Layer 01: Core Backend -->
+      <div class="profile__tier profile__tier--core" role="group" aria-labelledby="profile-tier-core">
+        <div class="profile__tier-header">
+          <h3 class="profile__tier-heading" id="profile-tier-core">Core Backend</h3>
+          <p class="profile__tier-caption">Primary engineering focus</p>
+        </div>
+
+        <!-- Crown Card: Backend & APIs -->
+        <article class="profile__card profile__card--crown reveal-up" data-delay="1">
+          <div class="profile__crown-copy">
+            <h4 class="profile__domain-title">Backend &amp; APIs</h4>
+            <p class="profile__judgment">
+              I design explicit API contracts, stateless authentication flows, and clear service boundaries before
+              tuning framework details.
+            </p>
+          </div>
+          <ul class="profile__tags" role="list" aria-label="Backend and APIs technologies">
+            <li class="profile__tag profile__tag--project">Spring Boot</li>
+            <li class="profile__tag profile__tag--project">Node.js / Express</li>
+            <li class="profile__tag profile__tag--project">Flask</li>
+            <li class="profile__tag profile__tag--project">REST APIs</li>
+            <li class="profile__tag profile__tag--project">WebSockets / Socket.IO</li>
+            <li class="profile__tag profile__tag--project">JWT</li>
+          </ul>
+        </article>
+
+        <!-- Paired Dual-Tier Grid: Databases & Languages -->
+        <div class="profile__core-pair">
+
+          <!-- Card 2: Databases -->
+          <article class="profile__card profile__card--core reveal-up" data-delay="2">
+            <div class="profile__card-head">
+              <h4 class="profile__domain-title">Databases</h4>
+              <p class="profile__judgment">
+                I model schemas around concrete access patterns and data invariants, choosing relational or document
+                persistence based on consistency requirements.
+              </p>
+            </div>
+            <div class="profile__subtiers">
+              <div class="profile__subtier">
+                <h5 class="profile__subtier-label profile__subtier-label--project" id="profile-db-project">Project
+                  Experience</h5>
+                <ul class="profile__tags" role="list" aria-labelledby="profile-db-project">
+                  <li class="profile__tag profile__tag--project">PostgreSQL</li>
+                  <li class="profile__tag profile__tag--project">MongoDB</li>
+                  <li class="profile__tag profile__tag--project">SQL</li>
+                  <li class="profile__tag profile__tag--project">Relational &amp; NoSQL Modeling</li>
+                </ul>
+              </div>
+              <div class="profile__subtier profile__subtier--academic">
+                <h5 class="profile__subtier-label profile__subtier-label--academic" id="profile-db-academic">Academic
+                  Familiarity</h5>
+                <ul class="profile__tags" role="list" aria-labelledby="profile-db-academic">
+                  <li class="profile__tag profile__tag--academic">Neo4j</li>
+                  <li class="profile__tag profile__tag--academic">Cassandra</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Languages -->
+          <article class="profile__card profile__card--core reveal-up" data-delay="3">
+            <div class="profile__card-head">
+              <h4 class="profile__domain-title">Languages</h4>
+              <p class="profile__judgment">
+                I choose languages to fit the problem constraints &mdash; from typed object-oriented services and Python
+                APIs to memory-safe concurrency in Rust.
+              </p>
+            </div>
+            <div class="profile__subtiers">
+              <div class="profile__subtier">
+                <h5 class="profile__subtier-label profile__subtier-label--project" id="profile-lang-project">Project
+                  Experience</h5>
+                <ul class="profile__tags" role="list" aria-labelledby="profile-lang-project">
+                  <li class="profile__tag profile__tag--project">Java</li>
+                  <li class="profile__tag profile__tag--project">Python</li>
+                  <li class="profile__tag profile__tag--project">JavaScript</li>
+                  <li class="profile__tag profile__tag--project">Rust</li>
+                </ul>
+              </div>
+              <div class="profile__subtier profile__subtier--academic">
+                <h5 class="profile__subtier-label profile__subtier-label--academic" id="profile-lang-academic">Academic
+                  Familiarity</h5>
+                <ul class="profile__tags" role="list" aria-labelledby="profile-lang-academic">
+                  <li class="profile__tag profile__tag--academic">Go</li>
+                  <li class="profile__tag profile__tag--academic">C/C++</li>
+                  <li class="profile__tag profile__tag--academic">Smalltalk</li>
+                  <li class="profile__tag profile__tag--academic">Assembly</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /.profile__core-pair -->
+      </div><!-- /.profile__tier--core -->
+
+      <!-- Layer 02: Supporting Depth -->
+      <div class="profile__tier profile__tier--supporting" role="group" aria-labelledby="profile-tier-supporting">
+        <div class="profile__tier-header">
+          <h3 class="profile__tier-heading" id="profile-tier-supporting">Supporting Depth</h3>
+          <p class="profile__tier-caption">Systems, architecture &amp; verification</p>
+        </div>
+
+        <div class="profile__support-grid">
+
+          <!-- Card 4: Systems & Networking -->
+          <article class="profile__card profile__card--supporting reveal-up" data-delay="1">
+            <div class="profile__card-head">
+              <h4 class="profile__domain-title">Systems &amp; Networking</h4>
+              <p class="profile__judgment">
+                When abstractions leak or concurrency blocks, I drop down to protocols, sockets, and synchronization
+                primitives to diagnose root causes.
+              </p>
+            </div>
+            <ul class="profile__tags" role="list" aria-label="Systems and Networking technologies">
+              <li class="profile__tag profile__tag--supporting">Linux / Unix</li>
+              <li class="profile__tag profile__tag--supporting">TCP / UDP</li>
+              <li class="profile__tag profile__tag--supporting">Concurrency</li>
+              <li class="profile__tag profile__tag--supporting">WebRTC</li>
+              <li class="profile__tag profile__tag--supporting">SDP / ICE / STUN / RTP</li>
+            </ul>
+          </article>
+
+          <!-- Card 5: Software Engineering & SDD -->
+          <article class="profile__card profile__card--supporting reveal-up" data-delay="2">
+            <div class="profile__card-head">
+              <h4 class="profile__domain-title">Software Engineering &amp; SDD</h4>
+              <p class="profile__judgment">
+                I treat specifications, architecture diagrams, and SOLID boundaries as explicit constraints that keep
+                both human and AI-assisted work verifiable.
+              </p>
+            </div>
+            <ul class="profile__tags" role="list" aria-label="Software Engineering and SDD practices">
+              <li class="profile__tag profile__tag--supporting">Spec-Driven Development (SDD &middot; Human-in-the-Loop)</li>
+              <li class="profile__tag profile__tag--supporting">Software Architecture &amp; C4 Model</li>
+              <li class="profile__tag profile__tag--supporting">OOP / SOLID / GoF Patterns</li>
+              <li class="profile__tag profile__tag--supporting">TDD &amp; BDD</li>
+              <li class="profile__tag profile__tag--supporting">Requirements Engineering</li>
+            </ul>
+          </article>
+
+          <!-- Card 6: Tooling & Testing -->
+          <article class="profile__card profile__card--supporting reveal-up" data-delay="3">
+            <div class="profile__card-head">
+              <h4 class="profile__domain-title">Tooling &amp; Testing</h4>
+              <p class="profile__judgment">
+                I rely on reproducible containers, automated test suites, and CI pipelines to verify behavior
+                continuously rather than trusting manual runs.
+              </p>
+            </div>
+            <ul class="profile__tags" role="list" aria-label="Tooling and Testing technologies">
+              <li class="profile__tag profile__tag--supporting">Git</li>
+              <li class="profile__tag profile__tag--supporting">Docker</li>
+              <li class="profile__tag profile__tag--supporting">GitHub Actions (CI)</li>
+              <li class="profile__tag profile__tag--supporting">Spec Kit</li>
+              <li class="profile__tag profile__tag--supporting">Swagger UI</li>
+              <li class="profile__tag profile__tag--supporting">JUnit 5 / JaCoCo</li>
+              <li class="profile__tag profile__tag--supporting">Jest / Supertest</li>
+              <li class="profile__tag profile__tag--supporting">pytest</li>
+            </ul>
+          </article>
+
+        </div><!-- /.profile__support-grid -->
+      </div><!-- /.profile__tier--supporting -->
+
+    </div><!-- /.profile__inner -->
   </section>
   </main>
 

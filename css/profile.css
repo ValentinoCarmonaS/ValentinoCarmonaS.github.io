@@ -1,0 +1,364 @@
+/*
+ * profile.css
+ * Engineering Profile — Section 03
+ *
+ * Layout: Backend Layer-Cake Bento
+ *   - Layer 01 (Core Backend): full-width Backend & APIs crown + 50/50 Databases & Languages
+ *   - Layer 02 (Supporting Depth): 3-column foundation strip
+ *
+ * Visual system: Shadcn Dark Developer-First
+ * All values consumed from tokens.css via var().
+ */
+
+/* ── Section container ───────────────────────────────────────── */
+
+.profile {
+  position: relative;
+  padding-block: clamp(var(--space-20), 12vw, var(--space-32));
+  background-color: var(--color-bg-base);
+  overflow: hidden;
+}
+
+/* Subtle top separator (mirrors about) */
+.profile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--rule-width);
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--color-text-tertiary) 20%,
+    var(--color-text-tertiary) 80%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+
+/* ── Grain overlay (mirrors hero & about) ────────────────────── */
+
+.profile__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 260px 260px;
+}
+
+/* ── Inner flow ──────────────────────────────────────────────── */
+
+.profile__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* ── Evolutionary section header ─────────────────────────────── */
+
+.profile__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.profile__kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.profile__heading {
+  font-family: var(--font-sans);
+  font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl));
+  font-weight: var(--weight-semibold);
+  font-style: normal;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+}
+
+.profile__rule {
+  width: clamp(3rem, 8vw, 5rem);
+  height: var(--accent-rule-height);
+  background-color: var(--color-accent);
+  margin-top: var(--space-2);
+}
+
+/* ── Tier containers ─────────────────────────────────────────── */
+
+.profile__tier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.profile__tier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.profile__tier-heading {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  line-height: var(--leading-normal);
+}
+
+.profile__tier--core .profile__tier-heading {
+  color: var(--color-accent);
+}
+
+.profile__tier--supporting .profile__tier-heading {
+  color: var(--color-text-secondary);
+}
+
+.profile__tier-caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-secondary);
+}
+
+/* ── Layer 01: Core Backend cards ────────────────────────────── */
+
+.profile__card {
+  min-width: 0;
+  transition: border-color var(--duration-fast) var(--ease-out-quad);
+}
+
+.profile__card--crown {
+  background-color: var(--color-bg-raised);
+  border: var(--rule-width) solid var(--rule-color);
+  border-left: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.profile__crown-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.profile__core-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.profile__card--core {
+  background-color: var(--color-bg-raised);
+  border: var(--rule-width) solid var(--rule-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.profile__card-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.profile__domain-title {
+  font-family: var(--font-sans);
+  font-size: clamp(var(--text-md), 1.6vw, var(--text-lg));
+  font-weight: var(--weight-semibold);
+  font-style: normal;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.profile__judgment {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-loose);
+  color: var(--color-text-secondary);
+}
+
+/* ── Dual-tier sub-grid (Project Experience vs Academic Familiarity) */
+
+.profile__subtiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: var(--rule-width) solid var(--color-bg-muted);
+  margin-top: auto;
+}
+
+.profile__subtier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.profile__subtier--academic {
+  border-left: var(--rule-width) solid var(--color-bg-muted);
+  padding-left: var(--space-5);
+}
+
+.profile__subtier-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--leading-normal);
+}
+
+.profile__subtier-label--project {
+  color: var(--color-text-primary);
+}
+
+.profile__subtier-label--academic {
+  color: var(--color-text-secondary);
+}
+
+/* ── Layer 02: Supporting Depth foundation ───────────────────── */
+
+.profile__support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.profile__card--supporting {
+  background-color: var(--color-bg-base);
+  border: var(--rule-width) solid var(--rule-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ── Non-color-only tag system (WCAG 2.2 AA verified) ────────── */
+
+.profile__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.profile__tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.profile__tag--project {
+  background-color: var(--color-bg-muted);
+  color: var(--color-text-primary);
+  border: var(--rule-width) solid var(--color-bg-muted);
+}
+
+.profile__tag--academic {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: var(--rule-width) dashed var(--color-text-secondary);
+}
+
+.profile__tag--supporting {
+  background-color: var(--color-bg-raised);
+  color: var(--color-text-primary);
+  border: var(--rule-width) solid var(--rule-color);
+}
+
+/* ── Responsive: compact desktop / tablet ────────────────────── */
+
+@media (max-width: 1024px) {
+  .profile__subtiers {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .profile__subtier--academic {
+    border-left: none;
+    padding-left: 0;
+    border-top: var(--rule-width) solid var(--color-bg-muted);
+    padding-top: var(--space-4);
+  }
+}
+
+@media (max-width: 900px) {
+  .profile__card--crown {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .profile__core-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .profile__support-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Responsive: mobile ──────────────────────────────────────── */
+
+@media (max-width: 680px) {
+  .profile {
+    padding-block: var(--space-16);
+  }
+
+  .profile__inner {
+    gap: var(--space-10);
+  }
+
+  .profile__card--crown,
+  .profile__card--core {
+    padding: var(--space-5);
+  }
+}
+
+/* ── Responsive: large desktop ───────────────────────────────── */
+
+@media (min-width: 1440px) {
+  .profile__heading {
+    font-size: clamp(var(--text-4xl), 5vw, var(--text-5xl));
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .profile__card {
+    transition: none;
+  }
+}

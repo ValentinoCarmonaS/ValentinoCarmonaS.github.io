@@ -117,7 +117,7 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 
 > **NOTE: Run baseline checks FIRST and record current failures before creating or editing Contact files.**
 
-- [ ] T012 [US3] Run baseline Verification-First (Red) checks confirming `css/contact.css`, `js/contact.js`, and `#contact` are absent from `index.html` per `specs/002-profile-education-contact/quickstart.md` Sections 2.1 and 3 (Scenario C)
+- [X] T012 [US3] Run baseline Verification-First (Red) checks confirming `css/contact.css`, `js/contact.js`, and `#contact` are absent from `index.html` per `specs/002-profile-education-contact/quickstart.md` Sections 2.1 and 3 (Scenario C)
 
 ### Implementation of Static Markup & Styles for User Story 3
 

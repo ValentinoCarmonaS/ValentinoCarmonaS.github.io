@@ -1,8 +1,8 @@
 # PORTFOLIO_TRACEABILITY.md
 
 **Documento:** Trazabilidad de dependencias e informacion faltante
-**Scope actual:** HERO (Section 01) · ABOUT (Section 02) · FOOTER
-**Ultima actualizacion:** 2026-12-07
+**Scope actual:** HERO (Section 01) · ABOUT (Section 02) · ENGINEERING PROFILE (Section 03) · EDUCATION (Section 07) · CONTACT (Section 08) · FOOTER
+**Ultima actualizacion:** 2026-12-08
 
 ---
 
@@ -65,18 +65,15 @@ La seccion About amplia el statement del Hero sin repetirlo.
 
 ### DEP-03 -- CONTACT
 
-**Estado:** EN_ESPERA -- se resuelve al construir la seccion Contact
+**Estado:** RESUELTO -- seccion Contact construida en `SPEC-02` (2026-12-08)
 
-**Detalle:**
-El email y el LinkedIn ya estan expuestos en el CTA del Hero. La seccion Contact NO debe duplicarlos como elementos primarios -- debe agregar valor adicional.
+**Implementacion:**
+La seccion Contact agrega valor diferencial concreto sin duplicar los CTAs del Hero:
+- Bloque izquierdo (`<dl>`): disponibilidad Early Career, roles objetivo (`Intern`, `Junior / Entry-Level`, `New Grad` en Backend / SWE / AI-assisted SDD), ubicacion y modalidad (`Buenos Aires, Argentina · UTC-3`; remoto LATAM/internacional e hibrido/presencial en Buenos Aires), canal preferido (`Email` formal / `LinkedIn` contacto rapido) y tiempo de respuesta esperado (`24 a 48 horas habiles`).
+- Panel derecho (controles estaticos nativos): direccion visible `valencarmoon@gmail.com`, boton progresivo `Copy email` (`js/contact.js` con `navigator.clipboard.writeText`, estado `aria-live="polite"`, auto-reset de `~2.5s` y fallback persistente de copia manual sin `document.execCommand`), enlace directo `Send Email` (`mailto:valencarmoon@gmail.com`) y enlace a `LinkedIn`.
+- Exclusiones explicitas: sin formularios de contacto ni Formspree, sin numero telefonico personal, y sin duplicar enlaces a GitHub ni botones `Download CV`.
 
-**Opciones para agregar valor en Contact:**
-- Mensaje de disponibilidad (ej. "Open to intern and new grad opportunities")
-- Indicacion de tiempo de respuesta esperado
-- Preferencia de contacto (LinkedIn DM vs email)
-- Formulario de contacto (requeriria Formspree -- sin backend)
-
-**Archivo afectado:** Ninguno por ahora. Aplicar al construir la seccion #contact.
+**Archivos afectados:** `index.html` (`#contact`), `css/contact.css`, `js/contact.js`
 
 ---
 
@@ -203,11 +200,37 @@ Si en un sistema no hay ningun cliente de correo configurado como predeterminado
 | Foto About | about-identity.png, 16:9, masked 4 bordes, brightness reducida | Sin imagen, ilustracion geometrica |
 | Idioma | English only | Bilingue |
 
+### ENGINEERING PROFILE (Section 03)
+
+| Decision | Valor elegido | Alternativas descartadas |
+|----------|---------------|--------------------------|
+| Arquitectura visual | Backend Layer-Cake Bento de 2 capas: Layer 01 `Core Backend` (`Backend & APIs` crown full-width con borde izquierdo dorado + `Databases` y `Languages` en par 50/50) y Layer 02 `Supporting Depth` (3 columnas: `Systems & Networking`, `Software Engineering & SDD`, `Tooling & Testing`) | Grilla uniforme de 6 cards sin jerarquia de posicionamiento, barras de porcentaje o ratings |
+| Inventario curado | Tecnologias verificadas de alta senal (`FR-002`, incluyendo `Spec Kit`), omitiendo relleno de baja senal (`HTTP/HTTPS`, `Postman`, `Codecov`, `Cucumber`, `Lean Inception`) y cero links o citas prematuras a proyectos | Listado exhaustivo sin curacion, enlaces prematuros antes de `US-R3-07` |
+| Separacion de niveles | Separacion visual (no solo por color) y textual en `Databases` y `Languages` mediante sub-headings `<h5 id="...">`, columnas con divisor y tags solidos (`Project Experience`, `12.19:1`) vs. tags transparentes con borde punteado (`Academic Familiarity`, `5.52:1`) | Diferenciacion solo por color o mezcla de experiencia practica y academica |
+| Criterio aplicado | Una oracion concisa de criterio tecnico aplicado por dominio (`FR-004`) | Adjetivos sin respaldo o listas de tareas |
+| Vista tecnica extendida | Diferida a **Release 3 / `SPEC-08`** (`Documentation UI with Persistent Sidebar Navigation` para casos de estudio profundos y navegacion documental) | Incorporar sidebar documental dentro del scroll principal de Release R1 |
+
+### EDUCATION (Section 07)
+
+| Decision | Valor elegido | Alternativas descartadas |
+|----------|---------------|--------------------------|
+| Layout | Grid asimetrico `60fr / 40fr` con dos paneles elevados (`--color-bg-raised`, `6px`): formacion academica a la izquierda e idiomas a la derecha | Columna unica extensa, grilla simetrica |
+| Transparencia academica | `Computer Engineering` en `FIUBA / UBA` (`Faculty of Engineering, University of Buenos Aires`), estado explicito `2022 – Present · In progress`, sintesis de 5 pilares (`Software Design`, `Algorithms & Data Structures (ADTs)`, `Databases`, `Systems`, `Software Engineering`) sin listado de materias ni metricas de LeetCode | Porcentaje de avance, reclamos de graduacion, lista exhaustiva de asignaturas |
+| Transparencia idiomatica | `Spanish (Native)` y uso observable de `English` (lectura/audiovisual sin subtitulos, programacion y documentacion diaria, comunicacion funcional en practica, aclarando ausencia de examen oficial) | Niveles CEFR (`B2`/`C1`) o certificaciones no rendidas |
+
+### CONTACT (Section 08)
+
+| Decision | Valor elegido | Alternativas descartadas |
+|----------|---------------|--------------------------|
+| Layout | Grid asimetrico `58fr / 42fr`: brief de disponibilidad y logistica (`<dl>`) a la izquierda y panel de canales directos (`--color-bg-raised`, `6px`) a la derecha | Duplicacion simple de iconos del Hero, formulario de contacto |
+| Controles estaticos | Email visible `valencarmoon@gmail.com`, boton progresivo `Copy email` (`hidden` sin JS, revelado por `js/contact.js`, `navigator.clipboard.writeText`, `~2.5s` auto-reset, fallback manual persistente sin `execCommand`), `Send Email` (`mailto:`) y `LinkedIn` | Formspree / backend de formularios, `document.execCommand`, numero telefonico, duplicar GitHub o `Download CV` |
+| Accesibilidad | Targets `>= 44px`, `aria-live="polite"` en `#contact-copy-status`, borde por defecto `>= 5.76:1` (WCAG 1.4.11) y soporte completo por teclado (`Enter`/`Space`) | Feedback solo visual o targets menores a `44px` |
+
 ### FOOTER
 
 | Decision | Valor elegido | Alternativas descartadas |
 |----------|---------------|--------------------------|
-| Portfolio Status | 8 secciones USM exactas como indicadores de solo lectura (`0` links): 2 `Currently Available` (`Hero`, `About / Engineering Identity`) y 6 `In Development` (`Engineering Profile`, `Projects`, `Engineering Practices`, `Algorithms & Data Structures`, `Education`, `Contact`) | `Selected Projects`, `Personal Backend Projects`, `Interests`, items clickeables |
+| Portfolio Status | 8 secciones USM exactas como indicadores de solo lectura (`0` links): 5 `Currently Available` (`Hero`, `About / Engineering Identity`, `Engineering Profile`, `Education`, `Contact`) y 3 `In Development` (`Projects`, `Engineering Practices`, `Algorithms & Data Structures`) | Estado previo `2/6`, `Selected Projects`, `Personal Backend Projects`, `Interests`, items clickeables |
 | Posicionamiento | `.footer__discipline` alineado 1:1 con Hero (`Backend Software Engineering · AI-Assisted SDD`) | Disciplina previa sin SDD |
 | Semantica | `#footer-status-heading` promovido a `<h2>` y titulos de grupo a `<h3>`; fallback estatico `#footer-year` en `2026` | `<p>` para titulos de seccion |
 | Contraste y UI | `.footer__status-item--available` en `var(--color-text-primary)` (`16.84:1`); `--dev`, ubicacion, motto, copyright (sin `opacity: 0.6`) y borde por defecto de `.footer__cv-btn` en `var(--color-text-secondary)` (`5.76:1`, WCAG 2.2 AA 1.4.11); radios `--radius-sm` (`4px`); targets `>= 24x24px` desktop y `>= 44x44px` mobile | `--color-text-tertiary` (`2.25:1`), `opacity: 0.6` |

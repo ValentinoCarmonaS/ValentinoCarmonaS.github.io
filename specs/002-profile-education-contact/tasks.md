@@ -99,7 +99,7 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 
 ### Verification (Green) for User Story 2
 
-- [ ] T011 [US2] Run Verification (Green) checks against `index.html` and `css/education.css` per `specs/002-profile-education-contact/quickstart.md` Sections 2.2, 2.4, and 3 (Scenario B), verifying academic and language transparency, zero prohibited claims, WCAG 2.2 AA contrast (`>= 5.52:1`), mobile `.reveal-up` visibility, and zero horizontal overflow (`360px`–`1920px`)
+- [X] T011 [US2] Run Verification (Green) checks against `index.html` and `css/education.css` per `specs/002-profile-education-contact/quickstart.md` Sections 2.2, 2.4, and 3 (Scenario B), verifying academic and language transparency, zero prohibited claims, WCAG 2.2 AA contrast (`>= 5.52:1`), mobile `.reveal-up` visibility, and zero horizontal overflow (`360px`–`1920px`)
 
 **Checkpoint**: User Stories 1 and 2 are both complete and independently verified.
 

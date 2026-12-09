@@ -21,10 +21,14 @@ Personal portfolio of Valentino Carmona — Computer Engineering student at FIUB
 │   ├── base.css        # Reset, browser surfaces, .page container, reveal classes
 │   ├── hero.css        # Hero section styles
 │   ├── about.css       # About / Engineering Identity section styles
+│   ├── profile.css     # Engineering Profile section styles
+│   ├── education.css   # Education & Languages section styles
+│   ├── contact.css     # Contact & Availability section styles
 │   └── footer.css      # Footer and Portfolio Status styles
 ├── js/
 │   ├── hero.js         # Staggered reveal animation (vanilla, no deps)
-│   └── scroll-reveal.js  # Intersection Observer reveal for all sections
+│   ├── scroll-reveal.js  # Intersection Observer reveal for all sections
+│   └── contact.js      # Progressive quick-copy email behavior (vanilla, no deps)
 ├── img/
 │   ├── valentino-carmona.png   # Professional portrait (Hero)
 │   ├── about-identity.png      # Illustration (About section)
@@ -48,12 +52,12 @@ Personal portfolio of Valentino Carmona — Computer Engineering student at FIUB
 
 - [x] Hero
 - [x] About / Engineering Identity
-- [ ] Engineering Profile
+- [x] Engineering Profile
 - [ ] Projects
 - [ ] Engineering Practices
 - [ ] Algorithms & Data Structures
-- [ ] Education
-- [ ] Contact
+- [x] Education
+- [x] Contact
 
 ## Before deploying
 

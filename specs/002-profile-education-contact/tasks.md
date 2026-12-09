@@ -162,7 +162,7 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 
 ### Verification (Green) for User Story 4
 
-- [ ] T023 [US4] Re-run Scenario E (`5` available, `3` in development, `0` links in `.footer__status-map`) and Section 5 documentation sync audit across `index.html`, `docs/producto/PORTFOLIO_TRACEABILITY.md`, `docs/producto/evidencia-y-reglas.md`, and `README.md` per `specs/002-profile-education-contact/quickstart.md`
+- [X] T023 [US4] Re-run Scenario E (`5` available, `3` in development, `0` links in `.footer__status-map`) and Section 5 documentation sync audit across `index.html`, `docs/producto/PORTFOLIO_TRACEABILITY.md`, `docs/producto/evidencia-y-reglas.md`, and `README.md` per `specs/002-profile-education-contact/quickstart.md`
 
 **Checkpoint**: All four User Stories (`US1`–`US4`) are complete and independently verified.
 

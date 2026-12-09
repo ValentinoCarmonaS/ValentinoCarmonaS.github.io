@@ -45,7 +45,7 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 
 **CRITICAL**: No User Story implementation may begin until Phase 2 is confirmed.
 
-- [ ] T003 Confirm shared design-system and scroll-reveal invariants in `css/tokens.css`, `css/base.css`, and `js/scroll-reveal.js` per `specs/002-profile-education-contact/research.md` Section 2 (zero new color tokens; `--color-text-secondary` never placed on `--color-bg-muted` [`4.17:1`]; `--color-text-tertiary` restricted to decorative hairlines; `.reveal-up` attached only to compact blocks/cards; semantic `DM Mono` kickers without numeric prefixes across `#profile`, `#education`, and `#contact`)
+- [X] T003 Confirm shared design-system and scroll-reveal invariants in `css/tokens.css`, `css/base.css`, and `js/scroll-reveal.js` per `specs/002-profile-education-contact/research.md` Section 2 (zero new color tokens; `--color-text-secondary` never placed on `--color-bg-muted` [`4.17:1`]; `--color-text-tertiary` restricted to decorative hairlines; `.reveal-up` attached only to compact blocks/cards; semantic `DM Mono` kickers without numeric prefixes across `#profile`, `#education`, and `#contact`)
 
 **Checkpoint**: Baseline and shared architectural guardrails confirmed; User Story phases can now execute.
 

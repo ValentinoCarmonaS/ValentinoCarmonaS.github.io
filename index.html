@@ -24,6 +24,9 @@
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/hero.css" />
   <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+  <link rel="stylesheet" href="css/education.css" />
+  <link rel="stylesheet" href="css/contact.css" />
   <link rel="stylesheet" href="css/footer.css" />
 </head>
 
@@ -219,6 +222,368 @@
       </div><!-- /.about__content -->
     </div><!-- /.about__grid -->
   </section>
+
+
+  <!-- ─── Section 03 · Engineering Profile ────────────────────── -->
+  <section class="profile" id="profile" aria-labelledby="profile-heading">
+    <div class="profile__grain" aria-hidden="true"></div>
+
+    <div class="profile__inner page">
+
+      <header class="profile__header reveal-up" data-delay="0">
+        <p class="profile__kicker">Technical Stack</p>
+        <h2 class="profile__heading" id="profile-heading">Engineering Profile</h2>
+        <div class="profile__rule" aria-hidden="true"></div>
+      </header>
+
+      <!-- Layer 01: Core Backend -->
+      <div class="profile__tier profile__tier--core" role="group" aria-labelledby="profile-tier-core">
+        <div class="profile__tier-header">
+          <h3 class="profile__tier-heading" id="profile-tier-core">Core Backend</h3>
+          <p class="profile__tier-caption">Primary engineering focus</p>
+        </div>
+
+        <!-- Crown Card: Backend & APIs -->
+        <article class="profile__card profile__card--crown reveal-up" data-delay="1">
+          <div class="profile__crown-copy">
+            <h4 class="profile__domain-title">Backend &amp; APIs</h4>
+            <p class="profile__judgment">
+              I design explicit API contracts, stateless authentication flows, and clear service boundaries before
+              tuning framework details.
+            </p>
+          </div>
+          <ul class="profile__tags" role="list" aria-label="Backend and APIs technologies">
+            <li class="profile__tag profile__tag--project">Spring Boot</li>
+            <li class="profile__tag profile__tag--project">Node.js / Express</li>
+            <li class="profile__tag profile__tag--project">Flask</li>
+            <li class="profile__tag profile__tag--project">REST APIs</li>
+            <li class="profile__tag profile__tag--project">WebSockets / Socket.IO</li>
+            <li class="profile__tag profile__tag--project">JWT</li>
+          </ul>
+        </article>
+
+        <!-- Paired Dual-Tier Grid: Databases & Languages -->
+        <div class="profile__core-pair">
+
+          <!-- Card 2: Databases -->
+          <article class="profile__card profile__card--core reveal-up" data-delay="2">
+            <div class="profile__card-head">
+              <h4 class="profile__domain-title">Databases</h4>
+              <p class="profile__judgment">
+                I model schemas around concrete access patterns and data invariants, choosing relational or document
+                persistence based on consistency requirements.
+              </p>
+            </div>
+            <div class="profile__subtiers">
+              <div class="profile__subtier">
+                <h5 class="profile__subtier-label profile__subtier-label--project" id="profile-db-project">Project
+                  Experience</h5>
+                <ul class="profile__tags" role="list" aria-labelledby="profile-db-project">
+                  <li class="profile__tag profile__tag--project">PostgreSQL</li>
+                  <li class="profile__tag profile__tag--project">MongoDB</li>
+                  <li class="profile__tag profile__tag--project">SQL</li>
+                  <li class="profile__tag profile__tag--project">Relational &amp; NoSQL Modeling</li>
+                </ul>
+              </div>
+              <div class="profile__subtier profile__subtier--academic">
+                <h5 class="profile__subtier-label profile__subtier-label--academic" id="profile-db-academic">Academic
+                  Familiarity</h5>
+                <ul class="profile__tags" role="list" aria-labelledby="profile-db-academic">
+                  <li class="profile__tag profile__tag--academic">Neo4j</li>
+                  <li class="profile__tag profile__tag--academic">Cassandra</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Languages -->
+          <article class="profile__card profile__card--core reveal-up" data-delay="3">
+            <div class="profile__card-head">
+              <h4 class="profile__domain-title">Languages</h4>
+              <p class="profile__judgment">
+                I choose languages to fit the problem constraints &mdash; from typed object-oriented services and Python
+                APIs to memory-safe concurrency in Rust.
+              </p>
+            </div>
+            <div class="profile__subtiers">
+              <div class="profile__subtier">
+                <h5 class="profile__subtier-label profile__subtier-label--project" id="profile-lang-project">Project
+                  Experience</h5>
+                <ul class="profile__tags" role="list" aria-labelledby="profile-lang-project">
+                  <li class="profile__tag profile__tag--project">Java</li>
+                  <li class="profile__tag profile__tag--project">Python</li>
+                  <li class="profile__tag profile__tag--project">JavaScript</li>
+                  <li class="profile__tag profile__tag--project">Rust</li>
+                </ul>
+              </div>
+              <div class="profile__subtier profile__subtier--academic">
+                <h5 class="profile__subtier-label profile__subtier-label--academic" id="profile-lang-academic">Academic
+                  Familiarity</h5>
+                <ul class="profile__tags" role="list" aria-labelledby="profile-lang-academic">
+                  <li class="profile__tag profile__tag--academic">Go</li>
+                  <li class="profile__tag profile__tag--academic">C/C++</li>
+                  <li class="profile__tag profile__tag--academic">Smalltalk</li>
+                  <li class="profile__tag profile__tag--academic">Assembly</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /.profile__core-pair -->
+      </div><!-- /.profile__tier--core -->
+
+      <!-- Layer 02: Supporting Depth -->
+      <div class="profile__tier profile__tier--supporting" role="group" aria-labelledby="profile-tier-supporting">
+        <div class="profile__tier-header">
+          <h3 class="profile__tier-heading" id="profile-tier-supporting">Supporting Depth</h3>
+          <p class="profile__tier-caption">Systems, architecture &amp; verification</p>
+        </div>
+
+        <div class="profile__support-grid">
+
+          <!-- Card 4: Systems & Networking -->
+          <article class="profile__card profile__card--supporting reveal-up" data-delay="1">
+            <div class="profile__card-head">
+              <h4 class="profile__domain-title">Systems &amp; Networking</h4>
+              <p class="profile__judgment">
+                When abstractions leak or concurrency blocks, I drop down to protocols, sockets, and synchronization
+                primitives to diagnose root causes.
+              </p>
+            </div>
+            <ul class="profile__tags" role="list" aria-label="Systems and Networking technologies">
+              <li class="profile__tag profile__tag--supporting">Linux / Unix</li>
+              <li class="profile__tag profile__tag--supporting">TCP / UDP</li>
+              <li class="profile__tag profile__tag--supporting">Concurrency</li>
+              <li class="profile__tag profile__tag--supporting">WebRTC</li>
+              <li class="profile__tag profile__tag--supporting">SDP / ICE / STUN / RTP</li>
+            </ul>
+          </article>
+
+          <!-- Card 5: Software Engineering & SDD -->
+          <article class="profile__card profile__card--supporting reveal-up" data-delay="2">
+            <div class="profile__card-head">
+              <h4 class="profile__domain-title">Software Engineering &amp; SDD</h4>
+              <p class="profile__judgment">
+                I treat specifications, architecture diagrams, and SOLID boundaries as explicit constraints that keep
+                both human and AI-assisted work verifiable.
+              </p>
+            </div>
+            <ul class="profile__tags" role="list" aria-label="Software Engineering and SDD practices">
+              <li class="profile__tag profile__tag--supporting">Spec-Driven Development (SDD &middot; Human-in-the-Loop)</li>
+              <li class="profile__tag profile__tag--supporting">Software Architecture &amp; C4 Model</li>
+              <li class="profile__tag profile__tag--supporting">OOP / SOLID / GoF Patterns</li>
+              <li class="profile__tag profile__tag--supporting">TDD &amp; BDD</li>
+              <li class="profile__tag profile__tag--supporting">Requirements Engineering</li>
+            </ul>
+          </article>
+
+          <!-- Card 6: Tooling & Testing -->
+          <article class="profile__card profile__card--supporting reveal-up" data-delay="3">
+            <div class="profile__card-head">
+              <h4 class="profile__domain-title">Tooling &amp; Testing</h4>
+              <p class="profile__judgment">
+                I rely on reproducible containers, automated test suites, and CI pipelines to verify behavior
+                continuously rather than trusting manual runs.
+              </p>
+            </div>
+            <ul class="profile__tags" role="list" aria-label="Tooling and Testing technologies">
+              <li class="profile__tag profile__tag--supporting">Git</li>
+              <li class="profile__tag profile__tag--supporting">Docker</li>
+              <li class="profile__tag profile__tag--supporting">GitHub Actions (CI)</li>
+              <li class="profile__tag profile__tag--supporting">Spec Kit</li>
+              <li class="profile__tag profile__tag--supporting">Swagger UI</li>
+              <li class="profile__tag profile__tag--supporting">JUnit 5 / JaCoCo</li>
+              <li class="profile__tag profile__tag--supporting">Jest / Supertest</li>
+              <li class="profile__tag profile__tag--supporting">pytest</li>
+            </ul>
+          </article>
+
+        </div><!-- /.profile__support-grid -->
+      </div><!-- /.profile__tier--supporting -->
+
+    </div><!-- /.profile__inner -->
+  </section>
+
+  <!-- ─── Education ────────────────────────────────────────────── -->
+  <section class="education" id="education" aria-labelledby="education-heading">
+    <div class="education__grain" aria-hidden="true"></div>
+
+    <div class="education__inner page">
+
+      <header class="education__header reveal-up" data-delay="0">
+        <p class="education__kicker">Academic Background</p>
+        <h2 class="education__heading" id="education-heading">Education</h2>
+        <div class="education__rule" aria-hidden="true"></div>
+      </header>
+
+      <div class="education__grid">
+
+        <!-- Left panel: University formation -->
+        <article class="education__panel education__panel--academic reveal-up" data-delay="1">
+          <div class="education__meta">
+            <p class="education__institution-kicker">FIUBA / UBA</p>
+            <span class="education__status">2022 &ndash; Present &middot; In progress</span>
+          </div>
+
+          <div class="education__degree-group">
+            <h3 class="education__degree">Computer Engineering</h3>
+            <p class="education__institution">Faculty of Engineering, University of Buenos Aires</p>
+          </div>
+
+          <p class="education__summary">
+            Formal engineering training focused on software design, algorithmic problem solving,
+            data modeling, operating systems, and structured software engineering &mdash; applied
+            through team and individual engineering projects.
+          </p>
+
+          <div class="education__foundations-block">
+            <h4 class="education__sublabel">Core Foundations</h4>
+            <ul class="education__foundations" role="list" aria-label="Core engineering foundations">
+              <li class="education__foundation-tag">Software Design</li>
+              <li class="education__foundation-tag">Algorithms &amp; Data Structures (ADTs)</li>
+              <li class="education__foundation-tag">Databases</li>
+              <li class="education__foundation-tag">Systems</li>
+              <li class="education__foundation-tag">Software Engineering</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Right panel: Languages -->
+        <article class="education__panel education__panel--languages reveal-up" data-delay="2">
+          <h3 class="education__panel-title">Languages</h3>
+
+          <div class="education__lang-list">
+            <div class="education__lang-item">
+              <div class="education__lang-header">
+                <h4 class="education__lang-name">Spanish</h4>
+                <span class="education__lang-badge">Native</span>
+              </div>
+            </div>
+
+            <div class="education__lang-item">
+              <div class="education__lang-header">
+                <h4 class="education__lang-name">English</h4>
+                <span class="education__lang-badge education__lang-badge--factual">Daily Technical Use</span>
+              </div>
+
+              <ul class="education__lang-facts" role="list" aria-label="Observable English usage">
+                <li class="education__lang-fact">
+                  Daily technical documentation reading and audiovisual consumption without subtitles.
+                </li>
+                <li class="education__lang-fact">
+                  Daily programming, code review, specifications, and technical writing in English.
+                </li>
+                <li class="education__lang-fact">
+                  Functional written and spoken communication in active practice (no official international certification exam taken).
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /.education__grid -->
+
+    </div><!-- /.education__inner -->
+  </section>
+
+  <!-- ─── Contact ──────────────────────────────────────────────── -->
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="contact__grain" aria-hidden="true"></div>
+
+    <div class="contact__inner page">
+
+      <header class="contact__header reveal-up" data-delay="0">
+        <p class="contact__kicker">Availability &amp; Outreach</p>
+        <h2 class="contact__heading" id="contact-heading">Contact</h2>
+        <div class="contact__rule" aria-hidden="true"></div>
+      </header>
+
+      <div class="contact__grid">
+
+        <!-- Left column: Differential value & logistics brief -->
+        <div class="contact__brief reveal-up" data-delay="1">
+          <p class="contact__availability">
+            <span class="contact__availability-dot" aria-hidden="true"></span>
+            <span>Open to Early Career Opportunities</span>
+          </p>
+          <h3 class="contact__subheading">Availability &amp; Logistics</h3>
+          <dl class="contact__details">
+            <div class="contact__detail-row">
+              <dt class="contact__detail-term">Target Roles</dt>
+              <dd class="contact__detail-desc">
+                Intern, Junior / Entry-Level, and New Grad roles in Backend Software Engineering, Software Engineering,
+                and AI-assisted development under Spec-Driven Development (SDD).
+              </dd>
+            </div>
+            <div class="contact__detail-row">
+              <dt class="contact__detail-term">Location &amp; Modality</dt>
+              <dd class="contact__detail-desc">
+                Buenos Aires, Argentina (UTC-3). Open to remote roles across LATAM and internationally, as well as
+                hybrid or onsite roles in Buenos Aires.
+              </dd>
+            </div>
+            <div class="contact__detail-row">
+              <dt class="contact__detail-term">Preferred Channel</dt>
+              <dd class="contact__detail-desc">
+                Email for formal hiring processes and interview coordination; LinkedIn for quick initial outreach.
+              </dd>
+            </div>
+            <div class="contact__detail-row">
+              <dt class="contact__detail-term">Response Time</dt>
+              <dd class="contact__detail-desc">Typically within 24 to 48 business hours.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Right column: Native static outreach panel -->
+        <div class="contact__panel reveal-up" data-delay="2">
+          <h3 class="contact__panel-title">Direct Channels</h3>
+
+          <div class="contact__email-block">
+            <p class="contact__email-label">Direct Email</p>
+            <div class="contact__email-box">
+              <span class="contact__email-value" id="contact-email-value">valencarmoon@gmail.com</span>
+              <button type="button" class="contact__copy-btn" id="contact-copy-btn"
+                data-email="valencarmoon@gmail.com" data-copy-state="idle"
+                aria-describedby="contact-copy-status" hidden>
+                <svg class="contact__copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span class="contact__copy-label">Copy email</span>
+              </button>
+            </div>
+            <p class="contact__copy-status" id="contact-copy-status" role="status" aria-live="polite"
+              aria-atomic="true"></p>
+          </div>
+
+          <div class="contact__actions">
+            <a class="contact__action contact__action--primary" href="mailto:valencarmoon@gmail.com"
+              aria-label="Send email to valencarmoon@gmail.com">
+              <svg class="contact__action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m2 7 10 7 10-7" />
+              </svg>
+              <span>Send Email</span>
+            </a>
+            <a class="contact__action contact__action--secondary"
+              href="https://www.linkedin.com/in/valentinocarmona" target="_blank" rel="noopener noreferrer"
+              aria-label="Open LinkedIn profile">
+              <svg class="contact__action-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /.contact__grid -->
+
+    </div><!-- /.contact__inner -->
+  </section>
   </main>
 
 
@@ -249,6 +614,18 @@
                 <span class="footer__status-mark" aria-hidden="true">&#10003;</span>
                 <span>About / Engineering Identity</span>
               </li>
+              <li class="footer__status-item footer__status-item--available" role="listitem">
+                <span class="footer__status-mark" aria-hidden="true">&#10003;</span>
+                <span>Engineering Profile</span>
+              </li>
+              <li class="footer__status-item footer__status-item--available" role="listitem">
+                <span class="footer__status-mark" aria-hidden="true">&#10003;</span>
+                <span>Education</span>
+              </li>
+              <li class="footer__status-item footer__status-item--available" role="listitem">
+                <span class="footer__status-mark" aria-hidden="true">&#10003;</span>
+                <span>Contact</span>
+              </li>
             </ul>
           </div>
 
@@ -256,10 +633,6 @@
           <div class="footer__status-group">
             <h3 class="footer__status-group-label">In Development</h3>
             <ul class="footer__status-list" role="list" aria-label="Sections in development">
-              <li class="footer__status-item footer__status-item--dev" role="listitem">
-                <span class="footer__status-mark" aria-hidden="true">&#9675;</span>
-                <span>Engineering Profile</span>
-              </li>
               <li class="footer__status-item footer__status-item--dev" role="listitem">
                 <span class="footer__status-mark" aria-hidden="true">&#9675;</span>
                 <span>Projects</span>
@@ -271,14 +644,6 @@
               <li class="footer__status-item footer__status-item--dev" role="listitem">
                 <span class="footer__status-mark" aria-hidden="true">&#9675;</span>
                 <span>Algorithms &amp; Data Structures</span>
-              </li>
-              <li class="footer__status-item footer__status-item--dev" role="listitem">
-                <span class="footer__status-mark" aria-hidden="true">&#9675;</span>
-                <span>Education</span>
-              </li>
-              <li class="footer__status-item footer__status-item--dev" role="listitem">
-                <span class="footer__status-mark" aria-hidden="true">&#9675;</span>
-                <span>Contact</span>
               </li>
             </ul>
           </div>
@@ -360,6 +725,7 @@
   <script>document.getElementById("footer-year").textContent = new Date().getFullYear();</script>
   <script src="js/hero.js"></script>
   <script src="js/scroll-reveal.js"></script>
+  <script src="js/contact.js"></script>
 </body>
 
 </html>

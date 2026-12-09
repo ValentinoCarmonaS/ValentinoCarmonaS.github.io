@@ -1,6 +1,6 @@
 # Evidencia verificada, reglas editoriales y guía visual
 
-- **Fecha:** 06/12/2026
+- **Fecha:** 08/12/2026
 - **Propósito:** fuente única de hechos verificados sobre proyectos, límites estrictos de autoría, stack, métricas reales, reglas editoriales y dirección visual para redactar especificaciones y contenido sin invenciones ni arrastre de información obsoleta.
 
 ---
@@ -32,7 +32,7 @@
 | **Languages** | Java, Python, JavaScript, Rust | Go, C/C++, Smalltalk, Assembly *(no vender Go ni C/C++ como experiencia fuerte)* |
 | **Systems & Networking** | Linux/Unix, TCP/UDP, WebRTC, SDP, ICE, STUN, RTP, concurrencia | — |
 | **Software Engineering & SDD** | OOP, SOLID, patrones GoF, TDD, BDD, SDD (*human-in-the-loop*), unit/integration testing, arquitectura de software, ingeniería de requerimientos, C4 Model, Lean Inception | — |
-| **Tooling & Testing** | Git, Docker, GitHub Actions (CI), Postman, Swagger UI, JUnit 5, JaCoCo, Cucumber, Jest, Supertest, pytest, Codecov | — |
+| **Tooling & Testing** | Git, Docker, GitHub Actions (CI), Spec Kit, Postman, Swagger UI, JUnit 5, JaCoCo, Cucumber, Jest, Supertest, pytest, Codecov | — |
 
 ---
 

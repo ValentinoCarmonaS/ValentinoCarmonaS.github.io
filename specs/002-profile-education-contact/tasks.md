@@ -133,7 +133,7 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 
 ### Verification (Green) for User Story 3
 
-- [ ] T017 [US3] Run Verification (Green) checks against `index.html`, `css/contact.css`, and `js/contact.js` per `specs/002-profile-education-contact/quickstart.md` Sections 2.2, 2.4, 2.5, and 3 (Scenarios C & D), confirming all 3 `js/contact.js` seams pass via mouse and keyboard (`Enter`/`Space`), `0` `execCommand` matches, `0` console/promise errors, `0` excluded controls inside `#contact`, `>= 44px` hit targets, WCAG 2.2 AA contrast, and zero horizontal overflow (`360px`–`1920px`)
+- [X] T017 [US3] Run Verification (Green) checks against `index.html`, `css/contact.css`, and `js/contact.js` per `specs/002-profile-education-contact/quickstart.md` Sections 2.2, 2.4, 2.5, and 3 (Scenarios C & D), confirming all 3 `js/contact.js` seams pass via mouse and keyboard (`Enter`/`Space`), `0` `execCommand` matches, `0` console/promise errors, `0` excluded controls inside `#contact`, `>= 44px` hit targets, WCAG 2.2 AA contrast, and zero horizontal overflow (`360px`–`1920px`)
 
 **Checkpoint**: User Stories 1, 2, and 3 are complete and independently verified (`#hero` -> `#about` -> `#profile` -> `#education` -> `#contact` live in exact USM order).
 

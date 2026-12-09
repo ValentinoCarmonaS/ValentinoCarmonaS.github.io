@@ -32,7 +32,7 @@ Flat dependency-free static web repository at root: `index.html`, `css/*.css`, `
 
 **Purpose**: Verify the post-`SPEC-01` repository baseline and local HTTP serving environment before modifying any code or documentation.
 
-- [ ] T001 Verify post-`SPEC-01` static baseline (`index.html` `<main id="main-content">` landmark wrapping `#hero` and `#about`, `.nojekyll`, `css/tokens.css`, `css/base.css`, `js/scroll-reveal.js`) and confirm clean local preview via `python -m http.server 8080` with `0` console errors and `0` HTTP `404`s
+- [X] T001 Verify post-`SPEC-01` static baseline (`index.html` `<main id="main-content">` landmark wrapping `#hero` and `#about`, `.nojekyll`, `css/tokens.css`, `css/base.css`, `js/scroll-reveal.js`) and confirm clean local preview via `python -m http.server 8080` with `0` console errors and `0` HTTP `404`s
 - [ ] T002 [P] Audit pre-`SPEC-02` documentation state across `docs/producto/PORTFOLIO_TRACEABILITY.md` (`DEP-03` `EN_ESPERA`, `2/6` `Footer` status), `docs/producto/evidencia-y-reglas.md` (`Spec Kit` absent under `Tooling & Testing`), and `README.md` (`2` checked sections)
 
 ---

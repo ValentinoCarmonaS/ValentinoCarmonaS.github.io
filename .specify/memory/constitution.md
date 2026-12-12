@@ -1,24 +1,18 @@
 <!--
 Sync Impact Report
-- Version change: None -> 1.0.0 (initial ratification)
-- Modified principles: None (initial adoption)
-- Added principles:
-  - I. Verifiability and Truthfulness (EVIDENCE_FIRST, NO_HYPE, NO_FAKE_METRICS)
-  - II. Explicit Authorship and Ownership (OWNERSHIP_FIRST / F04)
-  - III. Spec-Driven Development with Human-in-the-Loop (F03, Anti-Vibe-Coding)
-  - IV. Dependency-Free Static Architecture and Layered Navigation
-  - V. Accessibility, Responsiveness, and Shadcn Dark Visual System
-  - VI. Continuous Traceability and Incremental Evolution
-- Added sections:
-  - Core Principles
-  - Technical & Content Constraints
-  - Development Workflow & Quality Gates
-  - Governance
-- Removed sections: None
+- Version change: 1.0.0 -> 1.1.0 (minor amendment: dedicated src/ source directory & GitHub Actions static Pages deployment)
+- Modified principles:
+  - IV. Dependency-Free Static Architecture and Layered Navigation (source code isolated under src/; static GitHub Pages deploy via .github/workflows/deploy-pages.yml with zero build step)
+  - V. Accessibility, Responsiveness, and Shadcn Dark Visual System (token source path updated to src/css/tokens.css)
+- Modified sections:
+  - Technical & Content Constraints (updated repository paths to src/ and static hosting deployment workflow)
+  - Development Workflow & Quality Gates (updated token path reference to src/css/tokens.css)
+  - Governance (updated token path reference to src/css/tokens.css)
 - Template & artifact alignment:
   - .specify/templates/* read constitution at runtime (unmodified per Scope Guard)
-  - .agents/skills/shadcn/SKILL.md anchored as binding visual design system reference
-  - docs/producto/* aligned as authoritative product context (unmodified per Scope Guard)
+  - .agents/skills/shadcn/SKILL.md aligned to src/ paths and dark developer-first tokens
+  - docs/producto/* updated for src/ paths and architectural decision traceability
+  - Closed historical specs (specs/001-*, specs/002-*) preserved unmodified as historical SDD records
 - Follow-up TODOs / Deferred placeholders: None
 -->
 
@@ -59,12 +53,12 @@ Sync Impact Report
 
 ### IV. Dependency-Free Static Architecture and Layered Navigation
 
-- The portfolio website MUST be implemented exclusively with `HTML5`, `Vanilla CSS`, and `Vanilla JavaScript`, with zero runtime frameworks, zero third-party UI libraries, and zero build tools, ready for direct deployment on GitHub Pages (`main` / root with `.nojekyll`).
+- The portfolio website MUST be implemented exclusively with `HTML5`, `Vanilla CSS`, and `Vanilla JavaScript`, with zero runtime frameworks, zero third-party UI libraries, and zero build tools, isolating all website source files under `src/` for direct static deployment on GitHub Pages via `.github/workflows/deploy-pages.yml`.
 - The site MUST preserve the two-layer navigation architecture:
-  - `Home` (`index.html`) acts as synthesis and navigation, presenting all flagship and personal projects in concise summary cards with direct links to GitHub repositories and live deployments whenever available.
-  - `projects/<slug>.html` acts as shareable technical depth, delivering structured case-study coverage (`F01`–`F06`) alongside redundant links to the repository, live deployment/demo, and video walkthrough when available.
+  - `Home` (`src/index.html`, served at `/`) acts as synthesis and navigation, presenting all flagship and personal projects in concise summary cards with direct links to GitHub repositories and live deployments whenever available.
+  - `src/projects/<slug>.html` (served at `/projects/<slug>.html`) acts as shareable technical depth, delivering structured case-study coverage (`F01`–`F06`) alongside redundant links to the repository, live deployment/demo, and video walkthrough when available.
 - All interactive behaviors (such as CV download selection, navigation, and contact actions) MUST function natively on static hosting without requiring a custom backend service.
-- All user-facing content rendered on the website (`index.html` and `projects/*.html`) MUST be written in clear, professional English.
+- All user-facing content rendered on the website (`src/index.html` and `src/projects/*.html`) MUST be written in clear, professional English.
 
 **Rationale:** A dependency-free static architecture ensures fast loading, minimal maintenance burden, full code inspectability, and frictionless GitHub Pages hosting, while layered navigation satisfies both 30-second recruiter scans and deep technical evaluation.
 
@@ -72,11 +66,11 @@ Sync Impact Report
 
 - Accessibility is NON-NEGOTIABLE: every page and interactive control MUST meet **WCAG 2.2 AA** standards, including complete keyboard navigation, visible focus states, semantic HTML landmarks and ARIA attributes, readable text-to-background contrast, and respect for `prefers-reduced-motion`.
 - Responsiveness is NON-NEGOTIABLE: every section and case-study layout MUST render cleanly across mobile, tablet, standard desktop, and ultrawide viewports with zero horizontal overflow.
-- Visual System Binding: all user-facing sections, pages, and components MUST conform to the `shadcn` dark developer-first design system defined in `.agents/skills/shadcn/SKILL.md`, consuming all visual primitives strictly through CSS custom properties centralized in `css/tokens.css` via `var()` and avoiding scattered hardcoded visual literals in component stylesheets.
+- Visual System Binding: all user-facing sections, pages, and components MUST conform to the `shadcn` dark developer-first design system defined in `.agents/skills/shadcn/SKILL.md`, consuming all visual primitives strictly through CSS custom properties centralized in `src/css/tokens.css` via `var()` and avoiding scattered hardcoded visual literals in component stylesheets.
 - Technical artifacts (architecture and protocol diagrams, code excerpts, terminal outputs, coverage reports, and CI workflows) MUST serve as the primary visual material. Generic stock photos, arbitrary decorative illustrations, logo grids, skill percentage bars, and excessive animations MUST NOT be used.
-- The `impeccable` skill MAY be used as an optional UX audit and polish aid, strictly subordinate to `.agents/skills/shadcn/SKILL.md` and `css/tokens.css`. Replacing or departing from the `shadcn` dark visual system MUST require a formal constitutional amendment.
+- The `impeccable` skill MAY be used as an optional UX audit and polish aid, strictly subordinate to `.agents/skills/shadcn/SKILL.md` and `src/css/tokens.css`. Replacing or departing from the `shadcn` dark visual system MUST require a formal constitutional amendment.
 
-**Rationale:** WCAG 2.2 AA accessibility, responsive layouts, centralized tokenization, and a single authoritative visual system prevent design drift across incremental specs while keeping component-level implementation rules cleanly decoupled in `.agents/skills/shadcn/SKILL.md` and `css/tokens.css`.
+**Rationale:** WCAG 2.2 AA accessibility, responsive layouts, centralized tokenization, and a single authoritative visual system prevent design drift across incremental specs while keeping component-level implementation rules cleanly decoupled in `.agents/skills/shadcn/SKILL.md` and `src/css/tokens.css`.
 
 ### VI. Continuous Traceability and Incremental Evolution
 
@@ -88,10 +82,10 @@ Sync Impact Report
 
 ## Technical & Content Constraints
 
-- **Stack & Deployment Boundary:** Only `HTML5`, `Vanilla CSS`, and `Vanilla JavaScript` are permitted for the public site; no frameworks, preprocessors, bundlers, or external runtime dependencies MAY be introduced without a MAJOR constitutional amendment. Hosting remains static on GitHub Pages (`main` / root) at `https://valentinocarmonas.github.io/`.
-- **Language Separation:** All rendered website copy, metadata, and UI labels (`index.html`, `projects/*.html`) MUST be in English. Internal product documentation under `docs/producto/` MUST remain in neutral professional Spanish. Constitutional governance documents under `.specify/memory/` MUST be maintained in technical English.
+- **Stack & Deployment Boundary:** Only `HTML5`, `Vanilla CSS`, and `Vanilla JavaScript` are permitted for the public site under `src/`; no frameworks, preprocessors, bundlers, or external runtime dependencies MAY be introduced without a MAJOR constitutional amendment. Hosting remains static on GitHub Pages at `https://valentinocarmonas.github.io/`, publishing `src/` directly via `.github/workflows/deploy-pages.yml` (zero build step).
+- **Language Separation:** All rendered website copy, metadata, and UI labels (`src/index.html`, `src/projects/*.html`) MUST be in English. Internal product documentation under `docs/producto/` MUST remain in neutral professional Spanish. Constitutional governance documents under `.specify/memory/` MUST be maintained in technical English.
 - **Role Positioning & Skill-Tier Honesty:** The portfolio MUST position Valentino strictly as an Early Career Backend Software Engineer practicing AI-assisted development under SDD (with Systems/Networking as supporting depth) and MUST NOT position him as a senior engineer, frontend specialist, visual designer, DevOps/SRE specialist, DBA, or ML research engineer. `Engineering Profile` MUST visually and textually separate practical project-proven technologies from academic familiarity (`Go`, `C/C++`, `Smalltalk`, `Assembly`, `Neo4j`, `Cassandra`), and MUST NOT present `Go` or `C/C++` as strong practical experience.
-- **Portfolio as Auditable `F03` Case Study:** This repository (`projects/engineering-portfolio.html`, `docs/producto/*`, and `.specify/*`) MUST be maintained as the primary verifiable case study of `F03` (AI-assisted SDD with human-in-the-loop), documenting genuine human course corrections, scope pruning, and verification artifacts.
+- **Portfolio as Auditable `F03` Case Study:** This repository (`src/projects/engineering-portfolio.html`, `docs/producto/*`, `.specify/*`, and `.agents/*`) MUST be maintained as the primary verifiable case study of `F03` (AI-assisted SDD with human-in-the-loop), documenting genuine human course corrections, scope pruning, and verification artifacts.
 - **Algorithmic Evidence Discipline:** `Algorithms & Data Structures` MUST present verified LeetCode metrics concisely—strictly sourced from `docs/producto/evidencia-y-reglas.md`—linked to real project applications (such as poker hand evaluation in Balatro Clone and DFS/cycle detection in Sokoban), and MUST NOT devolve into an exhaustive problem feed.
 
 ## Development Workflow & Quality Gates
@@ -101,18 +95,18 @@ Sync Impact Report
 - **Mandatory Quality Gates (Definition of Done):** No `SPEC-xx` MAY be closed until all five gates pass:
   1. **Integrity & Ownership Gate:** Zero fabricated metrics, zero hype wording, zero authorship rule violations (`F04`), zero retroactive `F03` claims, and accurate `CI` labeling.
   2. **Acceptance Criteria Gate:** 100% of `Dado / Cuando / Entonces` criteria for the stories in `docs/producto/backlog-producto.md` verified in browser.
-  3. **Accessibility, Responsive & Design System Gate:** Verified across desktop and mobile viewports against WCAG 2.2 AA (zero horizontal overflow, full keyboard operability, valid ARIA attributes, compliant contrast), centralized `css/tokens.css` token usage, and full conformance with `.agents/skills/shadcn/SKILL.md`.
+  3. **Accessibility, Responsive & Design System Gate:** Verified across desktop and mobile viewports against WCAG 2.2 AA (zero horizontal overflow, full keyboard operability, valid ARIA attributes, compliant contrast), centralized `src/css/tokens.css` token usage, and full conformance with `.agents/skills/shadcn/SKILL.md`.
   4. **Runtime & Link Integrity Gate:** Zero `404` internal/external links and zero console errors.
   5. **Traceability Gate:** `docs/producto/PORTFOLIO_TRACEABILITY.md` updated with all new design decisions, section expansions, and closed `DEP-xx`/`MIS-xx` entries.
 
 ## Governance
 
 - **Supremacy:** This constitution supersedes ad-hoc implementation choices, unverified AI recommendations, and informal styling or copy shortcuts. Whenever a draft specification, plan, or code change conflicts with this constitution, the constitution MUST prevail unless formally amended.
-- **Amendment Procedure:** Amendments MUST be proposed with explicit rationale, reviewed for impact across `docs/producto/` (`definicion-producto.md`, `usm-producto.md`, `backlog-producto.md`, `cronograma-producto.md`, `evidencia-y-reglas.md`, and `PORTFOLIO_TRACEABILITY.md`), and explicitly approved by the repository owner (Valentino Carmona). Any replacement of or departure from the `shadcn` dark visual system mandated by Principle V MUST go through a formal constitutional amendment, record the decision in `docs/producto/PORTFOLIO_TRACEABILITY.md`, and update `css/tokens.css` and `.agents/skills/shadcn/SKILL.md` consistently without relaxing accessibility or responsiveness requirements.
+- **Amendment Procedure:** Amendments MUST be proposed with explicit rationale, reviewed for impact across `docs/producto/` (`definicion-producto.md`, `usm-producto.md`, `backlog-producto.md`, `cronograma-producto.md`, `evidencia-y-reglas.md`, and `PORTFOLIO_TRACEABILITY.md`), and explicitly approved by the repository owner (Valentino Carmona). Any replacement of or departure from the `shadcn` dark visual system mandated by Principle V MUST go through a formal constitutional amendment, record the decision in `docs/producto/PORTFOLIO_TRACEABILITY.md`, and update `src/css/tokens.css` and `.agents/skills/shadcn/SKILL.md` consistently without relaxing accessibility or responsiveness requirements.
 - **Versioning Policy:** Constitutional revisions MUST follow Semantic Versioning (`MAJOR.MINOR.PATCH`):
   - `MAJOR`: Backward-incompatible governance changes, or removal/redefinition of an existing core principle.
   - `MINOR`: Addition of a new principle or governance section, or material expansion of binding guidance.
   - `PATCH`: Non-semantic clarifications, wording refinements, or typographical fixes.
 - **Compliance Review:** Constitutional compliance MUST be checked during `speckit-plan`, verified during code/content review, and signed off before closing every `SPEC-xx` (culminating in the full MVP compliance audit in `SPEC-11` / `US-R4-04`). Operational product context and document pointers live in `docs/producto/README.md`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
+**Version**: 1.1.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-12

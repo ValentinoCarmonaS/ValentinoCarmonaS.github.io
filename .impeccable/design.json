@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T16:50:00-03:00",
+  "title": "Design System: Valentino Carmona Engineering Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "obsidian-canvas": {
+        "role": "neutral",
+        "displayName": "Obsidian Canvas",
+        "canonical": "#0b0b0d",
+        "tonalRamp": [
+          "oklch(15% 0.004 285)",
+          "oklch(22% 0.005 285)",
+          "oklch(32% 0.006 285)",
+          "oklch(44% 0.007 285)",
+          "oklch(58% 0.007 285)",
+          "oklch(72% 0.006 285)",
+          "oklch(85% 0.004 285)",
+          "oklch(95% 0.002 285)"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised Surface",
+        "canonical": "#111115",
+        "tonalRamp": [
+          "oklch(18% 0.006 285)",
+          "oklch(25% 0.007 285)",
+          "oklch(35% 0.008 285)",
+          "oklch(47% 0.008 285)",
+          "oklch(60% 0.007 285)",
+          "oklch(74% 0.006 285)",
+          "oklch(86% 0.004 285)",
+          "oklch(95% 0.002 285)"
+        ]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Muted Surface",
+        "canonical": "#2a2a32",
+        "tonalRamp": [
+          "oklch(20% 0.01 285)",
+          "oklch(29% 0.012 285)",
+          "oklch(39% 0.012 285)",
+          "oklch(50% 0.011 285)",
+          "oklch(62% 0.01 285)",
+          "oklch(75% 0.008 285)",
+          "oklch(87% 0.005 285)",
+          "oklch(95% 0.003 285)"
+        ]
+      },
+      "warm-alabaster": {
+        "role": "neutral",
+        "displayName": "Warm Alabaster",
+        "canonical": "#f0ede8",
+        "tonalRamp": [
+          "oklch(18% 0.006 75)",
+          "oklch(28% 0.008 75)",
+          "oklch(40% 0.009 75)",
+          "oklch(54% 0.009 75)",
+          "oklch(68% 0.009 75)",
+          "oklch(80% 0.008 75)",
+          "oklch(90% 0.008 75)",
+          "oklch(95% 0.008 75)"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#8a8a96",
+        "tonalRamp": [
+          "oklch(20% 0.012 285)",
+          "oklch(30% 0.014 285)",
+          "oklch(42% 0.015 285)",
+          "oklch(54% 0.015 285)",
+          "oklch(64% 0.015 285)",
+          "oklch(76% 0.012 285)",
+          "oklch(87% 0.008 285)",
+          "oklch(95% 0.004 285)"
+        ]
+      },
+      "graphite-hairline": {
+        "role": "neutral",
+        "displayName": "Graphite Hairline",
+        "canonical": "#4a4a56",
+        "tonalRamp": [
+          "oklch(18% 0.014 285)",
+          "oklch(28% 0.016 285)",
+          "oklch(41% 0.018 285)",
+          "oklch(52% 0.017 285)",
+          "oklch(64% 0.015 285)",
+          "oklch(76% 0.011 285)",
+          "oklch(87% 0.007 285)",
+          "oklch(95% 0.003 285)"
+        ]
+      },
+      "warm-gold": {
+        "role": "primary",
+        "displayName": "Warm Gold",
+        "canonical": "#c9a96e",
+        "tonalRamp": [
+          "oklch(22% 0.035 80)",
+          "oklch(34% 0.055 80)",
+          "oklch(48% 0.072 80)",
+          "oklch(62% 0.082 80)",
+          "oklch(74% 0.084 80)",
+          "oklch(82% 0.072 80)",
+          "oklch(90% 0.045 80)",
+          "oklch(96% 0.018 80)"
+        ]
+      },
+      "warm-gold-dim": {
+        "role": "primary",
+        "displayName": "Warm Gold Tint",
+        "canonical": "rgba(201, 169, 110, 0.18)",
+        "tonalRamp": [
+          "oklch(20% 0.025 80)",
+          "oklch(30% 0.038 80)",
+          "oklch(44% 0.048 80)",
+          "oklch(58% 0.055 80)",
+          "oklch(72% 0.052 80)",
+          "oklch(82% 0.042 80)",
+          "oklch(90% 0.026 80)",
+          "oklch(96% 0.012 80)"
+        ]
+      },
+      "warm-gold-hover": {
+        "role": "primary",
+        "displayName": "Warm Gold Hover",
+        "canonical": "#dbbf82",
+        "tonalRamp": [
+          "oklch(24% 0.038 82)",
+          "oklch(36% 0.058 82)",
+          "oklch(50% 0.075 82)",
+          "oklch(65% 0.085 82)",
+          "oklch(78% 0.084 82)",
+          "oklch(85% 0.07 82)",
+          "oklch(92% 0.042 82)",
+          "oklch(97% 0.016 82)"
+        ]
+      },
+      "status-success": {
+        "role": "semantic",
+        "displayName": "Status Success",
+        "canonical": "#5fa87a",
+        "tonalRamp": [
+          "oklch(22% 0.04 152)",
+          "oklch(34% 0.06 152)",
+          "oklch(48% 0.078 152)",
+          "oklch(60% 0.086 152)",
+          "oklch(68% 0.084 152)",
+          "oklch(78% 0.065 152)",
+          "oklch(88% 0.038 152)",
+          "oklch(96% 0.014 152)"
+        ]
+      },
+      "status-success-dim": {
+        "role": "semantic",
+        "displayName": "Status Success Tint",
+        "canonical": "rgba(95, 168, 122, 0.14)",
+        "tonalRamp": [
+          "oklch(20% 0.025 152)",
+          "oklch(30% 0.038 152)",
+          "oklch(44% 0.048 152)",
+          "oklch(58% 0.052 152)",
+          "oklch(70% 0.048 152)",
+          "oklch(80% 0.036 152)",
+          "oklch(89% 0.022 152)",
+          "oklch(96% 0.01 152)"
+        ]
+      },
+      "status-warning": {
+        "role": "semantic",
+        "displayName": "Status Warning",
+        "canonical": "#d99b43",
+        "tonalRamp": [
+          "oklch(24% 0.045 72)",
+          "oklch(36% 0.07 72)",
+          "oklch(50% 0.095 72)",
+          "oklch(64% 0.115 72)",
+          "oklch(74% 0.12 72)",
+          "oklch(82% 0.095 72)",
+          "oklch(90% 0.055 72)",
+          "oklch(96% 0.02 72)"
+        ]
+      },
+      "status-warning-dim": {
+        "role": "semantic",
+        "displayName": "Status Warning Tint",
+        "canonical": "rgba(217, 155, 67, 0.14)",
+        "tonalRamp": [
+          "oklch(20% 0.028 72)",
+          "oklch(32% 0.044 72)",
+          "oklch(46% 0.058 72)",
+          "oklch(60% 0.068 72)",
+          "oklch(72% 0.064 72)",
+          "oklch(82% 0.048 72)",
+          "oklch(90% 0.028 72)",
+          "oklch(96% 0.012 72)"
+        ]
+      },
+      "status-danger": {
+        "role": "semantic",
+        "displayName": "Status Danger",
+        "canonical": "#e07575",
+        "tonalRamp": [
+          "oklch(22% 0.048 22)",
+          "oklch(34% 0.075 22)",
+          "oklch(48% 0.1 22)",
+          "oklch(62% 0.118 22)",
+          "oklch(69% 0.118 22)",
+          "oklch(79% 0.088 22)",
+          "oklch(89% 0.048 22)",
+          "oklch(96% 0.018 22)"
+        ]
+      },
+      "status-danger-dim": {
+        "role": "semantic",
+        "displayName": "Status Danger Tint",
+        "canonical": "rgba(224, 117, 117, 0.14)",
+        "tonalRamp": [
+          "oklch(20% 0.03 22)",
+          "oklch(32% 0.046 22)",
+          "oklch(46% 0.06 22)",
+          "oklch(60% 0.068 22)",
+          "oklch(72% 0.062 22)",
+          "oklch(82% 0.046 22)",
+          "oklch(90% 0.026 22)",
+          "oklch(96% 0.012 22)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero primary identity headline only (fluid clamp 3.5rem to 7.5rem)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 headings paired with mono kickers and gold structural rules."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Domain card titles, subheadings, and outreach panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Engineering explanations, statements, and brief prose (46ch to 72ch)."
+      },
+      "label": {
+        "displayName": "Label / Mono",
+        "purpose": "Uppercase kickers, technical badges, metadata, status items, and button copy."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrance reveal deceleration for scroll and hero stagger transitions."
+      },
+      {
+        "name": "ease-out-quad",
+        "value": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        "purpose": "Hover, border, and color micro-interactions on buttons and links."
+      },
+      {
+        "name": "duration-fast",
+        "value": "300ms",
+        "purpose": "Interactive color, border, and background transitions."
+      },
+      {
+        "name": "duration-base",
+        "value": "500ms",
+        "purpose": "Intermediate layout and component transitions."
+      },
+      {
+        "name": "duration-slow",
+        "value": "700ms",
+        "purpose": "Section and hero .reveal-up entrance animations."
+      },
+      {
+        "name": "stagger-step",
+        "value": "90ms",
+        "purpose": "Incremental delay step across sequenced hero reveal items."
+      }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "480px" },
+      { "name": "sm", "value": "680px" },
+      { "name": "md", "value": "900px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary CTA Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Outlined warm-gold primary action (Download CV, Send Email) filling solid gold on hover/focus.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><span>Download CV</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v13\"/><path d=\"m7 11 5 5 5-5\"/><path d=\"M3 19h18\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2, 0.5rem); min-height: 2.75rem; padding: var(--space-3, 0.75rem) var(--space-6, 1.5rem); font-family: var(--font-mono, 'DM Mono', monospace); font-size: var(--text-xs, 0.6875rem); font-weight: 500; letter-spacing: var(--tracking-wide, 0.08em); text-transform: uppercase; text-decoration: none; color: var(--color-accent, #c9a96e); border: 1px solid var(--color-accent, #c9a96e); border-radius: var(--radius-sm, 4px); background: transparent; cursor: pointer; transition: background-color 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94), color 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); } .ds-btn-primary:hover, .ds-btn-primary:focus-visible { background-color: var(--color-accent, #c9a96e); color: var(--color-bg-base, #0b0b0d); outline: 2px solid var(--color-accent, #c9a96e); outline-offset: 3px; } .ds-btn-primary:active { background-color: var(--color-accent-hover, #dbbf82); border-color: var(--color-accent-hover, #dbbf82); color: var(--color-bg-base, #0b0b0d); }"
+    },
+    {
+      "name": "Secondary Outline Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Accessible secondary action (Copy Email, LinkedIn) using slate-muted 1px border for >= 3:1 contrast.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Copy Email</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2, 0.5rem); min-height: 2.75rem; padding: var(--space-2, 0.5rem) var(--space-4, 1rem); font-family: var(--font-mono, 'DM Mono', monospace); font-size: var(--text-xs, 0.6875rem); font-weight: 500; letter-spacing: var(--tracking-wide, 0.08em); text-transform: uppercase; color: var(--color-text-primary, #f0ede8); border: 1px solid var(--color-text-secondary, #8a8a96); border-radius: var(--radius-sm, 4px); background: transparent; cursor: pointer; transition: color 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); } .ds-btn-secondary:hover, .ds-btn-secondary:focus-visible { border-color: var(--color-accent, #c9a96e); color: var(--color-accent, #c9a96e); outline: 2px solid var(--color-accent, #c9a96e); outline-offset: 3px; } .ds-btn-secondary:active { border-color: var(--color-accent-hover, #dbbf82); color: var(--color-accent-hover, #dbbf82); }"
+    },
+    {
+      "name": "Project-Proven Tag",
+      "kind": "chip",
+      "refersTo": "badge-project",
+      "description": "Filled muted-surface tag denoting technologies verified in real projects.",
+      "html": "<span class=\"ds-tag-project\">PostgreSQL</span>",
+      "css": ".ds-tag-project { display: inline-block; font-family: var(--font-mono, 'DM Mono', monospace); font-size: var(--text-xs, 0.6875rem); font-weight: 400; line-height: 1.5; padding: var(--space-1, 0.25rem) var(--space-3, 0.75rem); border-radius: var(--radius-sm, 4px); background-color: var(--color-bg-muted, #2a2a32); color: var(--color-text-primary, #f0ede8); border: 1px solid var(--color-bg-muted, #2a2a32); }"
+    },
+    {
+      "name": "Academic Familiarity Tag",
+      "kind": "chip",
+      "refersTo": "badge-academic",
+      "description": "Dashed-border transparent tag giving non-color-only differentiation for academic familiarity.",
+      "html": "<span class=\"ds-tag-academic\">C / C++</span>",
+      "css": ".ds-tag-academic { display: inline-block; font-family: var(--font-mono, 'DM Mono', monospace); font-size: var(--text-xs, 0.6875rem); font-weight: 400; line-height: 1.5; padding: var(--space-1, 0.25rem) var(--space-3, 0.75rem); border-radius: var(--radius-sm, 4px); background-color: transparent; color: var(--color-text-secondary, #8a8a96); border: 1px dashed var(--color-text-secondary, #8a8a96); }"
+    },
+    {
+      "name": "Crown Engineering Card",
+      "kind": "card",
+      "refersTo": "card-panel",
+      "description": "Flagship flat raised card with a 2px warm-gold left structural accent and 1px hairline border.",
+      "html": "<article class=\"ds-card-crown\"><h3 class=\"ds-card-crown-title\">Backend &amp; APIs</h3><p class=\"ds-card-crown-copy\">Service boundaries, REST contracts, relational persistence, and automated testing.</p></article>",
+      "css": ".ds-card-crown { background-color: var(--color-bg-raised, #111115); border: 1px solid var(--rule-color, #4a4a56); border-left: 2px solid var(--color-accent, #c9a96e); border-radius: var(--radius-md, 6px); padding: var(--space-6, 1.5rem); display: flex; flex-direction: column; gap: var(--space-3, 0.75rem); } .ds-card-crown-title { margin: 0; font-family: var(--font-sans, 'Geist', system-ui, sans-serif); font-size: var(--text-lg, 1.25rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--color-text-primary, #f0ede8); } .ds-card-crown-copy { margin: 0; font-family: var(--font-sans, 'Geist', system-ui, sans-serif); font-size: var(--text-base, 0.9375rem); font-weight: 300; line-height: 1.75; color: var(--color-text-secondary, #8a8a96); }"
+    },
+    {
+      "name": "Icon Action Link",
+      "kind": "nav",
+      "description": "Uppercase mono inline profile/navigation link transitioning from slate-muted to warm gold.",
+      "html": "<a class=\"ds-nav-link\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m2 7 10 7 10-7\"/></svg><span>Email</span></a>",
+      "css": ".ds-nav-link { display: inline-flex; align-items: center; gap: var(--space-2, 0.5rem); min-height: 1.5rem; padding-block: var(--space-1, 0.25rem); font-family: var(--font-mono, 'DM Mono', monospace); font-size: var(--text-xs, 0.6875rem); font-weight: 400; letter-spacing: var(--tracking-wide, 0.08em); text-transform: uppercase; text-decoration: none; color: var(--color-text-secondary, #8a8a96); border-radius: var(--radius-sm, 4px); transition: color 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); } .ds-nav-link:hover, .ds-nav-link:focus-visible { color: var(--color-accent, #c9a96e); outline: 2px solid var(--color-accent, #c9a96e); outline-offset: 3px; } .ds-nav-link:active { color: var(--color-accent-hover, #dbbf82); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Precision Technical Ledger",
+    "overview": "This visual system frames a backend engineering portfolio like a quiet, high-contrast instrument panel rather than a marketing showcase. Governed constitutionally by .specify/memory/constitution.md (Principle V) and .agents/skills/shadcn/SKILL.md, every surface is anchored to centralized CSS custom properties in src/css/tokens.css with zero frameworks, zero preprocessors, and zero build tooling. The interface recedes behind verifiable engineering evidence—architecture decisions, code artifacts, ownership matrices, and concrete metrics—using restraint, alignment, and typographic rigor to establish credibility.\n\nDepth is expressed exclusively through three flat dark tonal steps and crisp 1px hairlines instead of drop shadows, glows, or glassmorphism. Warm gold is reserved as a disciplined signal for primary actions, section kickers, focus rings, and flagship structural markers, while upright Geist prose pairs with DM Mono metadata to separate narrative reasoning from inspectable technical telemetry. Any departure from this Shadcn Dark Developer-First identity requires a formal constitutional amendment; impeccable operates strictly as an audit and refinement aid subordinate to .agents/skills/shadcn/SKILL.md and src/css/tokens.css.",
+    "keyCharacteristics": [
+      "Pure dark developer-first surfaces layered tonally without shadows, glows, or backdrop blur.",
+      "Single warm-gold accent deployed sparingly for emphasis, primary action affordances, and keyboard focus.",
+      "Upright Geist headings and body paired with uppercase/tracked DM Mono kickers, tags, and metadata.",
+      "Non-negotiable WCAG 2.2 AA contrast across text, interactive borders, semantic status signals, and reduced-motion fallbacks.",
+      "Strict CSS custom-property tokenization from src/css/tokens.css with modular per-section Vanilla CSS."
+    ],
+    "rules": [
+      {
+        "name": "The Decorative Hairline Rule",
+        "body": "Graphite hairline (--color-text-tertiary) is strictly limited to non-interactive borders and structural dividers; it must never be used for readable text or as the sole boundary of an interactive button or control.",
+        "section": "colors"
+      },
+      {
+        "name": "The Restrained Gold Rule",
+        "body": "Warm gold signals hierarchy, focus, and primary action—never fill large container backgrounds or decorative gradients with it, and never rely on color alone to convey status or skill tiers.",
+        "section": "colors"
+      },
+      {
+        "name": "The Upright Geist Rule",
+        "body": "All headings remain upright (font-style: normal) in Geist at weight 600; deprecated fonts (EB Garamond, Fira Code) and unapproved third-party typefaces must not be reintroduced.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Tonal Layering Rule",
+        "body": "Separate surfaces with tonal steps and crisp 1px borders—never add diffuse drop shadows, neon glows, or blurred glass panels.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do consume every color, font, spacing, radius, border, and animation value through var(--...) custom properties from src/css/tokens.css.",
+      "Do maintain explicit default, :hover, :focus-visible, and :active states on every interactive element, with >= 44x44px touch targets on mobile/touch viewports (<= 680px).",
+      "Do pair color cues with structural or textual cues (dashed borders + explicit headings for academic tags, text labels alongside semantic status colors).",
+      "Do preserve prefers-reduced-motion: reduce overrides on all CSS transitions, reveals, and smooth scrolling.",
+      "Do verify every new color or surface combination meets WCAG 2.2 AA (>= 4.5:1 for text, >= 3:1 for interactive UI boundaries)."
+    ],
+    "donts": [
+      "Don't introduce CSS frameworks, Tailwind, preprocessors, bundlers, or hardcoded raw hex/pixel literals in component stylesheets when a token exists.",
+      "Don't use graphite hairline (--color-text-tertiary, #4a4a56) for readable text or as the sole border of interactive buttons/controls.",
+      "Don't add diffuse drop shadows, glow effects, glassmorphism, skill percentage bars, logo grids, or decorative stock imagery.",
+      "Don't reintroduce deprecated fonts (EB Garamond, Fira Code) or italic styling on Geist headings.",
+      "Don't nest interactive elements (<a> inside <a> or <button>) or hide essential actions behind hover-only interactions."
+    ]
+  }
+}

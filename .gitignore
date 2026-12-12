@@ -9,6 +9,7 @@
 # ------------------------------------------------------------------------------
 .agents/mcp_config.json
 .agents/skills/impeccable/scripts/bin/
+.impeccable/config.local.json
 .claude/
 .codex/
 .cursor/

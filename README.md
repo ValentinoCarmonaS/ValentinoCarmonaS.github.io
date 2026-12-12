@@ -65,6 +65,18 @@ Personal portfolio of Valentino Carmona — Computer Engineering student at FIUB
 - [x] Education
 - [x] Contact
 
+## Local preview
+
+No dependencies or build step are required. Clone the repository and serve `src/` locally:
+
+```bash
+git clone https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io.git
+cd ValentinoCarmonaS.github.io
+python3 -m http.server 8000 --bind 127.0.0.1 --directory src
+```
+
+Then open `http://127.0.0.1:8000/`.
+
 ## Before deploying
 
 1. Verify `src/assets/valentino_carmona_cv.pdf` is up to date

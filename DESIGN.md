@@ -135,7 +135,7 @@ Depth is expressed exclusively through three flat dark tonal steps and crisp `1p
 A restrained obsidian-and-alabaster dark palette punctuated by a single muted warm gold accent and three WCAG-verified semantic status tones.
 
 ### Primary
-- **Warm Gold** (`obsidian-canvas` counterpart, `--color-accent`): Primary emphasis token used sparingly for section kickers, short structural rules, primary CTA outlines and fills on hover, keyboard `:focus-visible` outlines, selection highlights (`--color-accent-dim`), active/hover states (`--color-accent-hover`), and the `2px` left accent border on flagship/crown cards. Verified at `8.79:1` contrast on the base canvas.
+- **Warm Gold** (`obsidian-canvas` counterpart, `--color-accent`): Primary emphasis token used sparingly for section kickers, short structural rules, primary CTA outlines and fills on hover, keyboard `:focus-visible` outlines, selection highlights (`--color-accent-dim`), active/hover states (`--color-accent-hover`), and the crisp `1px` full accent border on flagship/crown cards. Verified at `8.79:1` contrast on the base canvas.
 
 ### Neutral
 - **Obsidian Canvas** (`--color-bg-base`): Deepest page surface and primary section background, plus inverted text color on filled gold primary button hover states.
@@ -188,7 +188,7 @@ This system is explicitly flat by default with zero drop shadows, zero glow effe
 
 ## Shapes
 
-Form language is crisp, technical, and understated with only two radii across the entire system: subtle `4px` corners (`--radius-sm`) for interactive controls, buttons, badges, inline boxes, and `:focus-visible` rings, and slightly broader `6px` corners (`--radius-md`) for cards, panels, and media frames. Structural emphasis uses `1px` solid hairlines (`--rule-width`), `1px` faded gradient horizontal rules between sections, `1px` dashed borders exclusively on academic-familiarity tags to provide non-color-only differentiation, and a `2px` left warm-gold border on primary crown/flagship cards.
+Form language is crisp, technical, and understated with only two radii across the entire system: subtle `4px` corners (`--radius-sm`) for interactive controls, buttons, badges, inline boxes, and `:focus-visible` rings, and slightly broader `6px` corners (`--radius-md`) for cards, panels, and media frames. Structural emphasis uses `1px` solid hairlines (`--rule-width`), `1px` faded gradient horizontal rules between sections, `1px` dashed borders exclusively on academic-familiarity tags to provide non-color-only differentiation, and a crisp `1px` full warm-gold border on primary crown/flagship cards.
 
 ## Components
 
@@ -209,7 +209,7 @@ Flat tonal panels with restrained internal rhythm and explicit surface hierarchy
 - **Corner Style:** `6px` radius (`--radius-md`).
 - **Background:** Raised surface (`--color-bg-raised`) for Layer 01 Core Backend cards and Contact outreach panel; Base canvas (`--color-bg-base`) for Layer 02 Supporting Depth cards.
 - **Shadow Strategy:** None (strict flat tonal layering).
-- **Border:** `1px` solid graphite hairline (`--rule-color`), with a `2px` solid warm-gold left border on the primary crown card (`.profile__card--crown`).
+- **Border:** `1px` solid graphite hairline (`--rule-color`), upgraded to a `1px` solid warm-gold border on the primary crown card (`.profile__card--crown`).
 - **Internal Padding:** `1.5rem` (`--space-6`) on desktop core/panel cards, tightening to `1.25rem` (`--space-5`) on mobile (`<= 680px`) and supporting cards.
 
 ### Navigation

@@ -330,9 +330,9 @@
       "name": "Crown Engineering Card",
       "kind": "card",
       "refersTo": "card-panel",
-      "description": "Flagship flat raised card with a 2px warm-gold left structural accent and 1px hairline border.",
+      "description": "Flagship flat raised card with a crisp 1px full warm-gold border.",
       "html": "<article class=\"ds-card-crown\"><h3 class=\"ds-card-crown-title\">Backend &amp; APIs</h3><p class=\"ds-card-crown-copy\">Service boundaries, REST contracts, relational persistence, and automated testing.</p></article>",
-      "css": ".ds-card-crown { background-color: var(--color-bg-raised, #111115); border: 1px solid var(--rule-color, #4a4a56); border-left: 2px solid var(--color-accent, #c9a96e); border-radius: var(--radius-md, 6px); padding: var(--space-6, 1.5rem); display: flex; flex-direction: column; gap: var(--space-3, 0.75rem); } .ds-card-crown-title { margin: 0; font-family: var(--font-sans, 'Geist', system-ui, sans-serif); font-size: var(--text-lg, 1.25rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--color-text-primary, #f0ede8); } .ds-card-crown-copy { margin: 0; font-family: var(--font-sans, 'Geist', system-ui, sans-serif); font-size: var(--text-base, 0.9375rem); font-weight: 300; line-height: 1.75; color: var(--color-text-secondary, #8a8a96); }"
+      "css": ".ds-card-crown { background-color: var(--color-bg-raised, #111115); border: 1px solid var(--color-accent, #c9a96e); border-radius: var(--radius-md, 6px); padding: var(--space-6, 1.5rem); display: flex; flex-direction: column; gap: var(--space-3, 0.75rem); } .ds-card-crown-title { margin: 0; font-family: var(--font-sans, 'Geist', system-ui, sans-serif); font-size: var(--text-lg, 1.25rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--color-text-primary, #f0ede8); } .ds-card-crown-copy { margin: 0; font-family: var(--font-sans, 'Geist', system-ui, sans-serif); font-size: var(--text-base, 0.9375rem); font-weight: 400; line-height: 1.75; color: var(--color-text-secondary, #8a8a96); }"
     },
     {
       "name": "Icon Action Link",

@@ -14,6 +14,9 @@
   <meta property="og:url" content="https://valentinocarmonas.github.io/" />
   <meta property="og:image" content="https://valentinocarmonas.github.io/img/og-preview.png" />
   <meta name="theme-color" content="#0b0b0d" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="img/favicon.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" sizes="180x180" />
   <title>Valentino Carmona · Backend Software Engineering &amp; AI-Assisted SDD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,9 +31,11 @@
   <link rel="stylesheet" href="css/education.css" />
   <link rel="stylesheet" href="css/contact.css" />
   <link rel="stylesheet" href="css/footer.css" />
+  <script>if("IntersectionObserver"in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-reveal");}</script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <main id="main-content">
   <section class="hero" id="hero" aria-label="Introduction">
     <div class="hero__grain" aria-hidden="true"></div>
@@ -39,16 +44,16 @@
 
       <!-- Left: text content -->
       <div class="hero__content">
-        <p class="hero__kicker reveal-up" data-delay="0">Backend Software Engineering &middot; AI-Assisted SDD</p>
-        <h1 class="hero__name reveal-up" data-delay="1">Valentino<br />Carmona</h1>
-        <div class="hero__rule reveal-up" data-delay="2" aria-hidden="true"></div>
-        <p class="hero__statement reveal-up" data-delay="3">Building backend systems with a focus on software design,
+        <p class="hero__kicker">Backend Software Engineering &middot; AI-Assisted SDD</p>
+        <h1 class="hero__name">Valentino<br />Carmona</h1>
+        <div class="hero__rule" aria-hidden="true"></div>
+        <p class="hero__statement">Building backend systems with a focus on software design,
           databases, systems engineering, and AI-assisted development under Spec-Driven Development (SDD).</p>
-        <p class="hero__credential reveal-up" data-delay="4">Computer Engineering
+        <p class="hero__credential">Computer Engineering
           Student&thinsp;&middot;&thinsp;FIUBA&thinsp;/&thinsp;UBA</p>
-        <div class="hero__cta reveal-up" data-delay="5">
+        <div class="hero__cta">
           <ul class="hero__links" role="list" aria-label="Contact and profile links">
-            <li role="listitem">
+            <li>
               <a class="hero__link" href="https://github.com/ValentinoCarmonaS" target="_blank"
                 rel="noopener noreferrer" aria-label="GitHub profile">
                 <svg class="hero__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -58,7 +63,7 @@
                 <span>GitHub</span>
               </a>
             </li>
-            <li role="listitem">
+            <li>
               <a class="hero__link" href="https://www.linkedin.com/in/valentinocarmona" target="_blank"
                 rel="noopener noreferrer" aria-label="LinkedIn profile">
                 <svg class="hero__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -68,7 +73,7 @@
                 <span>LinkedIn</span>
               </a>
             </li>
-            <li role="listitem">
+            <li>
               <a class="hero__link" href="mailto:valencarmoon@gmail.com" aria-label="Email Valentino Carmona">
                 <svg class="hero__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -93,7 +98,10 @@
 
       <!-- Right: portrait photo — in-flow grid column, gradient-masked into noir -->
       <div class="hero__photo-wrap" aria-hidden="true">
-        <img class="hero__photo" src="img/valentino-carmona.png" alt="" loading="eager" decoding="async" />
+        <picture>
+          <source srcset="img/valentino-carmona.webp" type="image/webp" />
+          <img class="hero__photo" src="img/valentino-carmona.png" width="1086" height="1448" alt="" loading="eager" decoding="async" />
+        </picture>
       </div>
 
     </div>
@@ -116,7 +124,10 @@
 
           <!-- Left: pixel-art illustration -->
           <figure class="about__media reveal-up" data-delay="0" aria-hidden="true">
-            <img class="about__media-img" src="img/about-identity.png" alt="" loading="lazy" decoding="async" />
+            <picture>
+              <source srcset="img/about-identity.webp" type="image/webp" />
+              <img class="about__media-img" src="img/about-identity.png" width="2814" height="1536" alt="" loading="lazy" decoding="async" />
+            </picture>
           </figure>
 
           <!-- Right: intro text -->
@@ -176,7 +187,7 @@
             <div class="about__pillar-body">
               <h3 class="about__pillar-label">Go Deep</h3>
               <p class="about__pillar-statement">
-                When the problem demands it,<br />go down to implementation.
+                When the problem demands it, go down to implementation.
               </p>
               <p class="about__pillar-evidence">
                 RoomRTC &mdash; SDP from scratch &middot; ICE/STUN &middot; RTP deadlock diagnosis
@@ -606,25 +617,25 @@
           <div class="footer__status-group">
             <h3 class="footer__status-group-label">Currently Available</h3>
             <ul class="footer__status-list" role="list" aria-label="Available sections">
-              <li class="footer__status-item footer__status-item--available" role="listitem">
+              <li class="footer__status-item footer__status-item--available">
                 <span class="footer__status-mark" aria-hidden="true">&#10003;</span>
-                <span>Hero</span>
+                <a class="footer__status-link" href="#hero">Hero</a>
               </li>
-              <li class="footer__status-item footer__status-item--available" role="listitem">
+              <li class="footer__status-item footer__status-item--available">
                 <span class="footer__status-mark" aria-hidden="true">&#10003;</span>
-                <span>About / Engineering Identity</span>
+                <a class="footer__status-link" href="#about">About / Engineering Identity</a>
               </li>
-              <li class="footer__status-item footer__status-item--available" role="listitem">
+              <li class="footer__status-item footer__status-item--available">
                 <span class="footer__status-mark" aria-hidden="true">&#10003;</span>
-                <span>Engineering Profile</span>
+                <a class="footer__status-link" href="#profile">Engineering Profile</a>
               </li>
-              <li class="footer__status-item footer__status-item--available" role="listitem">
+              <li class="footer__status-item footer__status-item--available">
                 <span class="footer__status-mark" aria-hidden="true">&#10003;</span>
-                <span>Education</span>
+                <a class="footer__status-link" href="#education">Education</a>
               </li>
-              <li class="footer__status-item footer__status-item--available" role="listitem">
+              <li class="footer__status-item footer__status-item--available">
                 <span class="footer__status-mark" aria-hidden="true">&#10003;</span>
-                <span>Contact</span>
+                <a class="footer__status-link" href="#contact">Contact</a>
               </li>
             </ul>
           </div>
@@ -633,15 +644,15 @@
           <div class="footer__status-group">
             <h3 class="footer__status-group-label">In Development</h3>
             <ul class="footer__status-list" role="list" aria-label="Sections in development">
-              <li class="footer__status-item footer__status-item--dev" role="listitem">
+              <li class="footer__status-item footer__status-item--dev">
                 <span class="footer__status-mark" aria-hidden="true">&#9675;</span>
                 <span>Projects</span>
               </li>
-              <li class="footer__status-item footer__status-item--dev" role="listitem">
+              <li class="footer__status-item footer__status-item--dev">
                 <span class="footer__status-mark" aria-hidden="true">&#9675;</span>
                 <span>Engineering Practices</span>
               </li>
-              <li class="footer__status-item footer__status-item--dev" role="listitem">
+              <li class="footer__status-item footer__status-item--dev">
                 <span class="footer__status-mark" aria-hidden="true">&#9675;</span>
                 <span>Algorithms &amp; Data Structures</span>
               </li>
@@ -660,7 +671,7 @@
         </div>
 
         <ul class="footer__links" role="list" aria-label="Professional links">
-          <li role="listitem">
+          <li>
             <a class="footer__link" href="https://github.com/ValentinoCarmonaS" target="_blank"
               rel="noopener noreferrer" aria-label="GitHub profile">
               <svg class="footer__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -670,7 +681,7 @@
               <span>GitHub</span>
             </a>
           </li>
-          <li role="listitem">
+          <li>
             <a class="footer__link" href="https://www.linkedin.com/in/valentinocarmona" target="_blank"
               rel="noopener noreferrer" aria-label="LinkedIn profile">
               <svg class="footer__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -680,7 +691,7 @@
               <span>LinkedIn</span>
             </a>
           </li>
-          <li role="listitem">
+          <li>
             <a class="footer__link" href="mailto:valencarmoon@gmail.com" aria-label="Email Valentino Carmona">
               <svg class="footer__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -690,7 +701,7 @@
               <span>Email</span>
             </a>
           </li>
-          <li role="listitem">
+          <li>
             <a class="footer__cv-btn" href="assets/valentino_carmona_cv.pdf" aria-label="Download CV (PDF)" download>
               <svg class="footer__cv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -714,8 +725,11 @@
         </div>
 
         <!-- Right: shield -->
-        <img class="footer__escudo" src="img/escudo-de-armas.png" alt="Carmona family coat of arms" loading="lazy"
-          decoding="async" />
+        <picture>
+          <source srcset="img/escudo-de-armas.webp" type="image/webp" />
+          <img class="footer__escudo" src="img/escudo-de-armas.png" width="1024" height="1536" alt="Carmona family coat of arms" loading="lazy"
+            decoding="async" />
+        </picture>
 
       </div>
 

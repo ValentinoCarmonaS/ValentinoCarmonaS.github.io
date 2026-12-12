@@ -2,7 +2,7 @@
 
 **Documento:** Trazabilidad de dependencias e informacion faltante
 **Scope actual:** HERO (Section 01) · ABOUT (Section 02) · ENGINEERING PROFILE (Section 03) · EDUCATION (Section 07) · CONTACT (Section 08) · FOOTER
-**Ultima actualizacion:** 2026-12-08
+**Ultima actualizacion:** 2026-12-12
 
 ---
 
@@ -244,10 +244,17 @@ Si en un sistema no hay ningun cliente de correo configurado como predeterminado
 | Paleta y superficies | Mantener tokens oscuros + acento dorado en `css/tokens.css` (`#0b0b0d`, `#111115`, `#2a2a32`, `#f0ede8`, `#c9a96e`); `--color-text-tertiary` restringido a uso decorativo | Modo claro `#FFFFFF` por defecto de `shadcn` |
 | Tipografia | 100% `Geist` (headings, cuerpo y UI, upright) + `DM Mono` (codigo, etiquetas, metricas) | Mantener serif `EB Garamond` en headings, usar `Fira Code` |
 | Geometria y elevacion | Radios `6px` (`--radius-md`) en cards/paneles y `4px` (`--radius-sm`) en botones/badges, bordes `1px` sin sombras difusas | Bordes `0px-2px` planos, tarjetas `12px` con sombras |
+| Tokens semanticos de estado | Incorporados en `css/tokens.css` en tonos oscuros sobrios verificados WCAG 2.2 AA (`>= 4.5:1` sobre `base`/`raised`/`muted`): `--color-status-success` (`#5fa87a`), `--color-status-warning` (`#d99b43`), `--color-status-danger` (`#e07575`) y variantes `-dim` | Colores saturados de modo claro (`#16A34A`, `#D97706`, `#DC2626`) |
+| Gobierno de skill y versionado `.agents` | `.agents/skills/shadcn/SKILL.md` refactorizada in-place como guia operativa del portfolio (eliminando `DESIGN.md` duplicado); `.agents/skills/` y `.agents/rules/` versionados en Git como evidencia `F03`, ignorando `.agents/mcp_config.json` y `.agents/skills/impeccable/scripts/bin/` | Plantilla generica `typeui.sh` en modo claro, versionar binario `.exe` de 14.7 MB o mantener `.agents/` completamente ignorada |
 
 **Migracion `SPEC-01` (`US-R1-01`) -- COMPLETADA (2026-12-07):**
 - [x] Retirado `EB Garamond` (`--font-editorial`) de `index.html`, `css/tokens.css` y `css/base.css`, pasando `h1`–`h6` a `var(--font-sans)` (`Geist`, upright).
 - [x] Agregados tokens `--radius-sm: 4px` y `--radius-md: 6px` en `css/tokens.css` y aplicados en `css/base.css`, `css/hero.css`, `css/about.css` y `css/footer.css`.
 - [x] Remediado contraste WCAG 2.2 AA (`>= 5.76:1` en texto y borde por defecto de `.footer__cv-btn`), landmarks semanticos (`<main>`, `<h2>`/`<h3>`), targets de interaccion y animacion single-delay en `js/hero.js`.
+
+**Alineamiento de skill `shadcn` y tokens de estado -- COMPLETADO (2026-12-12):**
+- [x] Agregados tokens semanticos `--color-status-success`, `--color-status-warning`, `--color-status-danger` y variantes `-dim` en `css/tokens.css` (WCAG 2.2 AA `>= 4.72:1` en las tres superficies).
+- [x] Reescrita `.agents/skills/shadcn/SKILL.md` en ingles tecnico con fundamentos reales, patrones de componentes (`SPEC-03`–`SPEC-11`), reglas WCAG 2.2 AA, anti-patrones y QA checklist; eliminada `.agents/skills/shadcn/DESIGN.md`.
+- [x] Actualizado `.gitignore` para versionar `.agents/skills/` y `.agents/rules/` excluyendo `.agents/mcp_config.json` y `.agents/skills/impeccable/scripts/bin/`.
 
 ---

@@ -26,6 +26,14 @@
   --color-accent-dim:     rgba(201, 169, 110, 0.18);
   --color-accent-hover:   #dbbf82;
 
+  /* Semantic status — muted dark-mode tones (WCAG 2.2 AA >= 4.5:1 on base/raised/muted) */
+  --color-status-success:     #5fa87a;
+  --color-status-success-dim: rgba(95, 168, 122, 0.14);
+  --color-status-warning:     #d99b43;
+  --color-status-warning-dim: rgba(217, 155, 67, 0.14);
+  --color-status-danger:      #e07575;
+  --color-status-danger-dim:  rgba(224, 117, 117, 0.14);
+
   /* ── Typography ──────────────────────────────────────────────── */
 
   /* Families */

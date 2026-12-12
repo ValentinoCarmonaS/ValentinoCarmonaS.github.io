@@ -4,8 +4,11 @@
 
 # ------------------------------------------------------------------------------
 # AI agents & local assistant tooling
+# Track .agents/skills/ and .agents/rules/ as F03 SDD evidence; ignore local
+# MCP config and downloaded platform binaries.
 # ------------------------------------------------------------------------------
-.agents/
+.agents/mcp_config.json
+.agents/skills/impeccable/scripts/bin/
 .claude/
 .codex/
 .cursor/

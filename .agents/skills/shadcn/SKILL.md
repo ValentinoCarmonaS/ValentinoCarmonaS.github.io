@@ -1,33 +1,33 @@
 ---
 name: shadcn
-description: Binding dark developer-first UI design system for Valentino Carmona's portfolio, implemented in modular Vanilla CSS consuming centralized tokens from css/tokens.css under WCAG 2.2 AA.
+description: Binding dark developer-first UI design system for Valentino Carmona's portfolio, implemented in modular Vanilla CSS consuming centralized tokens from src/css/tokens.css under WCAG 2.2 AA.
 ---
 
 # Shadcn Dark Developer-First — Portfolio UI Design System
 
 ## 1. Authority & Scope
 
-This skill is the binding operational visual guide mandated by `.specify/memory/constitution.md` (Principle V) for all user-facing pages, sections, and components (`index.html` and `projects/*.html`).
+This skill is the binding operational visual guide mandated by `.specify/memory/constitution.md` (Principle V) for all user-facing pages, sections, and components (`src/index.html` and `src/projects/*.html`).
 
-- **Single source of truth for token values:** `css/tokens.css`. Never duplicate raw hex codes, pixel radii, font families, or spacing literals in component stylesheets when a token exists.
-- **Global foundation:** `css/base.css` owns the CSS reset, typography defaults, browser surface styling, `:focus-visible`, `.page`, and `.reveal-up` / `prefers-reduced-motion` rules.
-- **Subordination of `impeccable`:** The `impeccable` skill MAY be used as an optional UX critique/audit aid, strictly subordinate to this skill and `css/tokens.css`.
+- **Single source of truth for token values:** `src/css/tokens.css`. Never duplicate raw hex codes, pixel radii, font families, or spacing literals in component stylesheets when a token exists.
+- **Global foundation:** `src/css/base.css` owns the CSS reset, typography defaults, browser surface styling, `:focus-visible`, `.page`, and `.reveal-up` / `prefers-reduced-motion` rules.
+- **Subordination of `impeccable`:** The `impeccable` skill MAY be used as an optional UX critique/audit aid, strictly subordinate to this skill and `src/css/tokens.css`.
 - **Governance:** Departing from this dark developer-first system requires a formal constitutional amendment and an updated entry in `docs/producto/PORTFOLIO_TRACEABILITY.md`.
 
 ---
 
 ## 2. Stack & CSS Architecture
 
-- **Permitted stack:** Pure `HTML5`, `Vanilla CSS`, and `Vanilla JavaScript`. Zero CSS frameworks, zero Tailwind, zero preprocessors, zero runtime UI libraries, and zero build steps.
-- **Modular stylesheets:** Keep styles organized per section or layout unit (`css/hero.css`, `css/about.css`, `css/profile.css`, `css/projects.css`, `css/case-study.css`, etc.) using BEM-like class naming (`.block`, `.block__element`, `.block__element--modifier`).
-- **Strict tokenization:** Consume all colors, typography, spacing, layout dimensions, radii, borders, and animation curves via `var(--...)` from `css/tokens.css`.
-- **New tokens rule:** If a new `SPEC` genuinely needs a visual primitive not yet in `css/tokens.css`, add it to `css/tokens.css` first (with verified WCAG 2.2 AA contrast if it is a color), never as a scattered hardcoded literal.
+- **Permitted stack:** Pure `HTML5`, `Vanilla CSS`, and `Vanilla JavaScript` under `src/` (published directly to GitHub Pages via `.github/workflows/deploy-pages.yml`). Zero CSS frameworks, zero Tailwind, zero preprocessors, zero runtime UI libraries, and zero build steps.
+- **Modular stylesheets:** Keep styles organized per section or layout unit (`src/css/hero.css`, `src/css/about.css`, `src/css/profile.css`, `src/css/projects.css`, `src/css/case-study.css`, etc.) using BEM-like class naming (`.block`, `.block__element`, `.block__element--modifier`).
+- **Strict tokenization:** Consume all colors, typography, spacing, layout dimensions, radii, borders, and animation curves via `var(--...)` from `src/css/tokens.css`.
+- **New tokens rule:** If a new `SPEC` genuinely needs a visual primitive not yet in `src/css/tokens.css`, add it to `src/css/tokens.css` first (with verified WCAG 2.2 AA contrast if it is a color), never as a scattered hardcoded literal.
 
 ---
 
 ## 3. Visual Foundations
 
-All values below mirror `css/tokens.css` (do not hardcode them in component CSS; reference the custom property).
+All values below mirror `src/css/tokens.css` (do not hardcode them in component CSS; reference the custom property).
 
 ### 3.1 Color & Surface Hierarchy
 
@@ -106,9 +106,9 @@ Every interactive component MUST define explicit `default`, `:hover`, `:focus-vi
 - **Skill-tier honesty (`Engineering Profile`):** Visually and textually separate practical project-proven stack (`--color-text-primary`, `--color-bg-raised`, stronger border) from academic familiarity (`--color-text-secondary`, transparent/base surface, subtle border + explicit group label).
 - **Status badges:** Pair `--color-status-*` text and border with `--color-status-*-dim` background (e.g., verified CI passing or coverage badge). Always include clear text; never rely on a colored dot alone.
 
-### 4.5 Case-Study Pages (`projects/<slug>.html`)
+### 4.5 Case-Study Pages (`src/projects/<slug>.html`)
 
-- **Structure:** Share `css/tokens.css`, `css/base.css`, and a dedicated `css/case-study.css`.
+- **Structure:** Share `src/css/tokens.css`, `src/css/base.css`, and a dedicated `src/css/case-study.css` (referenced relatively from HTML as `../css/...`).
 - **Top header block:** Breadcrumb / back link to Home (`../index.html#projects`), project kicker (`Flagship Case Study` / `Personal Project` + `Team` / `Individual`), `<h1>` title, concise engineering summary, and a redundant action bar (GitHub Repository, Live Deployment, Video Walkthrough when available).
 - **Readable prose width:** Constrain narrative paragraphs and bullet lists to `60–72ch` while allowing architecture diagrams, tables, and code blocks to expand cleanly up to `--page-width`.
 - **Structured depth (`F01`–`F06`):** Keep clear `<h2>`/`<h3>` landmarks for Problem & Context, Architecture & Key Decisions, Concrete Engineering Challenge, Ownership Matrix (`F04`), Verification / CI / Metrics (`F05`/`F06`), and AI-Assisted SDD Evidence (`F03`, only where genuinely applied).
@@ -148,7 +148,7 @@ Every interactive component MUST define explicit `default`, `:hover`, `:focus-vi
 
 - **NO light mode** (`#FFFFFF` canvases, dark-on-light shadcn defaults).
 - **NO frameworks or utility libraries** (Tailwind, Bootstrap, React, icon CDNs, CSS-in-JS).
-- **NO raw visual literals** scattered in component CSS when a token belongs in `css/tokens.css`.
+- **NO raw visual literals** scattered in component CSS when a token belongs in `src/css/tokens.css`.
 - **NO blurry drop shadows, neon glows, gradients-as-decoration, or glassmorphism**.
 - **NO generic stock photos, decorative illustrations without technical purpose, logo walls, or skill percentage bars**.
 - **NO excessive, continuous, or attention-competing animations**.
@@ -161,7 +161,7 @@ Every interactive component MUST define explicit `default`, `:hover`, `:focus-vi
 
 Run this checklist before closing any `SPEC-xx` (Constitution Quality Gate #3):
 
-- [ ] **Token compliance:** Zero unauthorized hardcoded hex colors, font families, or border radii in modified `css/*.css`; all primitives consumed via `var()` from `css/tokens.css`.
+- [ ] **Token compliance:** Zero unauthorized hardcoded hex colors, font families, or border radii in modified `src/css/*.css`; all primitives consumed via `var()` from `src/css/tokens.css`.
 - [ ] **Visual consistency:** Dark surfaces (`#0b0b0d` / `#111115` / `#2a2a32`), `Geist` + `DM Mono`, `4px`/`6px` radii, `1px` borders, no drop shadows, `.page` `1200px` alignment preserved.
 - [ ] **Contrast (WCAG 2.2 AA):** All readable text `>= 4.5:1`; all interactive borders/icons `>= 3:1`; `--color-text-tertiary` used strictly for decorative rules/static container borders.
 - [ ] **Keyboard & focus:** Full `Tab` walkthrough passes with visible `--color-accent` focus ring, logical tab order, and working `Enter`/`Space`/`Escape` handlers.

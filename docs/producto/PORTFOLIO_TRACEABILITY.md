@@ -257,4 +257,17 @@ Si en un sistema no hay ningun cliente de correo configurado como predeterminado
 - [x] Reescrita `.agents/skills/shadcn/SKILL.md` en ingles tecnico con fundamentos reales, patrones de componentes (`SPEC-03`–`SPEC-11`), reglas WCAG 2.2 AA, anti-patrones y QA checklist; eliminada `.agents/skills/shadcn/DESIGN.md`.
 - [x] Actualizado `.gitignore` para versionar `.agents/skills/` y `.agents/rules/` excluyendo `.agents/mcp_config.json` y `.agents/skills/impeccable/scripts/bin/`.
 
+### ARQUITECTURA DE REPOSITORIO Y DESPLIEGUE (Decision 2026-12-12)
+
+| Decision | Valor elegido | Alternativas descartadas |
+|----------|---------------|--------------------------|
+| Segregacion de codigo fuente | Todo el codigo del sitio aislado en `src/` (`src/index.html`, `src/.nojekyll`, `src/css/`, `src/js/`, `src/img/`, `src/assets/`, futuro `src/projects/`) | Mantener archivos del sitio mezclados en la raiz con `.specify/`, `specs/`, `.agents/` y `docs/producto/` |
+| Ubicacion del CV publico | `src/assets/valentino_carmona_cv.pdf` (enlaces actualizados en `src/index.html` a `assets/valentino_carmona_cv.pdf`), dejando `docs/` 100% para documentacion | Mantener el PDF en `docs/` (fuera del artefacto desplegado) o duplicar `src/docs/` |
+| Despliegue en GitHub Pages | Workflow estatico `.github/workflows/deploy-pages.yml` (`actions/upload-pages-artifact` con `path: src` + `actions/deploy-pages`), sin paso de build ni dependencias; enmienda constitucional `1.0.0 -> 1.1.0` | Deploy from a branch en `/docs` (colisiona con `docs/producto/`) o permanecer en root |
+
+**Reorganizacion `src/` -- COMPLETADA (2026-12-12):**
+- [x] Movidos con `git mv` `index.html`, `.nojekyll`, `css/`, `js/` e `img/` a `src/`, y `docs/valentino_carmona_cv.pdf` a `src/assets/valentino_carmona_cv.pdf`.
+- [x] Creado `.github/workflows/deploy-pages.yml` para publicar `src/` en GitHub Pages (requiere configurar *Settings -> Pages -> Source: GitHub Actions* en el repositorio de GitHub).
+- [x] Enmendada `.specify/memory/constitution.md` a `v1.1.0` y sincronizadas rutas en `.agents/skills/shadcn/SKILL.md`, `README.md`, `docs/producto/evidencia-y-reglas.md` y `docs/producto/backlog-producto.md` (preservando `specs/001-*` y `specs/002-*` cerrados sin alterar historia).
+
 ---

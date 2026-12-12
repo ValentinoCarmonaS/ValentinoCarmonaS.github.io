@@ -13,7 +13,7 @@
 4. **`NO_FAKE_METRICS`:** publicar únicamente números comprobables (cobertura medida, endpoints reales, cantidad de sesiones/iteraciones, problemas resueltos). Omitir métricas no medidas (mejoras de rendimiento, usuarios, tráfico, uptime o ingresos).
 5. **Veracidad en CI y SDD:** etiquetar pipelines como **CI** (no CI/CD) cuando no exista despliegue continuo automatizado, y documentar `F03` (IA/SDD) únicamente en proyectos donde se aplicó realmente (este portfolio y futuros proyectos SDD).
 6. **Transparencia académica e idiomática:** presentar Ingeniería en Informática (FIUBA/UBA) como carrera en curso y describir el inglés por hechos observables (lectura técnica y consumo audiovisual diario sin subtítulos; escritura y conversación funcional en práctica; sin examen internacional oficial rendido).
-7. **Idioma del sitio:** todo el texto visible al usuario en `index.html` y `projects/*.html` se redacta en **inglés**.
+7. **Idioma del sitio:** todo el texto visible al usuario en `src/index.html` y `src/projects/*.html` se redacta en **inglés**.
 
 ---
 
@@ -95,7 +95,7 @@
 ## 5. Dirección visual y convenciones técnicas
 
 - **Estilo y skill de referencia:** diseño **`shadcn` en modo oscuro** (*developer-first* sobrio, bordes finos de `1px`, paneles elevados por contraste de superficie sin sombras difusas), documentado operativamente en `.agents/skills/shadcn/SKILL.md`.
-- **Stack técnico:** HTML5, Vanilla CSS modular (BEM-like) y Vanilla JavaScript; cero frameworks, cero Tailwind y cero pasos de build.
-- **Tokens y tipografía:** fuente única en `css/tokens.css` y `css/base.css` (paleta oscura `#0b0b0d` / `#111115` / `#2a2a32`, texto `#f0ede8`, acento dorado `#c9a96e` usado con moderación; tipografía **`Geist` + `DM Mono`**, migrando `EB Garamond` fuera del sitio en `SPEC-01`; esquinas nítidas `6px` en tarjetas/paneles y `4px` en botones/badges; contenedor `.page` de `1200 px`).
+- **Stack técnico:** HTML5, Vanilla CSS modular (BEM-like) y Vanilla JavaScript aislados en `src/` (publicados estáticamente en GitHub Pages vía `.github/workflows/deploy-pages.yml`); cero frameworks, cero Tailwind y cero pasos de build.
+- **Tokens y tipografía:** fuente única en `src/css/tokens.css` y `src/css/base.css` (paleta oscura `#0b0b0d` / `#111115` / `#2a2a32`, texto `#f0ede8`, acento dorado `#c9a96e` usado con moderación y tokens semánticos de estado WCAG 2.2 AA; tipografía **`Geist` + `DM Mono`**, migrando `EB Garamond` fuera del sitio en `SPEC-01`; esquinas nítidas `6px` en tarjetas/paneles y `4px` en botones/badges; contenedor `.page` de `1200 px`).
 - **Principio visual:** el contenido técnico es el material visual (diagramas de arquitectura/protocolos, bloques de código, salidas de terminal, reportes de cobertura, flujos CI). Evitar imágenes genéricas de stock, ilustraciones decorativas arbitrarias, lluvias de logos, barras de progreso de skills y animaciones excesivas.
 - **Presentación de proyectos:** todos los proyectos visibles en el scroll de la Home en tarjetas resumidas intuitivas que incluyen links directos a GitHub y despliegue (si existe); el clic abre la página dedicada `projects/<slug>.html` con URL compartible, links redundantes a repo/deploy, video (si existe) y profundidad técnica.

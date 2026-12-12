@@ -15,7 +15,7 @@
 Toda historia de este backlog se considera terminada únicamente cuando cumple:
 
 1. **Veracidad e integridad:** se respetan `EVIDENCE_FIRST`, `OWNERSHIP_FIRST`, `NO_HYPE` y `NO_FAKE_METRICS`. No se inventan métricas, certificaciones de idiomas ni uso retroactivo de SDD/IA en proyectos donde no existió.
-2. **Coherencia visual y técnica:** se respeta el sistema visual vigente (`shadcn` en modo oscuro definido en `.agents/skills/shadcn/SKILL.md`: paleta oscura y acento dorado en `css/tokens.css`, grid `.page` de 1200 px, accesibilidad WCAG 2.2 AA e idioma inglés en el sitio).
+2. **Coherencia visual y técnica:** todo el código fuente del sitio vive aislado bajo `src/` (publicado como raíz web en GitHub Pages vía `.github/workflows/deploy-pages.yml`), respetando el sistema visual vigente (`shadcn` en modo oscuro definido en `.agents/skills/shadcn/SKILL.md`: paleta oscura, acento dorado y tokens semánticos de estado en `src/css/tokens.css`, grid `.page` de 1200 px, accesibilidad WCAG 2.2 AA e idioma inglés en el sitio).
 3. **Verificación real:** todos los criterios de aceptación (`Dado / Cuando / Entonces`) fueron comprobados en navegador (desktop y mobile), con enlaces activos y sin errores de consola.
 4. **Trazabilidad sincronizada:** cualquier decisión de diseño o modificación sobre secciones existentes queda registrada en `docs/producto/PORTFOLIO_TRACEABILITY.md`.
 
@@ -61,7 +61,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
   - `CA-01`: Dado que un evaluador ingresa a `index.html`, cuando lee el `Hero`, entonces identifica en menos de 30 segundos: nombre, foco en Backend Software Engineering y desarrollo asistido por IA bajo SDD, estado de estudiante de Ingeniería en Informática (FIUBA/UBA) y accesos a GitHub, LinkedIn, Email y CV.
   - `CA-02`: Dado que la sección `About` ya presenta los intereses actuales, cuando el evaluador la recorre, entonces SDD e IA agéntica figuran como práctica metodológica aplicada (no solo "explorando") y el bloque absorbe los intereses técnicos sin requerir una sección separada `Interests`.
   - `CA-03`: Dado que el mapa de secciones fue depurado, cuando el evaluador llega al `Footer`, entonces `Portfolio Status` refleja exactamente las secciones vigentes del nuevo USM (eliminando la duplicación `Selected Projects` / `Personal Backend Projects` y la sección separada `Interests`).
-  - `CA-04`: Dado el estado de `MIS-01`, cuando el evaluador hace clic en `Download CV`, entonces el comportamiento en `index.html` coincide con lo documentado en `PORTFOLIO_TRACEABILITY.md` y el archivo descargado existe realmente en `docs/`.
+  - `CA-04`: Dado el estado de `MIS-01`, cuando el evaluador hace clic en `Download CV`, entonces el comportamiento en `src/index.html` coincide con lo documentado en `PORTFOLIO_TRACEABILITY.md` y el archivo descargado existe realmente en `src/assets/`.
 
 ---
 
@@ -70,7 +70,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 - **Roles:** `R01`, `R02`, `R03` | **Features:** `F02` (base de mapeo hacia evidencia)
 - **Secciones / archivos afectados:** `index.html` (`#profile`), `css/profile.css` (nuevo)
 - **Dependencias:** `US-R1-01`
-- **Insumos requeridos:** Inventario de stack y reglas en `docs/producto/evidencia-y-reglas.md` y CV vigente en `docs/valentino_carmona_cv.pdf`.
+- **Insumos requeridos:** Inventario de stack y reglas en `docs/producto/evidencia-y-reglas.md` y CV vigente en `src/assets/valentino_carmona_cv.pdf`.
 - **Descripción:** Como evaluador técnico o recruiter (`R01`/`R02`/`R03`), quiero ver el perfil técnico organizado alrededor de Backend con distinción entre experiencia práctica y familiaridad académica, junto a una línea de criterio por dominio, para evaluar el stack sin caer en una lista plana de *keywords*.
 - **Criterios de aceptación:**
   - `CA-01`: Dado que el evaluador consulta `#profile`, cuando revisa los grupos técnicos, entonces encuentra categorías claras jerarquizadas en torno a Backend (Backend & APIs, Databases, Languages, Systems & Networking, Software Engineering & SDD, Tooling & Testing).
@@ -111,7 +111,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R2-01` — Construir la sección `Projects` en la Home (vista resumida interactiva)
 - **Actividad:** `A03` | **Tipo:** `[Nueva sección]` | **Tamaño:** `L` | **Prioridad:** Alta
 - **Roles:** `R01`, `R02`, `R03` | **Features:** `F01`, `F02`
-- **Secciones / archivos afectados:** `index.html` (`#projects`), `css/projects.css` (nuevo), `js/projects.js` (si requiere filtro ligero opcional)
+- **Secciones / archivos afectados:** `src/index.html` (`#projects`), `src/css/projects.css` (nuevo), `src/js/projects.js` (si requiere filtro ligero opcional)
 - **Dependencias:** `US-R1-01`
 - **Insumos requeridos:** URLs reales verificadas de GitHub y de despliegue/demo (cuando existan) para cada proyecto en alcance.
 - **Descripción:** Como evaluador (`R01`/`R02`/`R03`), quiero ver todos los proyectos del candidato en el scroll de la Home en una versión resumida, clara y visualmente cuidada —diferenciando proyectos *flagship* de proyectos personales— con acceso inmediato a GitHub y al despliegue, y poder hacer clic para abrir la vista ampliada de cada uno.
@@ -125,9 +125,9 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R2-02` — Diseñar e implementar la plantilla reutilizable `projects/<slug>.html`
 - **Actividad:** `A03` | **Tipo:** `[Página de caso de estudio]` | **Tamaño:** `L` | **Prioridad:** Alta
 - **Roles:** `R01`, `R02`, `R03` | **Features:** `F01`, `F02`, `F03`, `F04`, `F05`, `F06`
-- **Secciones / archivos afectados:** `css/case-study.css` (nuevo), `projects/_template.html` o primera implementación base compartida
+- **Secciones / archivos afectados:** `src/css/case-study.css` (nuevo), `src/projects/_template.html` o primera implementación base compartida
 - **Dependencias:** `US-R2-01`
-- **Insumos requeridos:** Sistema visual de `css/tokens.css` y `css/base.css`, estructura de caso de estudio alineada con `F01–F06`.
+- **Insumos requeridos:** Sistema visual de `src/css/tokens.css` y `src/css/base.css`, estructura de caso de estudio alineada con `F01–F06`.
 - **Descripción:** Como evaluador (`R01`/`R02`/`R03`), quiero que todas las vistas ampliadas de proyectos compartan una estructura predecible, navegable y compartible por URL, para inspeccionar problema, arquitectura, autoría, decisiones, pruebas, IA/SDD (cuando aplique), video, código y aprendizajes sin reaprender el formato en cada proyecto.
 - **Criterios de aceptación:**
   - `CA-01`: Dado que un evaluador abre cualquier página `projects/<slug>.html`, cuando se carga la vista, entonces dispone de una URL propia compartible, botón claro de retorno a `index.html#projects` y barra de acciones con links redundantes a GitHub, despliegue/demo (si existe) y video (si existe).
@@ -139,7 +139,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R2-03` — Publicar caso de estudio profundo: RoomRTC
 - **Actividad:** `A03` | **Tipo:** `[Página de caso de estudio]` | **Tamaño:** `L` | **Prioridad:** Alta
 - **Roles:** `R02`, `R03` | **Features:** `F01`, `F02`, `F04`, `F05`, `F06`
-- **Secciones / archivos afectados:** `projects/roomrtc.html` (nuevo), assets de diagramas en `img/projects/roomrtc/` (si aplica), tarjeta actualizada en `index.html#projects`
+- **Secciones / archivos afectados:** `src/projects/roomrtc.html` (nuevo), assets de diagramas en `src/img/projects/roomrtc/` (si aplica), tarjeta actualizada en `src/index.html#projects`
 - **Dependencias:** `US-R2-02`
 - **Insumos requeridos:** Datos verificados de `docs/producto/evidencia-y-reglas.md` (sección 3.1) + verificación directa del repositorio real de RoomRTC en GitHub (URL, commits, tests, posible video/demo).
 - **Descripción:** Como evaluador técnico o hiring manager (`R02`/`R03`), quiero examinar el caso de estudio profundo de RoomRTC (Rust, SDP, STUN/ICE, concurrencia RTP y diagnóstico de deadlock), con una matriz estricta de autoría individual frente al equipo de 4 personas, para verificar profundidad real en sistemas y depuración.
@@ -153,7 +153,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R2-04` — Publicar caso de estudio profundo: Este Portfolio (evidencia real `F03` SDD/IA)
 - **Actividad:** `A04` | **Tipo:** `[Página de caso de estudio]` | **Tamaño:** `L` | **Prioridad:** Alta
 - **Roles:** `R02`, `R03` | **Features:** `F01`, `F02`, `F03`, `F04`, `F06`
-- **Secciones / archivos afectados:** `projects/engineering-portfolio.html` (nuevo), tarjeta en `index.html#projects`
+- **Secciones / archivos afectados:** `src/projects/engineering-portfolio.html` (nuevo), tarjeta en `src/index.html#projects`
 - **Dependencias:** `US-R2-02`
 - **Insumos requeridos:** Artefactos reales de este repositorio: `docs/producto/definicion-producto.md`, `docs/producto/usm-producto.md`, `docs/producto/backlog-producto.md`, `docs/producto/PORTFOLIO_TRACEABILITY.md`, historial de commits y decisiones de revisión humana.
 - **Descripción:** Como Tech Lead, Especialista en IA o Hiring Manager (`R02`/`R03`), quiero inspeccionar un caso real donde el candidato haya aplicado Spec-Driven Development y desarrollo asistido por IA con supervisión humana (*human-in-the-loop*), para verificar que no hace *vibe coding* y que controla especificaciones, arquitectura y calidad.
@@ -167,7 +167,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R2-05` — Expandir `About` para enlazar pilares de ingeniería a casos de estudio
 - **Actividad:** `A01` | **Tipo:** `[Expansión de existente]` | **Tamaño:** `S` | **Prioridad:** Alta
 - **Roles:** `R01`, `R02`, `R03` | **Features:** `F01`, `F03`
-- **Secciones / archivos afectados:** `index.html` (`#about`), `css/about.css`
+- **Secciones / archivos afectados:** `src/index.html` (`#about`), `src/css/about.css`
 - **Dependencias:** `US-R2-03`, `US-R2-04`
 - **Insumos requeridos:** URLs finales de los casos de estudio publicados en Release 2.
 - **Descripción:** Como evaluador (`R01`/`R02`/`R03`), quiero poder hacer clic desde la evidencia mencionada en los pilares de `About` y en el bloque de IA/SDD para saltar directamente al caso de estudio correspondiente, para pasar de la filosofía a la prueba en un solo clic.
@@ -182,7 +182,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R3-01` — Publicar caso de estudio profundo: PSA & PMTool
 - **Actividad:** `A03` | **Tipo:** `[Página de caso de estudio]` | **Tamaño:** `M` | **Prioridad:** Alta
 - **Roles:** `R01`, `R02`, `R03` | **Features:** `F01`, `F02`, `F04`, `F06`
-- **Secciones / archivos afectados:** `projects/psa-pmtool.html` (nuevo), tarjeta actualizada en `index.html#projects`
+- **Secciones / archivos afectados:** `src/projects/psa-pmtool.html` (nuevo), tarjeta actualizada en `src/index.html#projects`
 - **Dependencias:** `US-R2-02`
 - **Insumos requeridos:** Datos verificados de `docs/producto/evidencia-y-reglas.md` (sección 3.3) + verificación directa del repositorio y artefactos reales (SRS, C4, Domain Storytelling, API Spring Boot/PostgreSQL).
 - **Descripción:** Como evaluador (`R01`/`R02`/`R03`), quiero explorar el caso de estudio de PSA & PMTool para comprobar cómo Valentino elicita requerimientos con stakeholders reales, modela el dominio y traduce requisitos en arquitectura C4 y backend Spring Boot + PostgreSQL.
@@ -196,7 +196,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R3-02` — Publicar caso de estudio profundo: Balatro Clone
 - **Actividad:** `A03` | **Tipo:** `[Página de caso de estudio]` | **Tamaño:** `M` | **Prioridad:** Alta
 - **Roles:** `R02`, `R03` | **Features:** `F01`, `F02`, `F04`, `F05`, `F06`
-- **Secciones / archivos afectados:** `projects/balatro-clone.html` (nuevo), tarjeta actualizada en `index.html#projects`
+- **Secciones / archivos afectados:** `src/projects/balatro-clone.html` (nuevo), tarjeta actualizada en `src/index.html#projects`
 - **Dependencias:** `US-R2-02`
 - **Insumos requeridos:** Datos verificados de `docs/producto/evidencia-y-reglas.md` (sección 3.4) + verificación directa del repo en GitHub (commits, jerarquía `JokerStrategy`, JUnit 5, GitHub Actions CI, cobertura verificada).
 - **Descripción:** Como evaluador técnico (`R02`/`R03`), quiero inspeccionar el caso de estudio de Balatro Clone (Java, POO, SOLID, patrones GoF, TDD/BDD y CI) para evaluar cómo el candidato aplica principios de diseño orientado a objetos y pruebas automatizadas en un equipo de 5 desarrolladores.
@@ -210,7 +210,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R3-03` — Publicar vistas ampliadas de los 4 proyectos personales de backend
 - **Actividad:** `A03` | **Tipo:** `[Página de caso de estudio]` | **Tamaño:** `L` | **Prioridad:** Media
 - **Roles:** `R02`, `R03` | **Features:** `F01`, `F02`, `F05`, `F06`
-- **Secciones / archivos afectados:** `projects/balatro-web.html`, `projects/api-crud.html`, `projects/realtime-chat.html`, `projects/sokoban.html` (nuevos), tarjetas actualizadas en `index.html#projects`
+- **Secciones / archivos afectados:** `src/projects/balatro-web.html`, `src/projects/api-crud.html`, `src/projects/realtime-chat.html`, `src/projects/sokoban.html` (nuevos), tarjetas actualizadas en `src/index.html#projects`
 - **Dependencias:** `US-R2-02`
 - **Insumos requeridos:** Repositorios reales de GitHub de los 4 proyectos (endpoints, reportes reales de cobertura, Dockerfiles, links a deploy o video si existen).
 - **Descripción:** Como evaluador técnico (`R02`/`R03`), quiero ampliar cualquiera de los proyectos personales de backend desde la Home para ver su arquitectura, contratos de API, seguridad, cobertura real de tests, decisiones técnicas y acceso directo a repo/demo/video.
@@ -238,7 +238,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R3-05` — Construir la sección `Engineering Practices` (cómo pienso y trabajo)
 - **Actividad:** `A04` | **Tipo:** `[Nueva sección]` | **Tamaño:** `M` | **Prioridad:** Alta
 - **Roles:** `R02`, `R03` | **Features:** `F03`, `F05`, `F06`
-- **Secciones / archivos afectados:** `index.html` (`#practices`), `css/practices.css` (nuevo)
+- **Secciones / archivos afectados:** `src/index.html` (`#practices`), `src/css/practices.css` (nuevo)
 - **Dependencias:** `US-R3-04`, `US-R2-04`
 - **Insumos requeridos:** `docs/producto/modelos-mentales-ingenieria.md` aprobado y casos de estudio publicados.
 - **Descripción:** Como evaluador técnico o hiring manager (`R02`/`R03`), quiero comprender cómo piensa, diseña, prueba, colabora y utiliza IA Valentino en su flujo de trabajo diario, con cada principio enlazado a evidencia concreta en sus proyectos, para validar su criterio más allá de las herramientas que usa.
@@ -252,7 +252,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R3-06` — Construir la sección `Algorithms & Data Structures`
 - **Actividad:** `A05` | **Tipo:** `[Nueva sección]` | **Tamaño:** `S` | **Prioridad:** Media
 - **Roles:** `R02`, `R03` | **Features:** `F05` (evidencia verificable)
-- **Secciones / archivos afectados:** `index.html` (`#algorithms`), `css/algorithms.css` (nuevo)
+- **Secciones / archivos afectados:** `src/index.html` (`#algorithms`), `src/css/algorithms.css` (nuevo)
 - **Dependencias:** `US-R3-02`, `US-R3-03`
 - **Insumos requeridos:** Métricas reales de LeetCode (87 problemas: 46 Easy, 40 Medium, 1 Hard, percentil 76.7, link al perfil) y ejemplos aplicados en Balatro Clone (evaluación de manos) y Sokoban (DFS/backtracking, detección de ciclos).
 - **Descripción:** Como evaluador técnico (`R02`/`R03`), quiero verificar los fundamentos algorítmicos y de estructuras de datos del candidato mediante evidencia concisa y aplicaciones en proyectos reales, sin convertir el portfolio en un feed de LeetCode.
@@ -265,7 +265,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R3-07` — Expandir `Engineering Profile` y `About` con enlaces cruzados a evidencia
 - **Actividad:** `A02` | **Tipo:** `[Expansión de existente]` | **Tamaño:** `S` | **Prioridad:** Media
 - **Roles:** `R01`, `R02`, `R03` | **Features:** `F01`, `F02`
-- **Secciones / archivos afectados:** `index.html` (`#about`, `#profile`), `css/profile.css`
+- **Secciones / archivos afectados:** `src/index.html` (`#about`, `#profile`), `src/css/profile.css`
 - **Dependencias:** `US-R3-01`, `US-R3-02`, `US-R3-03`, `US-R1-02`
 - **Insumos requeridos:** URLs finales de todos los casos de estudio publicados.
 - **Descripción:** Como evaluador técnico (`R02`), quiero poder saltar desde cada área clave de `Engineering Profile` y desde los 3 pilares de `About` directamente a los proyectos que demuestran esa capacidad, para verificar cada competencia declarada en menos de dos clics.
@@ -280,7 +280,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R4-01` — Implementar `Global Nav` y ajustar `Hero` (`DEP-01` y `DEP-04`)
 - **Actividad:** `A06` | **Tipo:** `[Nueva sección]` + `[Expansión de existente]` | **Tamaño:** `M` | **Prioridad:** Alta
 - **Roles:** `R01`, `R02`, `R03` | **Features:** Resolución de `DEP-01` y `DEP-04`
-- **Secciones / archivos afectados:** `index.html`, `projects/*.html`, `css/nav.css` (nuevo), `css/hero.css`, `js/nav.js` (nuevo)
+- **Secciones / archivos afectados:** `src/index.html`, `src/projects/*.html`, `src/css/nav.css` (nuevo), `src/css/hero.css`, `src/js/nav.js` (nuevo)
 - **Dependencias:** Todas las secciones de la Home existentes (`R1`–`R3`), `DEP-01` y `DEP-04` en `PORTFOLIO_TRACEABILITY.md`
 - **Insumos requeridos:** Lista definitiva de anclas de secciones (`#about`, `#profile`, `#projects`, `#practices`, `#algorithms`, `#education`, `#contact`).
 - **Descripción:** Como evaluador con poco tiempo (`R01`/`R02`/`R03`), quiero una barra de navegación discreta y accesible para saltar directamente a la sección que me interesa —tanto desde la Home como al volver desde un caso de estudio— sin romper el encuadre visual del `Hero`.
@@ -294,7 +294,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R4-02` — Generar `og:image` y auditar metadatos sociales (`MIS-03`)
 - **Actividad:** `A06` | **Tipo:** `[Infraestructura/QA]` | **Tamaño:** `S` | **Prioridad:** Media
 - **Roles:** `R01`, `R03` | **Features:** Resolución de `MIS-03`
-- **Secciones / archivos afectados:** `img/og-preview.png` (nuevo), `index.html`, `projects/*.html`
+- **Secciones / archivos afectados:** `src/img/og-preview.png` (nuevo), `src/index.html`, `src/projects/*.html`
 - **Dependencias:** `US-R1-01`, `MIS-03`
 - **Insumos requeridos:** Captura o composición editorial `1200 x 630 px` alineada a la paleta `#0b0b0d` / `#c9a96e` / `#f0ede8`.
 - **Descripción:** Como recruiter o hiring manager que comparte el portfolio por LinkedIn, Slack o WhatsApp (`R01`/`R03`), quiero que la vista previa del enlace muestre una imagen editorial nítida y coherente con el posicionamiento actual, para transmitir profesionalismo desde antes del clic.
@@ -307,7 +307,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R4-03` — Cerrar estado de `Footer` y actualizar `PORTFOLIO_TRACEABILITY.md`
 - **Actividad:** `A06` | **Tipo:** `[Expansión de existente]` | **Tamaño:** `S` | **Prioridad:** Media
 - **Roles:** `R01`, `R02`, `R03` | **Features:** Cierre documental y operativo
-- **Secciones / archivos afectados:** `index.html` (`#footer`), `docs/producto/PORTFOLIO_TRACEABILITY.md`
+- **Secciones / archivos afectados:** `src/index.html` (`#footer`), `docs/producto/PORTFOLIO_TRACEABILITY.md`
 - **Dependencias:** `US-R4-01`, `US-R4-02`
 - **Insumos requeridos:** Registro de decisiones tomadas durante `R1` a `R4`.
 - **Descripción:** Como propietario del portfolio, quiero retirar los indicadores de "en desarrollo" del `Footer` y dejar `PORTFOLIO_TRACEABILITY.md` sincronizado con el estado final de todas las secciones, para que el sitio en producción y la documentación interna coincidan al 100%.
@@ -320,7 +320,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 ### `US-R4-04` — Ejecutar QA integral y auditoría de cumplimiento del MVP
 - **Actividad:** `A06` | **Tipo:** `[Infraestructura/QA]` | **Tamaño:** `M` | **Prioridad:** Alta
 - **Roles:** `R01`, `R02`, `R03` | **Features:** Verificación integral `F01`–`F06`
-- **Secciones / archivos afectados:** Todo el sitio (`index.html`, `projects/*.html`, `css/*`, `js/*`)
+- **Secciones / archivos afectados:** Todo el sitio (`src/index.html`, `src/projects/*.html`, `src/css/*`, `src/js/*`)
 - **Dependencias:** `US-R4-01`, `US-R4-02`, `US-R4-03`
 - **Insumos requeridos:** Checklist contra `Product Vision`, `Es / No Es / Hace / No Hace`, `Features` y reglas de integridad.
 - **Descripción:** Como ingeniero responsable del lanzamiento, quiero ejecutar una auditoría técnica, visual y editorial completa antes de declarar terminado el MVP, para garantizar que ningún enlace esté roto, el diseño responda en todos los viewports y toda afirmación tenga evidencia verificable.

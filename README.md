@@ -6,36 +6,42 @@ Personal portfolio of Valentino Carmona — Computer Engineering student at FIUB
 
 ## Stack
 
-- HTML5 · Vanilla CSS · Vanilla JavaScript
+- HTML5 · Vanilla CSS · Vanilla JavaScript (isolated under `src/`)
 - No frameworks. No build tools. No dependencies.
-- Hosted on GitHub Pages (`main` / root).
+- Hosted on GitHub Pages via `.github/workflows/deploy-pages.yml` (publishes `src/` directly).
 
 ## Structure
 
 ```
 .
-├── index.html          # Entry point
-├── .nojekyll           # Disables Jekyll on GitHub Pages
-├── css/
-│   ├── tokens.css      # Design system tokens (colors, type, spacing, radii)
-│   ├── base.css        # Reset, browser surfaces, .page container, reveal classes
-│   ├── hero.css        # Hero section styles
-│   ├── about.css       # About / Engineering Identity section styles
-│   ├── profile.css     # Engineering Profile section styles
-│   ├── education.css   # Education & Languages section styles
-│   ├── contact.css     # Contact & Availability section styles
-│   └── footer.css      # Footer and Portfolio Status styles
-├── js/
-│   ├── hero.js         # Staggered reveal animation (vanilla, no deps)
-│   ├── scroll-reveal.js  # Intersection Observer reveal for all sections
-│   └── contact.js      # Progressive quick-copy email behavior (vanilla, no deps)
-├── img/
-│   ├── valentino-carmona.png   # Professional portrait (Hero)
-│   ├── about-identity.png      # Illustration (About section)
-│   ├── escudo-de-armas.png     # Family coat of arms (Footer)
-│   └── og-preview.png          # Social preview image (planned for Release 4)
-└── docs/
-    └── valentino_carmona_cv.pdf   # Single verified CV (direct download)
+├── src/                                  # Website source code (published root on GitHub Pages)
+│   ├── index.html                        # Entry point
+│   ├── .nojekyll                         # Disables Jekyll processing
+│   ├── css/
+│   │   ├── tokens.css                    # Design system tokens (colors, status, type, spacing, radii)
+│   │   ├── base.css                      # Reset, browser surfaces, .page container, reveal classes
+│   │   ├── hero.css                      # Hero section styles
+│   │   ├── about.css                     # About / Engineering Identity section styles
+│   │   ├── profile.css                   # Engineering Profile section styles
+│   │   ├── education.css                 # Education & Languages section styles
+│   │   ├── contact.css                   # Contact & Availability section styles
+│   │   └── footer.css                    # Footer and Portfolio Status styles
+│   ├── js/
+│   │   ├── hero.js                       # Staggered reveal animation (vanilla, no deps)
+│   │   ├── scroll-reveal.js              # Intersection Observer reveal for all sections
+│   │   └── contact.js                    # Progressive quick-copy email behavior (vanilla, no deps)
+│   ├── img/
+│   │   ├── valentino-carmona.png         # Professional portrait (Hero)
+│   │   ├── about-identity.png            # Illustration (About section)
+│   │   ├── escudo-de-armas.png           # Family coat of arms (Footer)
+│   │   └── og-preview.png                # Social preview image (planned for Release 4)
+│   └── assets/
+│       └── valentino_carmona_cv.pdf      # Single verified CV (direct download)
+├── .github/workflows/deploy-pages.yml    # Static GitHub Pages deployment from src/
+├── docs/producto/                        # SDD product documentation (vision, USM, backlog, traceability)
+├── specs/                                # Spec Kit specifications per release
+├── .specify/                             # Constitutional governance & Spec Kit templates
+└── .agents/                              # AI agent skills and operational rules (F03 SDD evidence)
 ```
 
 ## Design
@@ -61,9 +67,10 @@ Personal portfolio of Valentino Carmona — Computer Engineering student at FIUB
 
 ## Before deploying
 
-1. Verify `docs/valentino_carmona_cv.pdf` is up to date
-2. Add `og-preview.png` (1200×630) into `img/` (planned for Release 4)
-3. Push `main` → GitHub Pages auto-deploys
+1. Verify `src/assets/valentino_carmona_cv.pdf` is up to date
+2. Add `og-preview.png` (1200×630) into `src/img/` (planned for Release 4)
+3. Ensure GitHub repository **Settings → Pages → Source** is set to **GitHub Actions**
+4. Push `main` → `.github/workflows/deploy-pages.yml` deploys `src/` automatically
 
 ## License
 

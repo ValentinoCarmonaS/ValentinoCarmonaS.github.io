@@ -8,7 +8,7 @@
 
 **Created**: 2026-12-13
 
-**Status**: Draft
+**Status**: Approved
 
 **Input**: Functional specification for increment `003` grouping `US-R2-01` (interactive `Projects` summary section on the Home page) and `US-R2-02` (reusable dedicated case-study page template covering `F01`–`F06`), establishing the portfolio's two-layer evaluation architecture (executive summary on Home + shareable technical depth on dedicated project pages) while preserving Release R2 continuity and strict editorial truthfulness.
 

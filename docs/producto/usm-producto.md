@@ -1,7 +1,7 @@
 # User Story Map de producto — Portfolio profesional de Valentino Carmona
 
-- **Fecha:** 06/12/2026
-- **Versión:** v3
+- **Fecha:** 14/12/2026
+- **Versión:** v3.1
 - **Estado:** Fuente de verdad activa (SDD)
 - **Producto:** Portfolio profesional de ingeniería de Valentino Carmona (`https://valentinocarmonas.github.io/`)
 - **Insumos alineados:**
@@ -20,7 +20,7 @@ El mapa responde directamente a la propuesta de valor establecida en `Product Vi
 
 1. **Reducir la incertidumbre de evaluación:** mostrar mediante evidencia técnica verificable cómo el candidato recorre el ciclo completo (*entender el problema -> diseñar -> implementar -> depurar -> justificar decisiones -> aprender*).
 2. **Demostrar cómo piensa el candidato:** exponer criterios y modelos mentales de ingeniería internalizados (destilados en `docs/producto/modelos-mentales-ingenieria.md` durante `US-R3-04`, sin explicar materias) y anclarlos a decisiones reales en proyectos.
-3. **Diferenciar uso maduro de IA frente al *vibe coding*:** evidenciar Spec-Driven Development con supervisión humana (*human-in-the-loop*) únicamente donde se aplicó de forma real —tomando este mismo portfolio como caso verificable de `F03`— sin fabricarlo en proyectos anteriores.
+3. **Diferenciar uso maduro de IA frente al *vibe coding*:** evidenciar Spec-Driven Development con supervisión humana (*human-in-the-loop*) únicamente donde se aplicó de forma real —tomando **EasyEat** (28 specs en Spec Kit, equipo de 6, 9 sprints) y **este mismo portfolio** como casos verificables de `F03`— sin fabricarlo en proyectos anteriores.
 4. **Transparencia total:** distinguir explícitamente trabajo individual y trabajo en equipo (`F04`), presentar la formación universitaria en curso en FIUBA/UBA sin atribuir experiencia corporativa formal, describir el nivel real de inglés sin certificaciones inventadas (lectura y comprensión diaria sin subtítulos; escritura y habla funcional en práctica, sin examen oficial) y documentar limitaciones reales (`F06`).
 
 ---
@@ -41,7 +41,7 @@ El mapa responde directamente a la propuesta de valor establecida en `Product Vi
 |---|---|---|
 | `F01` | Casos de estudio integrales | Páginas dedicadas `projects/<slug>.html` con recorrido completo: problema, arquitectura, implementación, decisiones y *trade-offs*. |
 | `F02` | Repositorios verificables | Links directos a GitHub (y demo/despliegue cuando exista) tanto en las tarjetas resumidas de la Home como dentro de cada vista ampliada. |
-| `F03` | Registro de desarrollo asistido por IA (SDD) | Caso de estudio verificable de este mismo portfolio (Lean Inception -> USM -> Specs -> revisión humana -> código) + sección `Engineering Practices`. |
+| `F03` | Registro de desarrollo asistido por IA (SDD) | Casos de estudio verificables de **EasyEat** (`G12---GDSI`, 28 specs SDD en equipo de 6) y de **este mismo portfolio** (Lean Inception -> USM -> Specs -> revisión humana -> código) + sección `Engineering Practices`. |
 | `F04` | Matriz de autoría | Bloque obligatorio en proyectos grupales separando contribuciones individuales de trabajo en equipo (`I implemented / contributed / proposed / diagnosed`). |
 | `F05` | Evidencia de pruebas y depuración | Cobertura real medida, suites de tests, pipelines de CI (sin inflar a CD) y casos concretos de debugging paso a paso (incidente -> causa raíz -> solución). |
 | `F06` | Bitácora de aprendizaje | Reflexiones técnicas breves sobre errores cometidos, limitaciones actuales de cada solución y mejoras futuras dentro de cada caso de estudio. |
@@ -72,6 +72,7 @@ El sitio mantiene su idioma principal en **inglés** (coherente con `Hero` y `Ab
 Al hacer clic sobre cualquier proyecto en la Home, el usuario accede a una página propia con URL compartible, botón de retorno al listado y profundidad técnica estructurada (`F01` a `F06`, link a video si existe, link a GitHub y link a despliegue/demo redundantes con la tarjeta resumida):
 
 - **Casos de estudio profundos (*flagship*):**
+  - `projects/easyeat.html` — EasyEat (plataforma gastronómica multi-tenant en Java 21 / Spring Boot / PostgreSQL, liderazgo SDD con 28 specs en Spec Kit en equipo de 6 durante 9 sprints, Docker/Render, Testcontainers y CI con gate JaCoCo `>= 80%`).
   - `projects/roomrtc.html` — RoomRTC (Rust, SDP, STUN/ICE, concurrencia RTP, diagnóstico de deadlock).
   - `projects/engineering-portfolio.html` — Este Portfolio (evidencia real y trazable de `F03`: Lean Inception -> USM -> SDD -> *human-in-the-loop* -> código).
   - `projects/psa-pmtool.html` — PSA & PMTool (Spring Boot, PostgreSQL, requerimientos con stakeholders, SRS, C4, Domain Storytelling).
@@ -104,7 +105,7 @@ Cada release es un corte vertical (*vertical slice*) de valor desplegable. Al co
 | Release | `A01` Primera impresión | `A02` Perfil y transparencia | `A03` Proyectos y casos | `A04` Cómo pienso e IA/SDD | `A05` Algoritmos y calidad | `A06` Navegación y contacto |
 |---|---|---|---|---|---|---|
 | **R1 — Identidad realineada y síntesis técnica** | `US-R1-01` Realinear `Hero`, `About` y `Footer` (IA/SDD + mapa depurado + `MIS-01`) | `US-R1-02` Crear `Engineering Profile`<br>`US-R1-03` Crear `Education` (FIUBA + inglés real) | — | — | — | `US-R1-04` Crear `Contact` (`DEP-03`) |
-| **R2 — Motor de proyectos y primeros 2 casos profundos** | `US-R2-05` Expandir `About` enlazando pilares a casos de estudio | — | `US-R2-01` Crear `Projects` en Home (tarjetas resumidas + repo/deploy)<br>`US-R2-02` Plantilla `projects/<slug>.html`<br>`US-R2-03` Caso profundo **RoomRTC** | `US-R2-04` Caso profundo **Este Portfolio** (evidencia real `F03` SDD/IA) | — | — |
+| **R2 — Motor de proyectos y primeros 3 casos profundos** | `US-R2-05` Expandir `About` enlazando pilares a casos de estudio | — | `US-R2-01` Crear `Projects` en Home (tarjetas resumidas + repo/deploy)<br>`US-R2-02` Plantilla `projects/<slug>.html`<br>`US-R2-06` Caso profundo **EasyEat** (proyecto #1, liderazgo SDD + backend multi-tenant)<br>`US-R2-03` Caso profundo **RoomRTC** | `US-R2-04` Caso profundo **Este Portfolio** (evidencia real `F03` SDD/IA) | — | — |
 | **R3 — Profundidad completa y criterios de ingeniería** | — | `US-R3-07` Expandir `Engineering Profile` y `About` con enlaces cruzados a evidencia | `US-R3-01` Caso **PSA & PMTool**<br>`US-R3-02` Caso **Balatro Clone**<br>`US-R3-03` Vistas de 4 proyectos personales | `US-R3-04` Destilar modelos mentales desde `Archivos Granulares`<br>`US-R3-05` Crear `Engineering Practices` | `US-R3-06` Crear `Algorithms & Data Structures` | — |
 | **R4 — Navegación global, trazabilidad y pulido** | — | — | — | — | — | `US-R4-01` Crear `Global Nav` + ajustar `Hero` (`DEP-01`, `DEP-04`)<br>`US-R4-02` `og:image` y metadatos (`MIS-03`)<br>`US-R4-03` Cerrar `Footer` y trazabilidad<br>`US-R4-04` QA integral y auditoría de integridad |
 
@@ -116,9 +117,9 @@ Cada release es un corte vertical (*vertical slice*) de valor desplegable. Al co
 - **Objetivo de valor:** cualquier evaluador (`R01`, `R02`, `R03`) comprende en 30 segundos a 2 minutos el posicionamiento actual (Backend + desarrollo potenciado por IA bajo SDD), la situación académica real en FIUBA, el uso real del inglés, el stack con criterio por dominio y cómo iniciar contacto.
 - **Tipo de evolución:** modifica secciones existentes (`Hero`, `About`, `Footer`) y suma tres secciones nuevas (`Engineering Profile`, `Education`, `Contact`).
 
-### Release 2 — Motor de proyectos y primeros dos casos profundos (5 historias)
-- **Objetivo de valor:** habilitar la experiencia central del producto: ver todos los proyectos en el scroll de la Home con acceso directo a GitHub/demo y profundizar mediante clic en páginas dedicadas, probando de punta a punta los dos diferenciadores principales (**RoomRTC** para sistemas/concurrencia y **este Portfolio** para `F03` SDD/IA).
-- **Tipo de evolución:** crea `Projects` en la Home, la plantilla `projects/<slug>.html`, dos casos completos y **vuelve a expandir `About`** para conectar sus pilares con evidencia navegable.
+### Release 2 — Motor de proyectos y primeros tres casos profundos (6 historias)
+- **Objetivo de valor:** habilitar la experiencia central del producto: ver todos los proyectos (9 en total, con EasyEat destacado en primer lugar) en el scroll de la Home con acceso directo a GitHub/demo y profundizar mediante clic en páginas dedicadas, probando de punta a punta los tres diferenciadores principales (**EasyEat** como proyecto insignia de liderazgo SDD + backend multi-tenant, **RoomRTC** para sistemas/concurrencia y **este Portfolio** para `F03` SDD/IA individual).
+- **Tipo de evolución:** crea `Projects` en la Home, la plantilla `projects/<slug>.html`, tres casos completos y **vuelve a expandir `About`** para conectar sus pilares con evidencia navegable.
 
 ### Release 3 — Profundidad técnica completa y "cómo pienso" (7 historias)
 - **Objetivo de valor:** completar el catálogo de casos de estudio (*flagship* y personales) y materializar el criterio ingenieril del candidato destilado desde `Archivos Granulares` en `Engineering Practices` y `Algorithms & Data Structures`, cerrando los enlaces cruzados con `Engineering Profile` y `About`.

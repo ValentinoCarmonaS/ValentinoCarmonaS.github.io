@@ -29,6 +29,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 
 ## Phase 1: Setup (Baseline Verification)
 
+**GitHub Issue**: [#32](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/32)
+
 **Purpose**: Verify the post-`SPEC-02` / Constitution `v1.1.0` repository baseline and local static preview environment before modifying any code or documentation.
 
 - [ ] T001 Verify post-`SPEC-02` static baseline (`src/index.html` `<main id="main-content">` landmark wrapping `#hero`, `#about`, `#profile`, `#education`, `#contact`, `src/.nojekyll`, `src/css/tokens.css`, `src/css/base.css`, `src/js/scroll-reveal.js`) and confirm clean local HTTP preview via `python3 -m http.server 8000 --bind 127.0.0.1 --directory src` with `0` console errors and `0` HTTP `404`s
@@ -37,6 +39,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 ---
 
 ## Phase 2: Foundational (Shared Architectural Guardrails & Base Grain)
+
+**GitHub Issue**: [#33](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/33)
 
 **Purpose**: Lock shared cross-story visual/accessibility guardrails and extend `src/css/base.css` with `.projects__grain` so all User Story phases consume centralized tokens with zero duplicated SVG noise data-URIs.
 
@@ -50,6 +54,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 ---
 
 ## Phase 3: User Story 1 - Interactive Projects Summary Section on Home (`US-R2-01`, Priority: P1) — MVP
+
+**GitHub Issue**: [#34](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/34)
 
 **Goal**: Deliver `#projects` immediately after `#profile` and before `#education` inside `<main id="main-content">` in `src/index.html` using the **Dual Grid Tonal** architecture (`src/css/projects.css`), presenting all 8 verified projects unfiltered in fixed priority order (`Flagship Case Studies`: `RoomRTC`, `Engineering Portfolio`, `PSA & PMTool`, `Balatro Clone`; `Personal Backend Projects`: `Balatro Web`, `API-CRUD`, `Real-Time Chat`, `Sokoban`), strictly 6 compact synthesis elements per card, non-color-only tier and collaboration differentiation, verified `GitHub` (`8/8`) and conditional `Live Demo` links, pure HTML/CSS accessible stretched-link support for future published cards (`SPEC-04+`), and truthful non-navigable `Case study coming soon` protection across all 8 cards at the close of `SPEC-03` (`FR-001`–`FR-007`, `FR-019`, `FR-020`).
 
@@ -77,6 +83,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 
 ## Phase 4: User Story 2 - Reusable Case-Study Page Template (`US-R2-02`, Priority: P1)
 
+**GitHub Issue**: [#35](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/35)
+
 **Goal**: Deliver the reusable, URL-shareable case-study page architecture (`src/css/case-study.css` and standalone `noindex, nofollow` reference blueprint `src/projects/_template.html`) featuring a prominent top return control to `../index.html#projects`, redundant conditional top action bar (`GitHub`, optional `Live Demo`, optional `Video Walkthrough`), single-DOM sticky desktop (`>= 1024px`) / native `<details>` mobile (`< 1024px`) in-page section index, all 8 canonical `F01`–`F06` semantic blocks (including visible Team Attribution Matrix and 100% Individual Solo-Ownership `Ownership Matrix` variants, `Why / Decision / Trade-off / Result` decision cards, `<pre><code>` & `<figure>` slots with local overflow containment, strictly optional `AI/SDD Process`, and evidence-adaptive `Testing & Debugging` sub-blocks), and a compact closing footer (`Projects` return + `Contact` jump, omitting Home's `Portfolio Status` map) with zero JS required and zero public links from `src/index.html` (`FR-008`–`FR-016`, `FR-019`, `FR-020`).
 
 **Independent Test**: Open `http://127.0.0.1:8000/projects/_template.html` directly across desktop (`1280px`, `1440px`, `1920px`), tablet (`768px`, `1024px`), and mobile (`320px`, `360px`, `375px`), confirm `< 60s` location of return control, conditional action bar, in-page section index, all 8 canonical blocks (including both `F04` variants and `F03`/`F05` omission guidance), and compact closing footer; confirm `<meta name="robots" content="noindex, nofollow">`, prominent blueprint banner, zero links to `_template.html` from `src/index.html`, zero fabricated project claims/metrics, local scroll containment on long code lines / `.table-scroll` / diagrams (`scrollWidth <= clientWidth`), zero console errors, and 100% no-JS operability (`quickstart.md` Sections 2.1–2.4 & 3 Scenarios C–D).
@@ -101,6 +109,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 ---
 
 ## Phase 5: User Story 3 - Synchronized Portfolio Status and Release R2 Traceability Continuity (Priority: P2)
+
+**GitHub Issue**: [#36](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/36)
 
 **Goal**: Synchronize `#footer`'s `Portfolio Status` map in `src/index.html` to `6` navigable `Currently Available` links (adding `Projects` -> `#projects` in exact USM order) and `2` non-interactive `In Development` indicators (`Engineering Practices`, `Algorithms & Data Structures`), keep `#about` strictly untouched until `SPEC-05`, and synchronize `docs/producto/PORTFOLIO_TRACEABILITY.md` and `README.md` with the live site (`FR-017`, `FR-018`, `SC-006`).
 
@@ -127,6 +137,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 ---
 
 ## Phase 6: Polish & Cross-Cutting Quality Gates
+
+**GitHub Issue**: [#37](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/37)
 
 **Purpose**: Run final cross-story deterministic static audits, full multi-viewport browser and WCAG 2.2 AA QA across both `/` and `/projects/_template.html`, and complete the five mandatory Constitutional Definition of Done gates before closing `SPEC-03`.
 

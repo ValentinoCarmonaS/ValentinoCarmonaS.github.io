@@ -111,7 +111,7 @@ Every interactive component MUST define explicit `default`, `:hover`, `:focus-vi
 - **Structure:** Share `src/css/tokens.css`, `src/css/base.css`, and a dedicated `src/css/case-study.css` (referenced relatively from HTML as `../css/...`).
 - **Top header block:** Breadcrumb / back link to Home (`../index.html#projects`), project kicker (`Flagship Case Study` / `Personal Project` + `Team` / `Individual`), `<h1>` title, concise engineering summary, and a redundant action bar (GitHub Repository, Live Deployment, Video Walkthrough when available).
 - **Readable prose width:** Constrain narrative paragraphs and bullet lists to `60–72ch` while allowing architecture diagrams, tables, and code blocks to expand cleanly up to `--page-width`.
-- **Structured depth (`F01`–`F06`):** Keep clear `<h2>`/`<h3>` landmarks for Problem & Context, Architecture & Key Decisions, Concrete Engineering Challenge, Ownership Matrix (`F04`), Verification / CI / Metrics (`F05`/`F06`), and AI-Assisted SDD Evidence (`F03`, only where genuinely applied).
+- **Structured depth (`F01`–`F06`):** Keep clear `<h2>`/`<h3>` landmarks following the canonical 8-block sequence (`US-R2-02`): `Overview & Context`, `Problem`, `Architecture`, `Ownership Matrix` (`F04`, supporting both team attribution and 100% solo-ownership variants), `Technical Deep Dive & Decisions` (`Why / Decision / Trade-off / Result`), `AI/SDD Process` (`F03`, strictly optional — omit block and TOC entry completely when not genuinely applied), `Testing & Debugging` (`F05`, evidence-adaptive — render only verifiable sub-blocks or omit cleanly), and `Lessons Learned & Limitations` (`F06`).
 
 ### 4.6 Technical Artifacts (Code, Terminal Output, Diagrams)
 

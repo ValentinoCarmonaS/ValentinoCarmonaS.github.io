@@ -34,23 +34,23 @@ test -f src/index.html \
 ```
 
 ### 2.2 Token Compliance (Constitution Gate #3 / `shadcn/SKILL.md`)
-Confirm zero hardcoded hex color literals or raw pixel `border-radius` values in new stylesheets (`src/css/projects.css`, `src/css/case-study.css`):
+Confirm zero hardcoded color literals, raw pixel `border-radius`/`border` widths, raw `font-family` declarations, or forbidden shadow/blur effects in new stylesheets (`src/css/projects.css`, `src/css/case-study.css`):
 ```bash
-grep -En '#[0-9a-fA-F]{3,8}|border-radius:\s*[0-9]+px' src/css/projects.css src/css/case-study.css \
-  && echo "FAIL: hardcoded visual literal found" \
+grep -En '#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\(|border-radius:\s*[0-9]+px|border(-[a-z]+)?:\s*[0-9]+px|font-family:\s*[^v]|box-shadow:|backdrop-filter:' src/css/projects.css src/css/case-study.css \
+  && echo "FAIL: hardcoded visual literal or prohibited effect found" \
   || echo "PASS: 100% token-driven stylesheets"
 ```
 
 ### 2.3 Anti-Hype, Authorship, `CI`-Only, & Placeholder URL Scan (Constitution Gate #1)
 ```bash
 # 1. Forbidden hype adjectives & CI/CD inflation across #projects and _template.html
-grep -Ein 'world-class|production-grade|highly scalable|enterprise-grade|zero technical debt|optimal complexity|CI/CD|Led the requirements' \
+grep -Ein '\b(world-class|production-grade|highly scalable|enterprise-grade|complete|perfect|zero technical debt|optimal complexity|exhaustive)\b|CI/CD|Led the requirements' \
   src/index.html src/projects/_template.html \
   && echo "FAIL: forbidden editorial phrasing found" \
   || echo "PASS: anti-hype and CI-only checks passed"
 
 # 2. Forbidden RoomRTC non-individual subsystems must never appear in src/index.html
-grep -Ein 'WSS/TLS|DTLS/SRTP|AES-128|AES-256|HMAC-SHA1|replay attack' src/index.html \
+grep -Ein 'WSS/TLS|DTLS/SRTP|AES-128|AES-256|HMAC-SHA1|replay[- ]attack' src/index.html \
   && echo "FAIL: excluded RoomRTC subsystem attributed on Home" \
   || echo "PASS: RoomRTC F04 ownership boundary preserved"
 
@@ -120,7 +120,7 @@ print("PASS: zero nested interactive elements in src/index.html and src/projects
 2. Verify the prominent top **Internal Structural Blueprint** banner (`--color-status-warning`) is visible and zero fabricated project claims or metrics appear anywhere on the page.
 3. Verify top return link (`← Back to Projects`) navigates directly to `http://127.0.0.1:8000/index.html#projects`.
 4. Verify the redundant top action bar displays slots for `GitHub`, conditional `Live Demo`, and conditional `Video Walkthrough` with zero `404` errors when activated.
-5. Verify the in-page section index renders as a sticky left sidebar at `>= 1024px` and collapses cleanly into an interactive native `<details>` panel above Block 1 at `< 1024px`, and every jump link lands on its matching `<section id="...">`.
+5. Verify the in-page section index renders as a sticky left sidebar at `>= 1024px` and collapses cleanly into an interactive native `<details class="cs-toc-disclosure" open>` panel above Block 1 at `< 1024px` (confirm `<summary>` remains interactive on desktop too so closing it on mobile and widening to `>= 1024px` never traps it closed), and every jump link lands on its matching `<section id="...">`.
 6. Verify all 8 canonical semantic blocks appear in exact order (`Overview & Context`, `Problem`, `Architecture`, `Ownership Matrix`, `Technical Deep Dive & Decisions`, `AI/SDD Process`, `Testing & Debugging`, `Lessons Learned & Limitations`), including:
    - Both **Team Project** (`Implemented`, `Contributed to`, `Proposed`, `Diagnosed`, `Collaborated on`, plus `Excluded · Team-owned`) and **100% Individual** variants in Block 4 (`Ownership Matrix`).
    - Explicit `Why / Decision / Trade-off / Result` structure and `<pre><code>` slot in Block 5.
@@ -128,14 +128,14 @@ print("PASS: zero nested interactive elements in src/index.html and src/projects
 7. Verify the compact closing footer exposes direct links to `../index.html#projects` and `../index.html#contact` plus concise identity/professional links, and omits Home's `Portfolio Status` map.
 
 ### Scenario D — Responsive Zero-Overflow, WCAG 2.2 AA, Reduced Motion & No-JS (`SC-007`, `FR-015`, `FR-020`)
-1. Test both `/` and `/projects/_template.html` at viewports `360px`, `375px`, `768px`, `900px`, `1024px`, `1280px`, `1440px`, and `1920px`.
+1. Test both `/` and `/projects/_template.html` at viewports `320px`, `360px`, `375px`, `768px`, `900px`, `1024px`, `1280px`, `1440px`, and `1920px`.
 2. Run in browser console on every viewport (expected: `true` and `0` console errors):
    ```js
    document.documentElement.scrollWidth <= document.documentElement.clientWidth
    ```
    Confirm wide `<pre><code>` lines, `.table-scroll` `Ownership Matrix` tables, and `<figure>` diagrams scroll or scale locally without causing page-level overflow.
 3. Verify keyboard-only navigation (`Tab` / `Shift+Tab` / `Enter` / `Space`) across every interactive control with visible `2px solid var(--color-accent)` `:focus-visible` outlines.
-4. Verify mobile touch targets (`<= 680px` / coarse pointer) measure `>= 44×44px` on `.project-card__ext-link`, `.cs-back-link`, `.cs-action`, `.cs-toc-disclosure__summary`, and `.cs-footer__nav-link`.
+4. Verify mobile touch targets (`<= 680px` / coarse pointer) measure `>= 44×44px` on `.project-card__ext-link`, `.cs-back-link`, `.cs-action`, `.cs-toc-disclosure__summary`, `.cs-toc__link`, `.cs-footer__nav-link`, and `.cs-footer__link`.
 5. Emulate `prefers-reduced-motion: reduce` and confirm all transitions/reveals settle immediately with zero animation.
 6. Disable JavaScript in DevTools and reload both `/` and `/projects/_template.html`: confirm all 8 `#projects` cards, external links, `#footer` links, `_template.html` return controls, `<details>` TOC, and closing footer links work 100% natively with all content visible.
 

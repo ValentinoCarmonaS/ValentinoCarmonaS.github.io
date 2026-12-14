@@ -21,7 +21,7 @@ Implement the two foundational Release R2 building blocks in strict compliance w
 **Language/Version**: HTML5, Vanilla CSS (CSS Custom Properties, Grid, Flexbox, `position: sticky`, `:has()` progressive enhancement with full fallback), Zero new JavaScript modules (`src/js/scroll-reveal.js` reused untouched on Home; zero JS required on case-study pages)  
 **Primary Dependencies**: Zero runtime frameworks, zero UI libraries, zero preprocessors, zero build tools; Google Fonts (`Geist` weights `300;400;500;600` and `DM Mono` weights `300;400;500`) loaded consistently across `src/index.html` and `src/projects/_template.html`  
 **Storage**: Static repository files under `src/` (`src/index.html`, `src/css/*.css`, `src/projects/_template.html`) and SDD documentation (`docs/producto/PORTFOLIO_TRACEABILITY.md`, `README.md`); zero database or backend services  
-**Testing**: Deterministic static verification scripts (catalog completeness, anti-hype, `F04`/`F03`/`CI`-only checks, token compliance, zero nested `<a>`, `noindex` & unlinked blueprint verification, zero placeholder URLs) + browser/viewport QA across `360px`, `375px`, `768px`, `900px`, `1024px`, `1280px`, `1440px`, and `1920px`, plus keyboard/screen-reader, no-JS, and reduced-motion audits (detailed in [quickstart.md](quickstart.md))  
+**Testing**: Deterministic static verification scripts (catalog completeness, anti-hype, `F04`/`F03`/`CI`-only checks, token compliance, zero nested `<a>`, `noindex` & unlinked blueprint verification, zero placeholder URLs) + browser/viewport QA across `320px`, `360px`, `375px`, `768px`, `900px`, `1024px`, `1280px`, `1440px`, and `1920px`, plus keyboard/screen-reader, no-JS, and reduced-motion audits (detailed in [quickstart.md](quickstart.md))  
 **Target Platform**: Static web hosting on GitHub Pages (`https://valentinocarmonas.github.io/`) publishing `src/` via `.github/workflows/deploy-pages.yml` (`src/.nojekyll` enabled); evergreen desktop and mobile browsers  
 **Project Type**: Dependency-free two-layer static web application (Home synthesis at `/` + dedicated shareable case studies at `/projects/<slug>.html`)  
 **Performance Goals**: Home 8-project two-tier & collaboration comprehension in `< 30 seconds` (`SC-001`), case-study blueprint structural comprehension in `< 60 seconds` (`SC-004`), zero console errors, zero `404` internal/external links (`SC-002`, `SC-003`, `SC-007`)  
@@ -267,7 +267,7 @@ All visual primitives consumed strictly via `var(--...)` from `src/css/tokens.cs
   - `.projects__grid`: `display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4);`.
 - **Card Surfaces & Non-Color-Only Hierarchy**:
   - `.project-card`: `position: relative; display: flex; flex-direction: column; gap: var(--space-4); border-radius: var(--radius-md); min-width: 0;`.
-  - `.project-card--flagship`: `background-color: var(--color-bg-raised); border: var(--rule-width) solid var(--rule-color); border-left: 2px solid var(--color-accent); padding: var(--space-6);`.
+  - `.project-card--flagship`: `background-color: var(--color-bg-raised); border: var(--rule-width) solid var(--rule-color); border-left: var(--rule-width) solid var(--color-accent); padding: var(--space-6);` (`1px` warm-gold left border via `--rule-width`, adhering strictly to `shadcn/SKILL.md` §3.4 & §4.2 with zero raw pixel literals).
   - `.project-card--personal`: `background-color: var(--color-bg-base); border: var(--rule-width) solid var(--rule-color); padding: var(--space-5);`.
 - **Non-Color-Only Tier & Collaboration Badges (`FR-003`)**:
   - `.project-card__badges`: flex row (`flex-wrap: wrap; gap: var(--space-2);`).
@@ -313,6 +313,8 @@ Delivered as a standalone, directly inspectable static HTML5 blueprint served at
 
 #### 4.1 `<head>` Metadata & Isolation (`FR-008`, `FR-016`)
 - `<meta charset="UTF-8" />`, `<meta name="viewport" content="width=device-width, initial-scale=1.0" />`
+- `<meta name="description" content="Internal structural case-study blueprint (SPEC-03 reference template) for Valentino Carmona's engineering portfolio." />` *(with an HTML comment instructing authors of `SPEC-04`/`06`/`07` to replace with project-specific `description` and Open Graph tags per `US-R4-02`)*
+- `<meta name="author" content="Valentino Carmona" />` and `<meta name="theme-color" content="#0b0b0d" />` (mirroring `src/index.html`)
 - **Mandatory crawler exclusion**: `<meta name="robots" content="noindex, nofollow" />` (with an explicit HTML comment reminding authors of `SPEC-04`/`06`/`07` to **remove** `noindex, nofollow` and add real page-specific Open Graph tags when creating published `<slug>.html` pages).
 - `<title>Case Study Blueprint (Internal Template) · Valentino Carmona</title>`
 - Relative icons (`../img/favicon.svg`, `../img/favicon.png`, `../img/apple-touch-icon.png`) and Google Fonts (`Geist` + `DM Mono`, exact query string from `src/index.html`).
@@ -330,7 +332,7 @@ Delivered as a standalone, directly inspectable static HTML5 blueprint served at
    - Inside `.page`: prominent return link `<a class="cs-back-link" href="../index.html#projects"><span aria-hidden="true">&larr;</span><span>Back to Projects</span></a>` + concise context identity (`Valentino Carmona · Case Study Blueprint`).
 4. **Main Landmark (`<main id="main-content" class="cs-main">`)**:
    - **Hero / Header Block (`<header class="cs-hero page" aria-labelledby="cs-title">`)**:
-     - Tier & collaboration context badges (`[Tier: Flagship Case Study | Personal Backend Project]` + `[Collaboration: Team (N) | Individual]`) + timeline/context metadata (`[Context: Course / Personal · YYYY]`).
+     - Tier & collaboration context badges (`[Tier: Flagship Case Study | Personal Backend Project]` + `[Collaboration: Team (N) | Individual]`).
      - Single `<h1>` (`id="cs-title"`): `[Project Title — Canonical Name]`.
      - Concise executive abstract (`[1–2 sentence factual engineering abstract summarizing problem scope and verified outcome]`).
      - Verified primary stack list (`<ul class="cs-stack" role="list" aria-label="Verified technology stack">`).
@@ -341,15 +343,15 @@ Delivered as a standalone, directly inspectable static HTML5 blueprint served at
 #### 4.3 Single-DOM Two-Column Reading Shell & In-Page Section Index (`FR-011`, `FR-012`)
 Inside `<div class="cs-shell page">`, render **one** `<nav class="cs-toc" aria-label="Case study sections">` landmark inside `<aside class="cs-sidebar">` wrapping `<details class="cs-toc-disclosure" open>` (with `<summary class="cs-toc-disclosure__summary">On this page</summary>` and a single `<ol class="cs-toc__list">` of section anchors `#overview`, `#problem`, `#architecture`, `#ownership`, `#deep-dive`, `#ai-sdd`, `#testing-debugging`, `#lessons`):
 - **Single-DOM advantage**: Eliminates duplicate `<nav>` landmarks for screen readers and ensures that removing an optional section (`#ai-sdd` or `#testing-debugging`) requires deleting only one `<li>` entry in one list.
-- **Desktop (`>= 1024px`)**: `.cs-sidebar` occupies the sticky left column (`14rem`, `position: sticky; top: var(--space-8)`), with `<summary>` styled as a static mono heading (`pointer-events: none`, disclosure marker hidden) so the index remains persistently open.
-- **Tablet/Mobile (`< 1024px`)**: `.cs-sidebar` stacks cleanly above Block 1 as a native collapsible `<details>` disclosure panel operated by pointer or keyboard (`Enter`/`Space`) with zero JavaScript.
+- **Desktop (`>= 1024px`)**: `.cs-sidebar` occupies the sticky left column (`14rem`, `position: sticky; top: var(--space-8)`), with `<summary class="cs-toc-disclosure__summary">` remaining interactive (zero `pointer-events: none`) so users can toggle it cleanly and the TOC can never get permanently trapped closed if collapsed on mobile and resized to desktop. Ancestors of `.cs-sidebar` (`body`, `.cs-main`, `.cs-shell`) MUST NOT set `overflow: hidden` (which would break `position: sticky`).
+- **Tablet/Mobile (`< 1024px`)**: `.cs-sidebar` stacks cleanly above Block 1 as a native collapsible `<details class="cs-toc-disclosure" open>` panel operated by pointer or keyboard (`Enter`/`Space`) with zero JavaScript.
 
 #### 4.4 The 8 Canonical Semantic Blocks (`F01`–`F06`, `FR-012`–`FR-015`)
 Inside `<article class="cs-content">`, ordered sequentially with clean `<h2>` -> `<h3>` heading hierarchy:
 
 1. **`<section class="cs-section" id="overview" aria-labelledby="overview-heading">`** — **01 · Overview & Context**:
-   - Structured `<dl class="cs-meta-grid">` (`Tier`, `Collaboration`, `Context / Year`, `Primary Stack`, `Scope Depth: Flagship | Personal Backend`).
-   - Concise technical summary slot + `#template-action-notes` blueprint note documenting conditional action link rules (`GitHub` mandatory; omit `Live Demo` / `Video Walkthrough` completely if absent).
+   - Complementary operational context without repeating `.cs-hero`'s badges, abstract, or stack list: structured `<dl class="cs-meta-grid">` (`Scope Depth: Flagship | Personal Backend`, `Timeline & Context: [Course / Personal · YYYY]`, `Team / Ownership Context`, `Key Deliverables / Artifacts`) + concise situational framing slot (`[1 short paragraph framing evaluation scope or domain context]`).
+   - Blueprint-only `#template-action-notes` callout documenting conditional action link rules (`GitHub` mandatory; omit `Live Demo` / `Video Walkthrough` completely if absent; delete this callout when authoring published case studies).
 2. **`<section class="cs-section" id="problem" aria-labelledby="problem-heading">`** — **02 · Problem**:
    - Problem statement prose (`max-width: 68ch`), real constraints list, and concrete goals list.
 3. **`<section class="cs-section" id="architecture" aria-labelledby="architecture-heading">`** — **03 · Architecture**:
@@ -379,9 +381,9 @@ Inside `<article class="cs-content">`, ordered sequentially with clean `<h2>` ->
 
 #### 4.5 Compact Closing Footer (`FR-009`)
 - `<footer class="cs-footer" aria-label="Case study footer">` inside `.page`:
-  - **Primary Closing Navigation**: `← Back to Projects` (`../index.html#projects`) + `Jump to Contact →` (`../index.html#contact`).
-  - **Concise Identity & Professional Links**: `Valentino Carmona · Backend Software Engineering · AI-Assisted SDD` + direct links to `GitHub`, `LinkedIn`, and `Email` (mirroring `.footer__links` styling).
-  - **Explicit Exclusion**: Completely omits Home's `Portfolio Status` map (`Currently Available` / `In Development`).
+  - **Primary Closing Navigation (`.cs-footer__nav`)**: `<a class="cs-footer__nav-link" href="../index.html#projects">← Back to Projects</a>` + `<a class="cs-footer__nav-link" href="../index.html#contact">Jump to Contact →</a>`.
+  - **Concise Identity & Professional Links (`.cs-footer__meta`, `.cs-footer__identity`, `<ul class="cs-footer__links" role="list">`, `<a class="cs-footer__link">`)**: `Valentino Carmona · Backend Software Engineering · AI-Assisted SDD` + direct links to `GitHub`, `LinkedIn`, and `Email` (self-contained in `src/css/case-study.css` because case-study pages do not load `src/css/footer.css`).
+  - **Explicit Exclusion**: Completely omits Home's `Portfolio Status` map.
 
 ---
 
@@ -398,11 +400,13 @@ Consumes `src/css/tokens.css` exclusively via `var(--...)`:
 - **Action Bar & Button States (`FR-010`, `FR-020`)**:
   - `.cs-action--primary`: `--color-accent` border + text, inverted solid `--color-accent` fill with `--color-bg-base` text (`8.79:1`) on `:hover`/`:focus-visible`.
   - `.cs-action--secondary`: `--color-text-secondary` border (`>= 5.52:1`) + `--color-text-primary` text, `--color-accent` border + text on `:hover`/`:focus-visible`.
-  - Touch targets: `min-height: 2.75rem` (`44px`) on `.cs-back-link`, `.cs-action`, `.cs-toc__link` (on mobile/touch), `.cs-toc-disclosure__summary`, and `.cs-footer__nav-link`.
-- **Responsive Breakpoints**:
-  - `>= 1024px`: `.cs-shell` renders `grid-template-columns: 14rem minmax(0, 1fr); gap: var(--space-10); align-items: start;`, `.cs-sidebar` is `position: sticky; top: var(--space-8);`, `.cs-toc-disclosure__summary` hides the disclosure arrow and acts as a static sidebar header.
-  - `< 1024px`: `.cs-shell` collapses to `1fr`; `.cs-sidebar` flows above `.cs-content` as an interactive `<details>` panel (`--color-bg-raised`, `1px solid var(--rule-color)`, `--radius-md`).
+  - Touch targets: `min-height: 2.75rem` (`44px`) on `.cs-back-link`, `.cs-action`, `.cs-toc-disclosure__summary`, `.cs-footer__nav-link`, and on mobile/touch (`<= 680px`, `hover: none`, `pointer: coarse`) also on `.cs-toc__link` and `.cs-footer__link`.
+- **Responsive Breakpoints, Sticky Guard & Print Rules**:
+  - **Sticky ancestor guard**: Do NOT apply `overflow: hidden` to `body`, `.cs-main`, or `.cs-shell` (preserves `position: sticky` on `.cs-sidebar`).
+  - `>= 1024px`: `.cs-shell` renders `grid-template-columns: 14rem minmax(0, 1fr); gap: var(--space-10); align-items: start;`, `.cs-sidebar` is `position: sticky; top: var(--space-8);`, `.cs-toc-disclosure__summary` stays keyboard/pointer-interactive (no `pointer-events: none`).
+  - `< 1024px`: `.cs-shell` collapses to `1fr`; `.cs-sidebar` flows above `.cs-content` as an interactive `<details class="cs-toc-disclosure" open>` panel (`--color-bg-raised`, `1px solid var(--rule-color)`, `--radius-md`).
   - `<= 680px`: `.cs-hero`, `.cs-shell`, and `.cs-footer` tighten padding; `.cs-meta-grid`, `.cs-decision__grid`, and `.cs-lessons-grid` stack cleanly to `1fr`.
+  - `@media print`: hide `.cs-blueprint-banner`, `.cs-topbar`, and `.cs-sidebar`; collapse `.cs-shell` to `1fr` so case-study prose and technical artifacts print cleanly in linear order.
   - `@media (prefers-reduced-motion: reduce)`: disables all transitions on links, buttons, and disclosure icons.
 
 ---
@@ -415,7 +419,13 @@ Before closing `SPEC-03`, synchronize both repository documents:
    - Update header metadata:
      - `Scope actual`: `HERO (Section 01) · ABOUT (Section 02) · ENGINEERING PROFILE (Section 03) · PROJECTS (Section 04) · EDUCATION (Section 07) · CONTACT (Section 08) · FOOTER · CASE STUDY TEMPLATE`
      - `Ultima actualizacion`: `2026-12-13` *(or final implementation closure date)*
-   - Update `MIS-01` and `FOOTER` CV path notes from stale `docs/valentino_carmona_cv.pdf` to `src/assets/valentino_carmona_cv.pdf` (aligning with `v1.1.0`).
+   - Reconcile stale pre-`v1.1.0` repository paths and records across the document:
+     - `DEP-01`–`DEP-04`: prefix website source paths with `src/` (`src/index.html`, `src/css/*`, `src/js/contact.js`).
+     - `MIS-01`, `HERO` (CV download row), and `FOOTER` (CV download row): update stale `docs/valentino_carmona_cv.pdf` to repository path `src/assets/valentino_carmona_cv.pdf` and relative HTML `href="assets/valentino_carmona_cv.pdf"`.
+     - `HERO` (semantics row): update `<main id="main-content">` scope note to cover all active Home sections (`#hero` through `#contact`, including `#projects`).
+     - `MIS-02`: update stale `Pages source: main / root` to GitHub Actions deployment from `src/` (`.github/workflows/deploy-pages.yml`).
+     - `MIS-03`: update stale `Portfolio/img/` / `img/og-preview.png` repository path to `src/img/og-preview.png`.
+     - `ENGINEERING PROFILE` (extended technical view row): clarify that `SPEC-03` introduces the sticky case-study TOC sidebar on `src/projects/<slug>.html`, while the extended technical knowledge-base Documentation UI remains deferred to Release 3 / `SPEC-08`.
    - Add two new tables under **Section 3 (`REGISTRO DE DECISIONES DE DISENO`)**:
      - **`PROJECTS (Section 04)`**: Dual Grid Tonal layout (`Flagship` 2×2 raised + gold accent bar vs. `Personal Backend` 2×2 base canvas), unfiltered 8-project fixed order (`FR-002`), 6 compact summary elements (`FR-004`), pure HTML/CSS accessible stretched-link pattern (zero `src/js/projects.js`), generalized unpublished anti-404 protection (`Case study coming soon`), canonical `Balatro Web` normalization, and `FR-007` URL verification gate.
      - **`PLANTILLA DE CASO DE ESTUDIO (src/projects/_template.html)`**: Shared `src/css/case-study.css` architecture, 2-column sticky TOC on desktop + single-DOM `<details>` on mobile, 8 canonical `F01`–`F06` blocks, dual Team/Individual `Ownership Matrix` variants, strictly optional `F03`, evidence-adaptive `F05`, local overflow containment for code/tables/diagrams, compact closing footer (`Projects` + `Contact`, without `Portfolio Status`), and `noindex, nofollow` unlinked blueprint isolation.
@@ -438,7 +448,7 @@ Full executable commands and browser inspection steps are documented in [quickst
 | **`SC-004`** (<60s template audit + blueprint isolation) | Browser inspection of `/projects/_template.html` + static HTML scan of `src/index.html` | Top return control, action bar, in-page index, all 8 canonical blocks, and compact closing footer located immediately; `<meta name="robots" content="noindex, nofollow">` + blueprint banner present; 0 links to `_template.html` from `src/index.html`; 0 fabricated claims/metrics. |
 | **`SC-005`** (Template adaptability for `F03`, `F04`, `F05`, actions, depth) | Structural + authoring-comment audit of `src/projects/_template.html` & `src/css/case-study.css` | Clean independent removal verified for `F03`, `F05` sub-blocks/whole block, `Live Demo`/`Video Walkthrough`, and clean switching between Team & Solo `Ownership Matrix` variants and Flagship vs. Personal depth. |
 | **`SC-006`** (`Footer` 6/2 sync + docs sync + `#about` untouched) | DOM check on `#footer` & `#about` + diff audit on `PORTFOLIO_TRACEABILITY.md` & `README.md` | 6 navigable `Currently Available` links (including `#projects`) + 2 non-interactive `In Development` indicators; `#about` unmodified; traceability & README 100% synchronized. |
-| **`SC-007`** (WCAG 2.2 AA, responsive zero-overflow, editorial integrity) | Multi-viewport overflow script (`360px`–`1920px`), keyboard walkthrough, contrast check, no-JS & reduced-motion check, anti-hype scan | `scrollWidth <= clientWidth` across all viewports (including long code line, `Ownership Matrix` table, and diagram slot); 0 WCAG 2.2 AA failures; 0 console errors; 0 hype/ownership/truthfulness violations. |
+| **`SC-007`** (WCAG 2.2 AA, responsive zero-overflow, editorial integrity) | Multi-viewport overflow script (`320px`–`1920px`), keyboard walkthrough, contrast check, no-JS & reduced-motion check, anti-hype scan | `scrollWidth <= clientWidth` across all viewports (including long code line, `Ownership Matrix` table, and diagram slot); 0 WCAG 2.2 AA failures; 0 console errors; 0 hype/ownership/truthfulness violations. |
 
 ---
 

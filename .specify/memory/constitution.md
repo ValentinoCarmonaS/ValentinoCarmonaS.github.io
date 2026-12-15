@@ -1,17 +1,14 @@
 <!--
 Sync Impact Report
-- Version change: 1.0.0 -> 1.1.0 (minor amendment: dedicated src/ source directory & GitHub Actions static Pages deployment)
+- Version change: 1.1.0 -> 1.2.0 (minor amendment: EasyEat added as #1 Flagship project, F04 ownership boundary for 6-person team, and co-primary verifiable F03 SDD case study alongside this portfolio)
 - Modified principles:
-  - IV. Dependency-Free Static Architecture and Layered Navigation (source code isolated under src/; static GitHub Pages deploy via .github/workflows/deploy-pages.yml with zero build step)
-  - V. Accessibility, Responsiveness, and Shadcn Dark Visual System (token source path updated to src/css/tokens.css)
+  - II. Explicit Authorship and Ownership (added EasyEat 6-person team F04 authorship boundary)
+  - III. Spec-Driven Development with Human-in-the-Loop (acknowledged dedicated SPEC-03B increment for EasyEat in Release 2)
 - Modified sections:
-  - Technical & Content Constraints (updated repository paths to src/ and static hosting deployment workflow)
-  - Development Workflow & Quality Gates (updated token path reference to src/css/tokens.css)
-  - Governance (updated token path reference to src/css/tokens.css)
+  - Technical & Content Constraints (updated Auditable F03 Case Studies to include both EasyEat and this portfolio)
 - Template & artifact alignment:
-  - .specify/templates/* read constitution at runtime (unmodified per Scope Guard)
-  - .agents/skills/shadcn/SKILL.md aligned to src/ paths and dark developer-first tokens
-  - docs/producto/* updated for src/ paths and architectural decision traceability
+  - docs/producto/evidencia-y-reglas.md, usm-producto.md, backlog-producto.md, cronograma-producto.md updated for 9-project catalog (5 Flagship + 4 Personal Backend) and SPEC-03B (US-R2-06)
+  - specs/003-projects-case-studies/* synchronized with EasyEat #1 featured Flagship card and 9-project catalog
   - Closed historical specs (specs/001-*, specs/002-*) preserved unmodified as historical SDD records
 - Follow-up TODOs / Deferred placeholders: None
 -->
@@ -33,9 +30,10 @@ Sync Impact Report
 
 ### II. Explicit Authorship and Ownership (OWNERSHIP_FIRST / F04)
 
-- Every team project MUST explicitly separate individual contributions from team deliverables using precise, auditable action verbs (`implemented`, `contributed to`, `proposed`, `diagnosed`, `collaborated on`) inside a dedicated Ownership Matrix (`F04`).
+- Every team project MUST explicitly separate individual contributions from team deliverables using precise, auditable action verbs (`led`, `authored`, `implemented`, `contributed to`, `proposed`, `diagnosed`, `collaborated on` — strictly backed by direct verifiable repository or artifact evidence, especially for `led` and `authored`) inside a dedicated Ownership Matrix (`F04`).
 - Team-wide work MUST NOT be framed or implied as sole individual authorship.
 - Project-specific authorship boundaries documented in `docs/producto/evidencia-y-reglas.md` MUST be strictly enforced:
+  - **EasyEat (6-person team, FIUBA GDSI, 9 sprints):** Individual ownership covers leading the team and Scrum/SDD workflow, authoring all 28 Spec Kit specifications (`specify`, `clarify`, `plan`, `tasks`, `analyze`, `tasktoissues`) across iterations, coordinating per-member spec execution, and implementing Valentino's own assigned specs across backend/frontend/deployment. Spec implementations authored by the other five teammates MUST NOT be claimed as sole individual authorship.
   - **RoomRTC (4-person team):** Individual ownership covers building the SDP library from scratch, contributing to STUN RFC 5389 / ICE candidate gathering / RTP logic, proposing `.conf` STUN configuration, multi-threaded RTP sender/receiver architecture, Cargo workspace modularity, and MVC UI structure, and diagnosing/fixing the RTP deadlock. The WSS/TLS signaling server, JWT session routing, DTLS/SRTP implementation, AES-128/256, HMAC-SHA1, and replay-attack protection MUST NOT be claimed as personal contributions.
   - **PSA & PMTool (team project):** Individual ownership MUST be stated accurately (e.g., *"Participated in requirements elicitation"*, *"Produced an SRS"*, *"Designed the architecture"*, *"Implemented the backend"*) and MUST NOT claim sole leadership (*"Led the requirements process"*) without verifiable individual evidence.
   - **Balatro Clone (5-person team, 4 iterations in 5 weeks):** Individual responsibilities MUST be clearly distinguished from team deliverables, reporting test coverage only where verified.
@@ -85,7 +83,7 @@ Sync Impact Report
 - **Stack & Deployment Boundary:** Only `HTML5`, `Vanilla CSS`, and `Vanilla JavaScript` are permitted for the public site under `src/`; no frameworks, preprocessors, bundlers, or external runtime dependencies MAY be introduced without a MAJOR constitutional amendment. Hosting remains static on GitHub Pages at `https://valentinocarmonas.github.io/`, publishing `src/` directly via `.github/workflows/deploy-pages.yml` (zero build step).
 - **Language Separation:** All rendered website copy, metadata, and UI labels (`src/index.html`, `src/projects/*.html`) MUST be in English. Internal product documentation under `docs/producto/` MUST remain in neutral professional Spanish. Constitutional governance documents under `.specify/memory/` MUST be maintained in technical English.
 - **Role Positioning & Skill-Tier Honesty:** The portfolio MUST position Valentino strictly as an Early Career Backend Software Engineer practicing AI-assisted development under SDD (with Systems/Networking as supporting depth) and MUST NOT position him as a senior engineer, frontend specialist, visual designer, DevOps/SRE specialist, DBA, or ML research engineer. `Engineering Profile` MUST visually and textually separate practical project-proven technologies from academic familiarity (`Go`, `C/C++`, `Smalltalk`, `Assembly`, `Neo4j`, `Cassandra`), and MUST NOT present `Go` or `C/C++` as strong practical experience.
-- **Portfolio as Auditable `F03` Case Study:** This repository (`src/projects/engineering-portfolio.html`, `docs/producto/*`, `.specify/*`, and `.agents/*`) MUST be maintained as the primary verifiable case study of `F03` (AI-assisted SDD with human-in-the-loop), documenting genuine human course corrections, scope pruning, and verification artifacts.
+- **Auditable `F03` Case Studies (EasyEat & Portfolio):** **EasyEat** (`src/projects/easyeat.html`, public repository `https://github.com/ValentinoCarmonaS/G12---GDSI`, 28 Spec Kit specs across 9 sprints in a 6-person team) and this repository (**Engineering Portfolio**, `src/projects/engineering-portfolio.html`, `docs/producto/*`, `.specify/*`, and `.agents/*`) MUST be maintained as the primary verifiable case studies of `F03` (AI-assisted SDD with human-in-the-loop), documenting genuine specification leadership, human course corrections, scope pruning, and verification artifacts.
 - **Algorithmic Evidence Discipline:** `Algorithms & Data Structures` MUST present verified LeetCode metrics concisely—strictly sourced from `docs/producto/evidencia-y-reglas.md`—linked to real project applications (such as poker hand evaluation in Balatro Clone and DFS/cycle detection in Sokoban), and MUST NOT devolve into an exhaustive problem feed.
 
 ## Development Workflow & Quality Gates
@@ -109,4 +107,4 @@ Sync Impact Report
   - `PATCH`: Non-semantic clarifications, wording refinements, or typographical fixes.
 - **Compliance Review:** Constitutional compliance MUST be checked during `speckit-plan`, verified during code/content review, and signed off before closing every `SPEC-xx` (culminating in the full MVP compliance audit in `SPEC-11` / `US-R4-04`). Operational product context and document pointers live in `docs/producto/README.md`.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-12
+**Version**: 1.2.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-14

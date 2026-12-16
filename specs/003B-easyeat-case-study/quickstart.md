@@ -90,7 +90,7 @@ git diff --name-only -- src/css/tokens.css src/css/base.css src/css/projects.css
 ### 2.2 Token Compliance (Constitution Gate #3 / `shadcn/SKILL.md`)
 Confirm zero hardcoded hex/rgb/hsl colors, raw pixel font-sizes/radii/borders, raw numeric font-weights/letter-spacing, raw font families, or prohibited shadows/blur in `src/css/case-study.css` AND zero inline hardcoded hex colors inside `src/projects/easyeat.html` SVG markup:
 ```bash
-grep -En '#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\(|border-radius:\s*[0-9]+px|border(-[a-z]+)?:\s*[0-9]+px|font-size:\s*[0-9]+px|font-weight:\s*[0-9]{3}|letter-spacing:\s*[0-9.]+(em|px)|font-family:\s*[^v]|box-shadow:|backdrop-filter:' src/css/case-study.css \
+grep -En '#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\(|border-radius:\s*[0-9]+px|border(-[a-z]+)?:\s*[0-9]+px|font-size:\s*[0-9]+px|font-weight:\s*[0-9]{3}|letter-spacing:\s*[0-9.]+(em|px)|stroke-width:\s*[0-9]|font-family:\s*[^v]|box-shadow:|backdrop-filter:' src/css/case-study.css \
   && echo "FAIL: hardcoded visual literal or prohibited effect in src/css/case-study.css" \
   || echo "PASS: src/css/case-study.css is 100% token-driven"
 
@@ -154,22 +154,41 @@ assert sections == expected_sections, f"FAIL: section order mismatch: {sections}
 pres = re.findall(r"<pre\b", visible)
 assert len(pres) == 2, f"FAIL: expected exactly 2 verifiable code/CI excerpts, found {len(pres)}"
 
-# 6. Ownership Matrix (#ownership): 5-column specs variant, exactly 9 tbody rows, full 001–028 coverage, explicit exclusion
+# 6. Ownership Matrix (#ownership): 5-column specs variant, exactly 9 tbody rows, exact disjoint 18 + 10 = 28 partition across Rows 3–9
 own_m = re.search(r"<section[^>]*id=\"ownership\"[^>]*>.*?</section>", visible, flags=re.S)
 assert own_m, "FAIL: #ownership section missing"
 own_html = own_m.group(0)
 assert "cs-ownership-table--specs" in own_html, "FAIL: #ownership table missing cs-ownership-table--specs modifier"
 tbody_m = re.search(r"<tbody\b.*?</tbody>", own_html, flags=re.S)
 assert tbody_m, "FAIL: #ownership <tbody> missing"
-rows = re.findall(r"<tr\b", tbody_m.group(0))
-assert len(rows) == 9, f"FAIL: expected exactly 9 Ownership Matrix rows, found {len(rows)}"
-assert "Excluded" in tbody_m.group(0), "FAIL: missing explicit Excluded demarcation in #ownership"
-own_text = re.sub(r"<[^>]+>", " ", tbody_m.group(0))
-explicit_ids = {int(n) for n in re.findall(r"\b(0[0-2]\d)\b", own_text)}
-for start_s, end_s in re.findall(r"\b(0[0-2]\d)\s*[–-]\s*(0[0-2]\d)\b", own_text):
-    explicit_ids.update(range(int(start_s), int(end_s) + 1))
-missing_specs = [f"{n:03d}" for n in range(1, 29) if n not in explicit_ids]
-assert not missing_specs, f"FAIL: missing specs in #ownership partition: {missing_specs}"
+row_blocks = re.findall(r"<tr\b.*?</tr>", tbody_m.group(0), flags=re.S)
+assert len(row_blocks) == 9, f"FAIL: expected exactly 9 Ownership Matrix rows, found {len(row_blocks)}"
+assert "Excluded" in row_blocks[8], "FAIL: Row 9 missing explicit Excluded demarcation in #ownership"
+
+def parse_spec_ids(cell_html):
+    txt = re.sub(r"<[^>]+>", " ", cell_html)
+    ids = {int(n) for n in re.findall(r"\b(0[0-2]\d)\b", txt)}
+    for start_s, end_s in re.findall(r"\b(0[0-2]\d)\s*[–-]\s*(0[0-2]\d)\b", txt):
+        ids.update(range(int(start_s), int(end_s) + 1))
+    return ids
+
+row_spec_sets = []
+for idx, tr in enumerate(row_blocks, 1):
+    cells = re.findall(r"<(?:td|th)\b[^>]*>(.*?)</(?:td|th)>", tr, flags=re.S)
+    assert len(cells) == 5, f"FAIL: #ownership row {idx} expected 5 columns, found {len(cells)}"
+    row_spec_sets.append(parse_spec_ids(cells[1]))
+
+personal_sets = row_spec_sets[2:8]  # Rows 3–8 (Collaborated on / Implemented)
+personal_specs = set().union(*personal_sets)
+excluded_specs = row_spec_sets[8]   # Row 9 (Excluded · Team-owned)
+assert sum(len(s) for s in personal_sets) == len(personal_specs) == 18, (
+    f"FAIL: expected 18 disjoint personal/collaborative specs in Rows 3–8, got {sorted(personal_specs)}"
+)
+assert len(excluded_specs) == 10, f"FAIL: expected 10 excluded specs in Row 9, got {sorted(excluded_specs)}"
+assert personal_specs.isdisjoint(excluded_specs), f"FAIL: overlap between personal and excluded specs: {sorted(personal_specs & excluded_specs)}"
+assert (personal_specs | excluded_specs) == set(range(1, 29)), (
+    f"FAIL: incomplete 001–028 partition across Rows 3–9; missing={sorted(set(range(1, 29)) - (personal_specs | excluded_specs))}"
+)
 
 print("PASS: EasyEat editorial, metadata, F03/F04/F05/F06 structural checks all passed")
 '

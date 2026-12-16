@@ -183,7 +183,7 @@ Inside `<div class="cs-shell page">`, render `<aside class="cs-sidebar">` with `
 - **Conditional Sub-block — `Live Demo Access & Test Credentials` (`FR-014a`, rendered strictly under Gate 2 Outcome A; omitted completely under Outcome B)**:
   - Container: `<div class="cs-demo-access" data-copy-scope aria-labelledby="demo-access-heading">`
   - Header row: `<h3 id="demo-access-heading">Live Demo Access &amp; Test Credentials</h3>` + shared password group displaying `Shared App Password: <code class="cs-cred-value" id="cred-shared-pass">Password123</code>` paired with `<button type="button" class="cs-copy-btn" data-copy-text="Password123" data-copy-target="cred-shared-pass" data-copy-label="Shared app password" hidden>Copy password</button>`.
-  - **Render Cold-Start Notice** (`.cs-demo-access__notice`, `--color-status-warning` on `--color-status-warning-dim`, `6.30:1`, non-color-only `Notice:` label): `Render Free-Tier Cold Start: Initial wake-up may take ~30–60 seconds when the service is idle. Allow the first request to complete before retrying.`
+  - **Render Cold-Start Notice** (`.cs-demo-access__notice`, `--color-status-warning` on `--color-status-warning-dim`, `6.30:1`, non-color-only `Notice:` label): `Render Free-Tier Cold Start: Initial wake-up may take ~30–60 seconds when the service is idle. Allow the first request to finish before retrying.`
   - **4 Seeded Role Accounts Grid (`.cs-cred-grid`, 2×2 on desktop -> 1 column on `<= 680px`)**:
     1. `Diner` — `<code class="cs-cred-value" id="cred-diner">juan.comensal@gmail.com</code>` + `Copy email` button (`hidden`)
     2. `Chef / KDS` — `<code class="cs-cred-value" id="cred-chef">carlos.chef@cafeparque.com</code>` + `Copy email` button (`hidden`)
@@ -219,7 +219,8 @@ Inside `<div class="cs-shell page">`, render `<aside class="cs-sidebar">` with `
 
 ##### Block 4 — `04 · Ownership Matrix` (`#ownership`, `F04`, `FR-009`, `FR-010`)
 - Keep **Variant A (Team Project Attribution Matrix)** only; delete Variant B (`.cs-solo-ownership`) and blueprint variant badges completely.
-- Wrapped in `.table-scroll` -> `<table class="cs-ownership-table">` with accessible `<caption>`, `<thead>` using `--color-text-primary` on `--color-bg-muted` (`12.19:1`), and exact **9 functional subsystem rows** partitioning all 28 merged specs (`001`–`028`) with zero teammate personal identifiers and zero unmerged branch `029`:
+- Include a concise 1-sentence SDD transparency note directly above the table (`.cs-prose`): clarify that on EasyEat, `Implemented` denotes specifications assigned to, executed, verified, and delivered via pull request by Valentino under human-in-the-loop SDD (aligning Block 4 transparently with Excerpt 1 in Block 5), whereas Row 9 (`Excluded · Team-owned`) denotes specifications executed and delivered by the other five teammates.
+- Wrapped in `.table-scroll` -> `<table class="cs-ownership-table cs-ownership-table--specs">` (explicit 5-column extension of `SPEC-03`'s 4-column table for `Spec Range`) with accessible `<caption>`, `<thead>` using `--color-text-primary` on `--color-bg-muted` (`12.19:1`), and exact **9 functional subsystem rows** partitioning all 28 merged specs (`001`–`028`) with zero teammate personal identifiers and zero unmerged branch `029`:
 
 | # | Scope / Subsystem | Spec Range (`001`–`028`) | Attribution Verb Badge | Individual Responsibility (Valentino) | Team Deliverables / Explicit Exclusions |
 |---|---|---|---|---|---|
@@ -294,23 +295,26 @@ Inside `<div class="cs-shell page">`, render `<aside class="cs-sidebar">` with `
 
 ### 2. Shared Case-Study Stylesheet Extensions — `src/css/case-study.css` (`[MODIFY]`)
 
-Append two self-contained, 100% token-driven (`var(--...)`) sections to `src/css/case-study.css` (zero hardcoded hex colors, zero raw pixel border radii/widths, zero drop shadows):
+Append three self-contained, 100% token-driven (`var(--...)`) sections to `src/css/case-study.css` (zero hardcoded hex/rgb/hsl colors, zero raw pixel font-sizes/radii/borders, zero raw numeric font-weights/letter-spacing, zero drop shadows):
 
 1. **Inline Semantic SVG Diagram Primitives (`.cs-diagram__svg`, `.cs-svg-*`)**:
    - `.cs-diagram__frame`: `overflow-x: auto; max-width: 100%; padding: var(--space-4); background-color: var(--color-bg-raised);`
    - `.cs-diagram__svg`: `display: block; width: 100%; min-width: 34rem; height: auto;` (ensures legible typography via local horizontal scroll inside `.cs-diagram__frame` on `320px`–`480px` phones and seamless responsive fit on tablet/desktop/ultrawide, with zero page-level overflow).
-   - Token-bound SVG classes:
-     - `.cs-svg-layer`: `fill: var(--color-bg-base); stroke: var(--rule-color); stroke-width: 1;`
-     - `.cs-svg-node`: `fill: var(--color-bg-raised); stroke: var(--color-text-secondary); stroke-width: 1;`
-     - `.cs-svg-node--accent`: `fill: var(--color-accent-dim); stroke: var(--color-accent); stroke-width: 1;`
-     - `.cs-svg-node--muted`: `fill: var(--color-bg-muted); stroke: var(--rule-color); stroke-width: 1;`
-     - `.cs-svg-kicker`: `font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; fill: var(--color-accent);`
-     - `.cs-svg-title`: `font-family: var(--font-sans); font-size: 13px; font-weight: 600; fill: var(--color-text-primary);`
-     - `.cs-svg-sub`: `font-family: var(--font-mono); font-size: 11px; font-weight: 400; fill: var(--color-text-secondary);` *(used strictly on `--color-bg-base` / `--color-bg-raised` nodes `>= 5.52:1`, never on `--color-bg-muted`)*
-     - `.cs-svg-sub--light`: `font-family: var(--font-mono); font-size: 11px; font-weight: 400; fill: var(--color-text-primary);` *(used whenever a node background is `--color-bg-muted`, `12.19:1`)*
-     - `.cs-svg-edge`: `fill: none; stroke: var(--color-text-secondary); stroke-width: 1.25;`
-     - `.cs-svg-edge--accent`: `fill: none; stroke: var(--color-accent); stroke-width: 1.5;`
-2. **Conditional Demo Access & Progressive Quick-Copy Primitives (`.cs-demo-access*`, `.cs-cred-*`, `.cs-copy-*`)**:
+   - Token-bound SVG classes (consuming existing `src/css/tokens.css` variables exclusively):
+     - `.cs-svg-layer`: `fill: var(--color-bg-base); stroke: var(--rule-color); stroke-width: var(--rule-width);`
+     - `.cs-svg-node`: `fill: var(--color-bg-raised); stroke: var(--color-text-secondary); stroke-width: var(--rule-width);`
+     - `.cs-svg-node--accent`: `fill: var(--color-accent-dim); stroke: var(--color-accent); stroke-width: var(--rule-width);`
+     - `.cs-svg-node--muted`: `fill: var(--color-bg-muted); stroke: var(--rule-color); stroke-width: var(--rule-width);`
+     - `.cs-svg-kicker`: `font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--weight-medium); letter-spacing: var(--tracking-wide); fill: var(--color-accent);`
+     - `.cs-svg-title`: `font-family: var(--font-sans); font-size: var(--text-sm); font-weight: var(--weight-semibold); fill: var(--color-text-primary);`
+     - `.cs-svg-sub`: `font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--weight-regular); fill: var(--color-text-secondary);` *(used strictly on `--color-bg-base` / `--color-bg-raised` nodes `>= 5.52:1`, never on `--color-bg-muted`)*
+     - `.cs-svg-sub--light`: `font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--weight-regular); fill: var(--color-text-primary);` *(used whenever a node background is `--color-bg-muted`, `12.19:1`)*
+     - `.cs-svg-edge`: `fill: none; stroke: var(--color-text-secondary); stroke-width: var(--rule-width);`
+     - `.cs-svg-edge--accent`: `fill: none; stroke: var(--color-accent); stroke-width: calc(var(--rule-width) * 1.5);`
+2. **5-Column Spec-Indexed Ownership Matrix Extension (`.cs-ownership-table--specs`)**:
+   - `.cs-ownership-table--specs`: `min-width: 44rem;` (extends `SPEC-03`'s base `36rem` 4-column table cleanly when a 5th `Spec Range` column is present, preventing cramped wrapping while preserving local `.table-scroll` overflow containment).
+   - `.cs-ownership-spec-range`: `font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-primary); white-space: nowrap;` (scannable monospace formatting for `001`–`028` spec ranges; allow controlled wrapping only on the 10-spec exclusion list via `white-space: normal; min-width: 9rem;`).
+3. **Conditional Demo Access & Progressive Quick-Copy Primitives (`.cs-demo-access*`, `.cs-cred-*`, `.cs-copy-*`)**:
    - `.cs-demo-access`: elevated panel (`background-color: var(--color-bg-raised); border: var(--rule-width) solid var(--rule-color); border-radius: var(--radius-md); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); min-width: 0;`).
    - `.cs-demo-access__notice`: compact warning callout (`background-color: var(--color-status-warning-dim); border: var(--rule-width) solid var(--color-status-warning); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); color: var(--color-status-warning); font-family: var(--font-mono); font-size: var(--text-xs); line-height: var(--leading-normal);`, `6.30:1`).
    - `.cs-cred-grid`: `display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3);` collapsing to `1fr` at `<= 680px`.

@@ -81,16 +81,16 @@ test -f src/projects/easyeat.html \
   && test -f src/projects/_template.html \
   && echo "PASS: EasyEat case study and shared template assets present"
 ```
-Verify `src/css/tokens.css`, `src/js/contact.js`, and `src/projects/_template.html` remain unmodified in `git diff`:
+Verify `src/css/tokens.css`, `src/css/base.css`, `src/css/projects.css`, `src/js/contact.js`, and `src/projects/_template.html` remain unmodified in `git diff`:
 ```bash
-git diff --name-only -- src/css/tokens.css src/js/contact.js src/projects/_template.html
+git diff --name-only -- src/css/tokens.css src/css/base.css src/css/projects.css src/js/contact.js src/projects/_template.html
 ```
 *(Expected: empty output.)*
 
 ### 2.2 Token Compliance (Constitution Gate #3 / `shadcn/SKILL.md`)
-Confirm zero hardcoded hex/rgb/hsl colors, raw pixel radii/borders, raw font families, or prohibited shadows/blur in `src/css/case-study.css` AND zero inline hardcoded hex colors inside `src/projects/easyeat.html` SVG markup:
+Confirm zero hardcoded hex/rgb/hsl colors, raw pixel font-sizes/radii/borders, raw numeric font-weights/letter-spacing, raw font families, or prohibited shadows/blur in `src/css/case-study.css` AND zero inline hardcoded hex colors inside `src/projects/easyeat.html` SVG markup:
 ```bash
-grep -En '#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\(|border-radius:\s*[0-9]+px|border(-[a-z]+)?:\s*[0-9]+px|font-family:\s*[^v]|box-shadow:|backdrop-filter:' src/css/case-study.css \
+grep -En '#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\(|border-radius:\s*[0-9]+px|border(-[a-z]+)?:\s*[0-9]+px|font-size:\s*[0-9]+px|font-weight:\s*[0-9]{3}|letter-spacing:\s*[0-9.]+(em|px)|font-family:\s*[^v]|box-shadow:|backdrop-filter:' src/css/case-study.css \
   && echo "FAIL: hardcoded visual literal or prohibited effect in src/css/case-study.css" \
   || echo "PASS: src/css/case-study.css is 100% token-driven"
 
@@ -154,6 +154,23 @@ assert sections == expected_sections, f"FAIL: section order mismatch: {sections}
 pres = re.findall(r"<pre\b", visible)
 assert len(pres) == 2, f"FAIL: expected exactly 2 verifiable code/CI excerpts, found {len(pres)}"
 
+# 6. Ownership Matrix (#ownership): 5-column specs variant, exactly 9 tbody rows, full 001–028 coverage, explicit exclusion
+own_m = re.search(r"<section[^>]*id=\"ownership\"[^>]*>.*?</section>", visible, flags=re.S)
+assert own_m, "FAIL: #ownership section missing"
+own_html = own_m.group(0)
+assert "cs-ownership-table--specs" in own_html, "FAIL: #ownership table missing cs-ownership-table--specs modifier"
+tbody_m = re.search(r"<tbody\b.*?</tbody>", own_html, flags=re.S)
+assert tbody_m, "FAIL: #ownership <tbody> missing"
+rows = re.findall(r"<tr\b", tbody_m.group(0))
+assert len(rows) == 9, f"FAIL: expected exactly 9 Ownership Matrix rows, found {len(rows)}"
+assert "Excluded" in tbody_m.group(0), "FAIL: missing explicit Excluded demarcation in #ownership"
+own_text = re.sub(r"<[^>]+>", " ", tbody_m.group(0))
+explicit_ids = {int(n) for n in re.findall(r"\b(0[0-2]\d)\b", own_text)}
+for start_s, end_s in re.findall(r"\b(0[0-2]\d)\s*[–-]\s*(0[0-2]\d)\b", own_text):
+    explicit_ids.update(range(int(start_s), int(end_s) + 1))
+missing_specs = [f"{n:03d}" for n in range(1, 29) if n not in explicit_ids]
+assert not missing_specs, f"FAIL: missing specs in #ownership partition: {missing_specs}"
+
 print("PASS: EasyEat editorial, metadata, F03/F04/F05/F06 structural checks all passed")
 '
 ```
@@ -161,7 +178,7 @@ print("PASS: EasyEat editorial, metadata, F03/F04/F05/F06 structural checks all 
 ### 2.4 Home `Projects` Publication Count (`1/9` Published, `8/9` Unpublished), Dual-Layer `Live Demo` Consistency & Zero Nested Interactive Elements (`FR-002`, `FR-003`, `FR-014`)
 ```bash
 python3 -c '
-import re
+import os, re
 from html.parser import HTMLParser
 
 index_html = open("src/index.html", encoding="utf-8").read()
@@ -184,8 +201,9 @@ home_has_demo = demo_url in easy_card_m.group(0)
 case_has_demo = demo_url in case_html
 case_has_creds = "cs-demo-access" in case_html
 case_has_js = "case-study-copy.js" in case_html
-assert home_has_demo == case_has_demo == case_has_creds == case_has_js, (
-    f"FAIL: Live Demo mismatch — home={home_has_demo}, case={case_has_demo}, creds={case_has_creds}, js={case_has_js}"
+disk_has_js = os.path.isfile("src/js/case-study-copy.js")
+assert home_has_demo == case_has_demo == case_has_creds == case_has_js == disk_has_js, (
+    f"FAIL: Live Demo mismatch — home={home_has_demo}, case={case_has_demo}, creds={case_has_creds}, js={case_has_js}, disk_js={disk_has_js}"
 )
 
 # 3. Zero nested interactive elements across both pages

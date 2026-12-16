@@ -30,6 +30,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 
 ## Phase 1: Setup (Blocking Prerequisite & Baseline Verification)
 
+**GitHub Issue**: [#38](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/38)
+
 **Purpose**: Verify the mandatory `SPEC-03` prerequisite closure (Gate 1), local static preview environment, and pre-`SPEC-03B` repository baseline before modifying any code or documentation.
 
 - [ ] T001 **Mandatory Prerequisite Gate 1 (`SPEC-03`)** — Verify `003-projects-case-studies` foundation artifacts exist on the working branch (`src/index.html` containing `<section class="projects" id="projects">` with 9 cards and EasyEat featured #1 plus `#footer` at `6/2`, `src/css/projects.css`, `src/css/case-study.css`, and `src/projects/_template.html`) and confirm clean local HTTP preview via `python3 -m http.server 8000 --bind 127.0.0.1 --directory src` with `0` console errors and `0` HTTP `404`s per `specs/003B-easyeat-case-study/quickstart.md` Sections 1.1 and 1.3 *(BLOCKS Phase 2)*
@@ -38,6 +40,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 ---
 
 ## Phase 2: Foundational (Published Case-Study Shell & Shared Stylesheet Primitives)
+
+**GitHub Issue**: [#39](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/39)
 
 **Purpose**: Lock cross-story visual/WCAG guardrails, extend `src/css/case-study.css` with reusable token-driven inline SVG and conditional demo-credentials primitives, and scaffold the published `src/projects/easyeat.html` page shell derived from `src/projects/_template.html` so each User Story (`US1`–`US3`) populates and verifies its semantic blocks cleanly with zero intermediate `404`s.
 
@@ -52,6 +56,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 ---
 
 ## Phase 3: User Story 1 - Audit Leadership and Authorship Boundaries in a 6-Person Team (`US-R2-06 CA-01`, Priority: P1) — MVP
+
+**GitHub Issue**: [#40](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/40)
 
 **Goal**: Populate Block 4 (`#ownership`) in `src/projects/easyeat.html` with EasyEat's 9-row team-project `Ownership Matrix` (`F04`) cleanly partitioning all 28 merged specifications (`001`–`028`) across Valentino's Scrum/SDD technical leadership (`Led`), end-to-end 28-spec authorship (`Authored`), collaborative/personal subsystem implementations (`Collaborated on` / `Implemented`), and the 10 teammate-implemented specifications (`004`, `007`, `009`, `010`, `012`, `015`, `016`, `020`, `021`, `022`) explicitly demarcated as `Excluded · Team-owned`, with zero teammates' personal names/handles and zero references to unmerged branch `029` (`FR-009`, `FR-010`, `FR-016`, `FR-017`).
 
@@ -76,6 +82,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 ---
 
 ## Phase 4: User Story 2 - Verify Team-Scale AI/SDD Process, Real Architecture Decisions, and Testing/CI Evidence (`US-R2-06 CA-02`, Priority: P1)
+
+**GitHub Issue**: [#41](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/41)
 
 **Goal**: Deliver EasyEat's core engineering substance across Blocks 2, 3, 5, 6, and 7 in `src/projects/easyeat.html`: real domain/coordination constraints (`#problem`), multi-tenant & 4-role architecture + **Diagram 1** inline semantic `<svg>` (`#architecture`), 3 `Why / Decision / Trade-off / Result` engineering records + **Excerpt 1** (`WebhookSignatureValidator.java` framed honestly as the SDD-specified and human-audited fail-closed Mercado Pago `INV-08` guard) (`#deep-dive`), all 4 team-scale `F03` sub-blocks + **Diagram 2** inline semantic `<svg>` (`#ai-sdd`), and strictly 2 verified `F05` sub-blocks + **Excerpt 2** (`.github/workflows/ci.yml` + `easyeat/backend/pom.xml` JaCoCo `>= 80%` `BUNDLE` gate, strictly stripping historical snapshot percentages and omitting any fabricated debugging sub-block) (`#testing-debugging`) (`FR-007`, `FR-008`, `FR-011`, `FR-012`, `FR-013`, `FR-016`, `FR-017`).
 
@@ -103,6 +111,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 ---
 
 ## Phase 5: User Story 3 - Navigate Seamlessly from Home `Projects`, Inspect Verified Links, and Review Real Limitations (`US-R2-06 CA-03` + Home Integration, Priority: P1)
+
+**GitHub Issue**: [#42](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/42)
 
 **Goal**: Execute the deterministic 90-second Render `Live Demo` reachability gate (`FR-014`), populate Block 1 (`#overview` + conditional compact `Live Demo Access & Test Credentials` block under Outcome A), implement `src/js/case-study-copy.js` via behavioral Red -> Green TDD (under Outcome A only), populate Block 8 (`#lessons` `F06`), and perform the surgical Home `#projects` update transitioning **only** featured card #1 (`EasyEat`) from `.project-card--unpublished` to `.project-card--published` while preserving all 8 remaining project cards in their non-navigable `Case study coming soon` state with zero `404`s and zero double navigation (`FR-002`, `FR-003`, `FR-004`, `FR-006`, `FR-014`, `FR-014a`, `FR-015`, `FR-016`, `FR-017`).
 
@@ -132,6 +142,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 
 ## Phase 6: User Story 4 - Synchronize Release R2 Governance and Traceability Continuity (Priority: P2)
 
+**GitHub Issue**: [#43](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/43)
+
 **Goal**: Preserve `#footer` (`6/2`), `#about`, and `#profile` untouched, and synchronize `docs/producto/PORTFOLIO_TRACEABILITY.md` (neutral professional Spanish) and `README.md` with `SPEC-03B`'s published EasyEat case study, timestamped 90-second `Live Demo` verification outcome, and updated Home publication count (`1/9` published, `8/9` unpublished) (`FR-018`, `SC-007`).
 
 **Independent Test**: Verify `#footer` on `/` stays at `6` navigable `Currently Available` links + `2` non-interactive `In Development` indicators, inspect `git diff src/index.html` confirming zero changes inside `#about`, `#profile`, `#footer`, or cards #2–#9, and audit `docs/producto/PORTFOLIO_TRACEABILITY.md` and `README.md` line-by-line against the live site (`quickstart.md` Section 3 Scenario F).
@@ -156,6 +168,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 ---
 
 ## Phase 7: Polish & Cross-Cutting Quality Gates
+
+**GitHub Issue**: [#44](https://github.com/ValentinoCarmonaS/ValentinoCarmonaS.github.io/issues/44)
 
 **Purpose**: Run final cross-story deterministic static audits, full multi-viewport browser and WCAG 2.2 AA QA across both `/#projects` and `/projects/easyeat.html`, and complete the five mandatory Constitutional Definition of Done gates before closing `SPEC-03B`.
 

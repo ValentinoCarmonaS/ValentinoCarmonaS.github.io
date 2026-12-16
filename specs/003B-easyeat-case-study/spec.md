@@ -8,7 +8,7 @@
 
 **Created**: 2026-12-15
 
-**Status**: Draft
+**Status**: Approved
 
 **Input**: Functional specification for increment `003B` (`US-R2-06`) publishing the dedicated deep case-study page for **EasyEat** (multi-tenant restaurant ordering and operations platform built in Java 21, Spring Boot, and PostgreSQL by a 6-person FIUBA GDSI team across 9 weekly Scrum sprints under Spec-Driven Development with 28 Spec Kit specifications `001`–`028`), built upon the reusable case-study blueprint defined in `003-projects-case-studies`, activating navigation from the Home `Projects` section's featured #1 card while keeping all 8 remaining unpublished projects protected against broken links and 404 errors.
 

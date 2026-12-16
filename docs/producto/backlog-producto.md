@@ -1,11 +1,11 @@
 # Backlog de producto — Portfolio profesional de Valentino Carmona
 
-- **Fecha:** 06/12/2026
-- **Versión:** v3
+- **Fecha:** 14/12/2026
+- **Versión:** v3.1
 - **Estado:** Fuente de verdad activa (SDD)
 - **Documento hermano:** `docs/producto/usm-producto.md`
 - **Documentos relacionados:** `docs/producto/definicion-producto.md`, `docs/producto/evidencia-y-reglas.md`, `docs/producto/cronograma-producto.md`
-- **Total del alcance:** 20 historias de usuario distribuidas en 4 releases evolutivos
+- **Total del alcance:** 21 historias de usuario distribuidas en 4 releases evolutivos
 - **Escala de tamaño relativo:** `S` (ajuste acotado o sección simple), `M` (sección completa o caso de estudio estándar), `L` (arquitectura reutilizable, caso profundo con múltiples artefactos o lote de vistas).
 
 ---
@@ -31,6 +31,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 | `US-R1-04` | R1 | `A06` | `[Nueva sección]` | S | Media | `R01`, `R03` | `DEP-03` |
 | `US-R2-01` | R2 | `A03` | `[Nueva sección]` | L | Alta | `R01`, `R02`, `R03` | `F01`, `F02` |
 | `US-R2-02` | R2 | `A03` | `[Página de caso de estudio]` | L | Alta | `R01`, `R02`, `R03` | `F01`–`F06` |
+| `US-R2-06` | R2 | `A03`, `A04` | `[Página de caso de estudio]` | L | Alta | `R01`, `R02`, `R03` | `F01`, `F02`, `F03`, `F04`, `F05`, `F06` |
 | `US-R2-03` | R2 | `A03` | `[Página de caso de estudio]` | L | Alta | `R02`, `R03` | `F01`, `F02`, `F04`, `F05`, `F06` |
 | `US-R2-04` | R2 | `A04` | `[Página de caso de estudio]` | L | Alta | `R02`, `R03` | `F01`, `F02`, `F03`, `F04`, `F06` |
 | `US-R2-05` | R2 | `A01` | `[Expansión de existente]` | S | Alta | `R01`, `R02`, `R03` | `F01`, `F03` |
@@ -106,7 +107,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 
 ---
 
-## Release 2 — Motor de proyectos y primeros dos casos profundos
+## Release 2 — Motor de proyectos y primeros tres casos profundos
 
 ### `US-R2-01` — Construir la sección `Projects` en la Home (vista resumida interactiva)
 - **Actividad:** `A03` | **Tipo:** `[Nueva sección]` | **Tamaño:** `L` | **Prioridad:** Alta
@@ -136,12 +137,26 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 
 ---
 
+### `US-R2-06` — Publicar caso de estudio profundo: EasyEat (`SPEC-03B`, proyecto #1 de liderazgo SDD y backend multi-tenant)
+- **Actividad:** `A03`, `A04` | **Tipo:** `[Página de caso de estudio]` | **Tamaño:** `L` | **Prioridad:** Alta
+- **Roles:** `R01`, `R02`, `R03` | **Features:** `F01`, `F02`, `F03`, `F04`, `F05`, `F06`
+- **Secciones / archivos afectados:** `src/projects/easyeat.html` (nuevo), assets de diagramas en `src/img/projects/easyeat/` (si aplica), tarjeta destacada #1 actualizada en `src/index.html#projects`
+- **Dependencias:** `US-R2-02`
+- **Insumos requeridos:** Datos verificados de `docs/producto/evidencia-y-reglas.md` (sección 3.1) + repositorio público `https://github.com/ValentinoCarmonaS/G12---GDSI` (`specs/001-*` a `specs/028-*`, `.specify/memory/constitution.md`, CI/JaCoCo, despliegue Docker/Render en `https://easyeat-frontend.onrender.com`) + detalle adicional provisto por Valentino al especificar `SPEC-03B`.
+- **Descripción:** Como evaluador (`R01`/`R02`/`R03`), quiero examinar el caso de estudio profundo de **EasyEat** (plataforma gastronómica multi-tenant en Java 21 / Spring Boot / PostgreSQL desarrollada por un equipo de 6 personas durante 9 sprints bajo Scrum + SDD con 28 especificaciones en Spec Kit), para comprobar la capacidad de Valentino para liderar especificaciones, arquitectura backend, pruebas/CI y ejecución en equipo sin *vibe coding*.
+- **Criterios de aceptación:**
+  - `CA-01`: Dado que EasyEat fue un proyecto colaborativo de 6 personas (FIUBA GDSI, 9 sprints), cuando el evaluador consulta la Matriz de Autoría (`F04`), entonces distingue explícitamente el rol de liderazgo técnico/SDD de Valentino (autoría de las 28 especificaciones Spec Kit desde `specify` hasta `tasktoissues`, coordinación de asignación e implementación de sus propias specs) frente a las implementaciones ejecutadas por el resto del equipo.
+  - `CA-02`: Dado que EasyEat constituye el caso más grande de práctica real de `F03` (SDD en equipo), cuando el evaluador recorre el bloque `AI/SDD Process`, entonces encuentra evidencia trazable del flujo Scrum + Spec Kit (`constitution.md`, 28 specs `001`–`028`, revisión y control humano) junto con decisiones reales de arquitectura multi-tenant, pagos/webhooks, KDS/mostrador y CI con gate JaCoCo `>= 80%` (`F05`).
+  - `CA-03`: Dado el cierre del caso, cuando el evaluador inspecciona enlaces y `F06`, entonces dispone de links activos a GitHub (`https://github.com/ValentinoCarmonaS/G12---GDSI`) y Live Demo (si sigue activo en `https://easyeat-frontend.onrender.com`), además de limitaciones concretas y aprendizajes reales del trabajo en equipo.
+
+---
+
 ### `US-R2-03` — Publicar caso de estudio profundo: RoomRTC
 - **Actividad:** `A03` | **Tipo:** `[Página de caso de estudio]` | **Tamaño:** `L` | **Prioridad:** Alta
 - **Roles:** `R02`, `R03` | **Features:** `F01`, `F02`, `F04`, `F05`, `F06`
 - **Secciones / archivos afectados:** `src/projects/roomrtc.html` (nuevo), assets de diagramas en `src/img/projects/roomrtc/` (si aplica), tarjeta actualizada en `src/index.html#projects`
 - **Dependencias:** `US-R2-02`
-- **Insumos requeridos:** Datos verificados de `docs/producto/evidencia-y-reglas.md` (sección 3.1) + verificación directa del repositorio real de RoomRTC en GitHub (URL, commits, tests, posible video/demo).
+- **Insumos requeridos:** Datos verificados de `docs/producto/evidencia-y-reglas.md` (sección 3.2) + verificación directa del repositorio real de RoomRTC en GitHub (URL, commits, tests, posible video/demo).
 - **Descripción:** Como evaluador técnico o hiring manager (`R02`/`R03`), quiero examinar el caso de estudio profundo de RoomRTC (Rust, SDP, STUN/ICE, concurrencia RTP y diagnóstico de deadlock), con una matriz estricta de autoría individual frente al equipo de 4 personas, para verificar profundidad real en sistemas y depuración.
 - **Criterios de aceptación:**
   - `CA-01`: Dado que RoomRTC fue un proyecto grupal de 4 personas (FIUBA, 2025), cuando el evaluador consulta la Matriz de Autoría (`F04`), entonces distingue explícitamente qué implementó/propuso/diagnosticó Valentino (librería SDP desde cero, contribución STUN/ICE/RTP, arquitectura multi-hilo RTP, resolución de deadlock) y excluye expresamente lo que no fue contribución propia (WSS/TLS signaling, JWT routing, DTLS/SRTP, AES, HMAC-SHA1, replay protection).
@@ -168,11 +183,11 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 - **Actividad:** `A01` | **Tipo:** `[Expansión de existente]` | **Tamaño:** `S` | **Prioridad:** Alta
 - **Roles:** `R01`, `R02`, `R03` | **Features:** `F01`, `F03`
 - **Secciones / archivos afectados:** `src/index.html` (`#about`), `src/css/about.css`
-- **Dependencias:** `US-R2-03`, `US-R2-04`
+- **Dependencias:** `US-R2-06`, `US-R2-03`, `US-R2-04`
 - **Insumos requeridos:** URLs finales de los casos de estudio publicados en Release 2.
 - **Descripción:** Como evaluador (`R01`/`R02`/`R03`), quiero poder hacer clic desde la evidencia mencionada en los pilares de `About` y en el bloque de IA/SDD para saltar directamente al caso de estudio correspondiente, para pasar de la filosofía a la prueba en un solo clic.
 - **Criterios de aceptación:**
-  - `CA-01`: Dado que `About` menciona RoomRTC en el pilar `03 Go Deep` y SDD/IA en su bloque metodológico, cuando el evaluador hace clic en esas referencias, entonces navega directamente a `projects/roomrtc.html` y `projects/engineering-portfolio.html`.
+  - `CA-01`: Dado que `About` menciona RoomRTC en el pilar `03 Go Deep` y SDD/IA en su bloque metodológico, cuando el evaluador hace clic en esas referencias, entonces navega directamente a `projects/roomrtc.html`, `projects/easyeat.html` y `projects/engineering-portfolio.html`.
   - `CA-02`: Dado que los pilares `01 Understand` (PSA & PMTool) y `02 Design` (Balatro Clone) se completan en Release 3, cuando el evaluador interactúa con ellos en Release 2, entonces apuntan a su tarjeta en `#projects` (o quedan sin enlace roto hasta habilitar sus páginas en `US-R3-07`).
 
 ---
@@ -184,7 +199,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 - **Roles:** `R01`, `R02`, `R03` | **Features:** `F01`, `F02`, `F04`, `F06`
 - **Secciones / archivos afectados:** `src/projects/psa-pmtool.html` (nuevo), tarjeta actualizada en `src/index.html#projects`
 - **Dependencias:** `US-R2-02`
-- **Insumos requeridos:** Datos verificados de `docs/producto/evidencia-y-reglas.md` (sección 3.3) + verificación directa del repositorio y artefactos reales (SRS, C4, Domain Storytelling, API Spring Boot/PostgreSQL).
+- **Insumos requeridos:** Datos verificados de `docs/producto/evidencia-y-reglas.md` (sección 3.4) + verificación directa del repositorio y artefactos reales (SRS, C4, Domain Storytelling, API Spring Boot/PostgreSQL).
 - **Descripción:** Como evaluador (`R01`/`R02`/`R03`), quiero explorar el caso de estudio de PSA & PMTool para comprobar cómo Valentino elicita requerimientos con stakeholders reales, modela el dominio y traduce requisitos en arquitectura C4 y backend Spring Boot + PostgreSQL.
 - **Criterios de aceptación:**
   - `CA-01`: Dado el caso `projects/psa-pmtool.html`, cuando el evaluador lo recorre, entonces visualiza el recorrido completo: 6 sesiones formales con stakeholders (CEO, Finance, Operations, Support) -> Lean Inception / Personas / SRS / trazabilidad bidireccional -> Domain Storytelling + C4 -> implementación backend Spring Boot + PostgreSQL.
@@ -198,7 +213,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 - **Roles:** `R02`, `R03` | **Features:** `F01`, `F02`, `F04`, `F05`, `F06`
 - **Secciones / archivos afectados:** `src/projects/balatro-clone.html` (nuevo), tarjeta actualizada en `src/index.html#projects`
 - **Dependencias:** `US-R2-02`
-- **Insumos requeridos:** Datos verificados de `docs/producto/evidencia-y-reglas.md` (sección 3.4) + verificación directa del repo en GitHub (commits, jerarquía `JokerStrategy`, JUnit 5, GitHub Actions CI, cobertura verificada).
+- **Insumos requeridos:** Datos verificados de `docs/producto/evidencia-y-reglas.md` (sección 3.5) + verificación directa del repo en GitHub (commits, jerarquía `JokerStrategy`, JUnit 5, GitHub Actions CI, cobertura verificada).
 - **Descripción:** Como evaluador técnico (`R02`/`R03`), quiero inspeccionar el caso de estudio de Balatro Clone (Java, POO, SOLID, patrones GoF, TDD/BDD y CI) para evaluar cómo el candidato aplica principios de diseño orientado a objetos y pruebas automatizadas en un equipo de 5 desarrolladores.
 - **Criterios de aceptación:**
   - `CA-01`: Dado el caso `projects/balatro-clone.html`, cuando el evaluador revisa el bloque de diseño, entonces encuentra la justificación concreta de `JokerStrategy` (y Factory/Observer) explicando qué problema resuelve, qué *trade-off* implica y cómo respeta Open/Closed Principle.
@@ -239,7 +254,7 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 - **Actividad:** `A04` | **Tipo:** `[Nueva sección]` | **Tamaño:** `M` | **Prioridad:** Alta
 - **Roles:** `R02`, `R03` | **Features:** `F03`, `F05`, `F06`
 - **Secciones / archivos afectados:** `src/index.html` (`#practices`), `src/css/practices.css` (nuevo)
-- **Dependencias:** `US-R3-04`, `US-R2-04`
+- **Dependencias:** `US-R3-04`, `US-R2-06`, `US-R2-04`
 - **Insumos requeridos:** `docs/producto/modelos-mentales-ingenieria.md` aprobado y casos de estudio publicados.
 - **Descripción:** Como evaluador técnico o hiring manager (`R02`/`R03`), quiero comprender cómo piensa, diseña, prueba, colabora y utiliza IA Valentino en su flujo de trabajo diario, con cada principio enlazado a evidencia concreta en sus proyectos, para validar su criterio más allá de las herramientas que usa.
 - **Criterios de aceptación:**
@@ -337,12 +352,12 @@ Toda historia de este backlog se considera terminada únicamente cuando cumple:
 
 | Feature | Historias que la implementan | Cobertura |
 |---|---|---|
-| `F01` Casos de estudio integrales | `US-R2-01`, `US-R2-02`, `US-R2-03`, `US-R2-04`, `US-R2-05`, `US-R3-01`, `US-R3-02`, `US-R3-03`, `US-R3-07` | 100% |
-| `F02` Repositorios verificables | `US-R1-02`, `US-R2-01`, `US-R2-02`, `US-R2-03`, `US-R2-04`, `US-R3-01`, `US-R3-02`, `US-R3-03`, `US-R3-07` | 100% |
-| `F03` Registro de desarrollo asistido por IA (SDD) | `US-R1-01`, `US-R2-02`, `US-R2-04`, `US-R2-05`, `US-R3-04`, `US-R3-05` | 100% (solo donde fue real) |
-| `F04` Matriz de autoría | `US-R2-02`, `US-R2-03`, `US-R2-04`, `US-R3-01`, `US-R3-02` | 100% |
-| `F05` Evidencia de pruebas y depuración | `US-R2-02`, `US-R2-03`, `US-R3-02`, `US-R3-03`, `US-R3-05`, `US-R3-06` | 100% |
-| `F06` Bitácora de aprendizaje y limitaciones | `US-R2-02`, `US-R2-03`, `US-R2-04`, `US-R3-01`, `US-R3-02`, `US-R3-03`, `US-R3-05` | 100% |
+| `F01` Casos de estudio integrales | `US-R2-01`, `US-R2-02`, `US-R2-06`, `US-R2-03`, `US-R2-04`, `US-R2-05`, `US-R3-01`, `US-R3-02`, `US-R3-03`, `US-R3-07` | 100% |
+| `F02` Repositorios verificables | `US-R1-02`, `US-R2-01`, `US-R2-02`, `US-R2-06`, `US-R2-03`, `US-R2-04`, `US-R3-01`, `US-R3-02`, `US-R3-03`, `US-R3-07` | 100% |
+| `F03` Registro de desarrollo asistido por IA (SDD) | `US-R1-01`, `US-R2-02`, `US-R2-06`, `US-R2-04`, `US-R2-05`, `US-R3-04`, `US-R3-05` | 100% (solo donde fue real) |
+| `F04` Matriz de autoría | `US-R2-02`, `US-R2-06`, `US-R2-03`, `US-R2-04`, `US-R3-01`, `US-R3-02` | 100% |
+| `F05` Evidencia de pruebas y depuración | `US-R2-02`, `US-R2-06`, `US-R2-03`, `US-R3-02`, `US-R3-03`, `US-R3-05`, `US-R3-06` | 100% |
+| `F06` Bitácora de aprendizaje y limitaciones | `US-R2-02`, `US-R2-06`, `US-R2-03`, `US-R2-04`, `US-R3-01`, `US-R3-02`, `US-R3-03`, `US-R3-05` | 100% |
 
 ### Cierre de dependencias de `PORTFOLIO_TRACEABILITY.md`
 

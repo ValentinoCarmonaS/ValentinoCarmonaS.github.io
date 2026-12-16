@@ -1,12 +1,12 @@
 # Cronograma de producto — Portfolio profesional de Valentino Carmona
 
-- **Fecha:** 06/12/2026
-- **Versión:** v1
+- **Fecha:** 14/12/2026
+- **Versión:** v1.1
 - **Estado:** Fuente de verdad activa (SDD)
 - **Índice de documentación SDD:** `docs/producto/README.md`
 - **Documentos relacionados (sin modificar):**
-  - `docs/producto/usm-producto.md` (`v3`)
-  - `docs/producto/backlog-producto.md` (`v3`, 20 historias de usuario)
+  - `docs/producto/usm-producto.md` (`v3.1`)
+  - `docs/producto/backlog-producto.md` (`v3.1`, 21 historias de usuario)
   - `docs/producto/PORTFOLIO_TRACEABILITY.md`
 - **Horizonte del plan:** 9 semanas activas dentro de la grilla de 15 semanas (5 semanas previas de recopilación, Lean Inception y documentación SDD + 4 sprints de desarrollo a ritmo intensivo).
 
@@ -58,13 +58,14 @@
 | 2 | `SPEC-02` Secciones de perfil, formación y contacto | `US-R1-02`, `US-R1-03`, `US-R1-04` | `SPEC-01` | Construir `Engineering Profile`, `Education` (FIUBA + inglés real sin examen inventado) y `Contact` (`DEP-03`). |
 | — | Cierre Sprint 1 | Verificación SDD Sprint 1 | `SPEC-02` | Comprobar criterios de aceptación en desktop/mobile y actualizar `PORTFOLIO_TRACEABILITY.md`. |
 
-### Sprint 2 / Release 2 — Motor de proyectos y primeros 2 casos profundos (Semana 7)
+### Sprint 2 / Release 2 — Motor de proyectos y primeros 3 casos profundos (Semana 7)
 
 | Orden | Spec SDD (`speckit-specify`) | Historias incluidas | Prerrequisito | Objetivo verificable |
 |---:|---|---|---|---|
-| 3 | `SPEC-03` Motor de proyectos en Home y plantilla de casos | `US-R2-01`, `US-R2-02` | Sprint 1 | Implementar `#projects` (tarjetas resumidas con GitHub y deploy) y la plantilla reutilizable `projects/<slug>.html` (`F01`–`F06`, video, repo, demo). |
-| 4 | `SPEC-04` Primeros dos casos de estudio profundos | `US-R2-03`, `US-R2-04` | `SPEC-03` | Publicar `projects/roomrtc.html` (sistemas/concurrencia/deadlock + `F04`) y `projects/engineering-portfolio.html` (evidencia real `F03` SDD/IA). |
-| 5 | `SPEC-05` Expansión de `About` con enlaces a casos | `US-R2-05` | `SPEC-04` | Conectar pilares y bloque SDD/IA de `About` directamente a los casos publicados sin enlaces rotos. |
+| 3 | `SPEC-03` Motor de proyectos en Home y plantilla de casos | `US-R2-01`, `US-R2-02` | Sprint 1 | Implementar `#projects` (9 tarjetas resumidas con EasyEat destacado #1, GitHub y deploy) y la plantilla reutilizable `projects/<slug>.html` (`F01`–`F06`, video, repo, demo). |
+| 3B | `SPEC-03B` Caso de estudio profundo: EasyEat | `US-R2-06` | `SPEC-03` | Publicar `projects/easyeat.html` (proyecto insignia #1: liderazgo SDD con 28 specs en equipo de 6 durante 9 sprints, backend multi-tenant Java 21 / Spring Boot / PostgreSQL, CI/JaCoCo `>= 80%`, `F03`–`F06`). |
+| 4 | `SPEC-04` Siguientes dos casos de estudio profundos | `US-R2-03`, `US-R2-04` | `SPEC-03B` | Publicar `projects/roomrtc.html` (sistemas/concurrencia/deadlock + `F04`) y `projects/engineering-portfolio.html` (evidencia real `F03` SDD/IA individual). |
+| 5 | `SPEC-05` Expansión de `About` con enlaces a casos | `US-R2-05` | `SPEC-04` | Conectar pilares y bloque SDD/IA de `About` directamente a los casos publicados (`EasyEat`, `RoomRTC`, `Engineering Portfolio`) sin enlaces rotos. |
 | — | Cierre Sprint 2 | Verificación SDD Sprint 2 | `SPEC-05` | Validar navegación Home <-> páginas de casos, URLs compartibles y trazabilidad. |
 
 ### Sprint 3 / Release 3 — Profundidad técnica completa y criterios de ingeniería (Semana 8)
@@ -92,7 +93,7 @@
 ```text
 Fase 0A (Sem 1-3) -> Fase 0B (Sem 4) -> Fase 0C (Sem 5)
   -> Sprint 1 (Sem 6): SPEC-01 -> SPEC-02
-  -> Sprint 2 (Sem 7): SPEC-03 -> SPEC-04 -> SPEC-05
+  -> Sprint 2 (Sem 7): SPEC-03 -> SPEC-03B -> SPEC-04 -> SPEC-05
   -> Sprint 3 (Sem 8): SPEC-06 -> SPEC-07 -> SPEC-08 -> SPEC-09
   -> Sprint 4 (Sem 9): SPEC-10 -> SPEC-11
 ```

@@ -33,8 +33,8 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 
 **Purpose**: Verify the post-`SPEC-02` / Constitution `v1.2.0` repository baseline and local static preview environment before modifying any code or documentation.
 
-- [ ] T001 Verify post-`SPEC-02` static baseline (`src/index.html` `<main id="main-content">` landmark wrapping `#hero`, `#about`, `#profile`, `#education`, `#contact`, `src/.nojekyll`, `src/css/tokens.css`, `src/css/base.css`, `src/js/scroll-reveal.js`) and confirm clean local HTTP preview via `python3 -m http.server 8000 --bind 127.0.0.1 --directory src` with `0` console errors and `0` HTTP `404`s
-- [ ] T002 [P] Audit pre-`SPEC-03` documentation baseline in `docs/producto/PORTFOLIO_TRACEABILITY.md` (5/3 `Footer` status, stale pre-`v1.1.0` paths across `DEP-01..04`/`MIS-01..03`/`HERO`/`FOOTER`, `HERO` `<main>` scope, `ENGINEERING PROFILE` sidebar note, and absent `Projects`/case-study template decision tables) and `README.md` (`[ ] Projects`, 5 checked sections, absent `projects.css`/`case-study.css`/`projects/_template.html` entries)
+- [x] T001 Verify post-`SPEC-02` static baseline (`src/index.html` `<main id="main-content">` landmark wrapping `#hero`, `#about`, `#profile`, `#education`, `#contact`, `src/.nojekyll`, `src/css/tokens.css`, `src/css/base.css`, `src/js/scroll-reveal.js`) and confirm clean local HTTP preview via `python3 -m http.server 8000 --bind 127.0.0.1 --directory src` with `0` console errors and `0` HTTP `404`s
+- [x] T002 [P] Audit pre-`SPEC-03` documentation baseline in `docs/producto/PORTFOLIO_TRACEABILITY.md` (5/3 `Footer` status, stale pre-`v1.1.0` paths across `DEP-01..04`/`MIS-01..03`/`HERO`/`FOOTER`, `HERO` `<main>` scope, `ENGINEERING PROFILE` sidebar note, and absent `Projects`/case-study template decision tables) and `README.md` (`[ ] Projects`, 5 checked sections, absent `projects.css`/`case-study.css`/`projects/_template.html` entries)
 
 ---
 

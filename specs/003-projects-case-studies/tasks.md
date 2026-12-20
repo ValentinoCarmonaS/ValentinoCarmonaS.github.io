@@ -46,7 +46,7 @@ Dependency-free static website isolated under `src/` per `.specify/memory/consti
 
 **CRITICAL**: No User Story implementation may begin until Phase 2 is complete.
 
-- [ ] T003 Confirm shared Shadcn Dark Developer-First, WCAG 2.2 AA contrast, and zero-JS invariants across `src/css/tokens.css`, `src/css/base.css`, and `src/js/scroll-reveal.js` per `specs/003-projects-case-studies/research.md` Section 3 (zero new tokens; `--color-text-secondary` NEVER placed on `--color-bg-muted` [`4.17:1` FAIL] — especially in `<thead>`; `--color-text-tertiary` restricted to decorative hairlines only; interactive default borders `>= 5.52:1`; `.reveal-up` auto-observed by `src/js/scroll-reveal.js`; zero `src/js/projects.js` module)
+- [x] T003 Confirm shared Shadcn Dark Developer-First, WCAG 2.2 AA contrast, and zero-JS invariants across `src/css/tokens.css`, `src/css/base.css`, and `src/js/scroll-reveal.js` per `specs/003-projects-case-studies/research.md` Section 3 (zero new tokens; `--color-text-secondary` NEVER placed on `--color-bg-muted` [`4.17:1` FAIL] — especially in `<thead>`; `--color-text-tertiary` restricted to decorative hairlines only; interactive default borders `>= 5.52:1`; `.reveal-up` auto-observed by `src/js/scroll-reveal.js`; zero `src/js/projects.js` module)
 - [ ] T004 Add `.projects__grain` to the shared SVG noise overlay selector list (`.hero__grain, .about__grain, .profile__grain, .projects__grain, .education__grain, .contact__grain`) in `src/css/base.css` without altering any other rule
 
 **Checkpoint**: Baseline, shared contrast guardrails, and `.projects__grain` foundation are ready; `US1` (up to `T006`) and all of `US2` (`T010`–`T013`) can now execute in parallel.

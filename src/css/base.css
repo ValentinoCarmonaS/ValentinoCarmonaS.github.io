@@ -74,6 +74,7 @@ p {
 .hero__grain,
 .about__grain,
 .profile__grain,
+.projects__grain,
 .education__grain,
 .contact__grain {
   position: absolute;
